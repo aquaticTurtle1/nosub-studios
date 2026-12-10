@@ -146,14 +146,6 @@ paths:
                       default: 0.5
                       examples:
                         - 0.5
-                    tail_image_url:
-                      description: >-
-                        URL of the image to be used for the end of the video
-                        (File URL after upload, not file content; Accepted
-                        types: image/jpeg, image/png; Max size: 10.0MB)
-                      type: string
-                      examples:
-                        - ''
                   required:
                     - prompt
                     - image_url
@@ -164,7 +156,6 @@ paths:
                     - duration
                     - negative_prompt
                     - cfg_scale
-                    - tail_image_url
                   x-apidog-ignore-properties: []
               x-apidog-orders:
                 - model
@@ -183,7 +174,6 @@ paths:
                 duration: '5'
                 negative_prompt: blur, distort, and low quality
                 cfg_scale: 0.5
-                tail_image_url: ''
       responses:
         '200':
           description: Request successful
@@ -330,7 +320,7 @@ paths:
                               midair, glowing moss lights the path, the board
                               h...\",\"image_url\":\"https://example.com/input-image.jpg\",\"duration\":\"5\",\"negative_prompt\":\"blur,
                               distort, and low
-                              quality\",\"cfg_scale\":0.5,\"tail_image_url\":\"https://example.com/input-image.jpg\"}","callBackUrl":"https://example.com/callback","model":"kling/v2-1-pro"}
+                              quality\",\"cfg_scale\":0.5}","callBackUrl":"https://example.com/callback","model":"kling/v2-1-pro"}
                             resultJson: >-
                               {"resultUrls":["https://example.com/generated-video.mp4"]}
                             costTime: 12
@@ -353,7 +343,7 @@ paths:
                               midair, glowing moss lights the path, the board
                               h...\",\"image_url\":\"https://example.com/input-image.jpg\",\"duration\":\"5\",\"negative_prompt\":\"blur,
                               distort, and low
-                              quality\",\"cfg_scale\":0.5,\"tail_image_url\":\"https://example.com/input-image.jpg\"}","callBackUrl":"https://example.com/callback","model":"kling/v2-1-pro"}
+                              quality\",\"cfg_scale\":0.5}","callBackUrl":"https://example.com/callback","model":"kling/v2-1-pro"}
                             failCode: '400'
                             failMsg: <error detail>
                             costTime: 12

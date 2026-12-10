@@ -36,9 +36,7 @@ paths:
 
         | :------------------- | :------ |
 
-        | **Models** | • **Veo 3.1 Quality** — flagship model, highest fidelity•
-        **Veo 3.1 Fast** — cost-efficient variant that still delivers strong
-        visual results• **Veo 3.1 Lite** — most cost-effective model for
+        | **Models** | • **Veo 3.1 Lite** — most cost-effective model for
         high-volume generation |
 
         | **Tasks** | • **Text → Video**• **Image → Video** (single reference
@@ -49,7 +47,7 @@ paths:
         text prompts only• **FIRST\_AND\_LAST\_FRAMES\_2\_VIDEO** — First and
         last frames to video: generate transition videos using one or two
         images• **REFERENCE\_2\_VIDEO** — Material-to-video: based on material
-        images (**Fast model** and **Lite model**, supports **16:9 & 9:16**) |
+        images (**Lite model**, supports **16:9 & 9:16**) |
 
         | **Aspect Ratios** | Supports both native **16:9** and **9:16**
         outputs. **Auto** mode lets the system decide aspect ratio based on
@@ -161,13 +159,15 @@ paths:
                         - veo3_fast
                         - veo3_lite
                         - veo3
-                      default: veo3_fast
+                      default: veo3_lite
                       description: >-
-                        Veo 3.1 tier: "veo3_fast" (default), "veo3_lite" or
-                        "veo3" (Quality). The top-level model stays "veo-3-1".
-                        REFERENCE_2_VIDEO supports veo3_fast and veo3_lite.
+                        Veo 3.1 tier: "veo3_lite" (default), "veo3_fast" or
+                        "veo3" (Quality). veo3_fast and veo3 are no longer
+                        available as of 2026-12-09; please use veo3_lite. The
+                        top-level model stays "veo-3-1". REFERENCE_2_VIDEO
+                        supports veo3_lite.
                       examples:
-                        - veo3_fast
+                        - veo3_lite
                     image_urls:
                       type: array
                       items:
@@ -203,7 +203,7 @@ paths:
                         **Important Notes**:
 
                         - REFERENCE_2_VIDEO mode currently supports the
-                        veo3_fast and veo3_lite models.
+                        veo3_lite model.
 
                         - If not specified, the system will automatically
                         determine the generation mode based on whether imageUrls

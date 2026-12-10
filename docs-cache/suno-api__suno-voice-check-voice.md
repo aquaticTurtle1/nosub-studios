@@ -26,7 +26,18 @@ paths:
 
 
         Synchronous: the result is returned in data.isAvailable; no task is
-        created. task_id: the taskId returned by Create Custom Voice.
+        created.
+
+
+        task_id: the taskId returned by Generate Verification Phrase (step 1).
+        It is the same ID that the Create Custom Voice task returns in
+        resultJson.resultUrls[0]. Passing the taskId of the Create Custom Voice
+        task itself returns isAvailable: false.
+
+
+        Within a few seconds after Create Custom Voice completes, this endpoint
+        may return code 422 with msg "suno_user_id is missing". Retry after a
+        short delay; this does not mean the voice is unavailable.
 
 
         :::tip
@@ -64,7 +75,10 @@ paths:
                   description: Input parameters for the generation task
                   properties:
                     task_id:
-                      description: Task ID that needs to be checked
+                      description: >-
+                        The taskId returned by Generate Verification Phrase
+                        (step 1), also returned in resultJson.resultUrls[0] of
+                        the Create Custom Voice task.
                       type: string
                   required:
                     - task_id

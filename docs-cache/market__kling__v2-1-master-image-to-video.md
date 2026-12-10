@@ -12,8 +12,20 @@ paths:
   /api/v1/jobs/createTask:
     post:
       summary: Kling V2.1 Master Image to Video
-      deprecated: false
+      deprecated: true
       description: >
+        :::warning
+
+        **No longer available** Kling 2.1 Master Image to Video is no longer
+        available on Kie.ai. Requests to `kling/v2-1-master-image-to-video`
+        return an error (response `code: 410`) and are not charged. Please
+        switch to [Kling 4.0 Keyframe to
+        Video](https://docs.kie.ai/market/kling/v4-keyframe-to-video) (lower
+        price per second at 1080p, supports image-to-video).
+
+        :::
+
+
         ## Query Task Status
 
 
@@ -369,7 +381,7 @@ paths:
                         code: 200
                         msg: success
       x-apidog-folder: docs/en/Market/Video Models/Kling
-      x-apidog-status: released
+      x-apidog-status: obsolete
       x-run-in-apidog: https://app.apidog.com/web/project/1184766/apis/api-28506387-run
 components:
   schemas:

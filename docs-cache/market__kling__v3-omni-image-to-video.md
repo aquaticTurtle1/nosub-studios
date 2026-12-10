@@ -104,8 +104,9 @@ paths:
                     customize_multi_shots and prefer_multi_shots cannot both be
                     true; (2) customize_multi_shots = true requires 1–6
                     multi_prompt shots (each 1–12 s, total ≤ 15 s); (3)
-                    otherwise omit multi_prompt; (4) for image-to-video
-                    single-shot, aspect_ratio must be "auto".
+                    otherwise omit multi_prompt; (4) aspect_ratio must be "auto"
+                    unless customize_multi_shots is true; with
+                    customize_multi_shots = true it must be 16:9, 9:16 or 1:1.
                   oneOf:
                     - title: Single First Frame
                       type: object
@@ -195,10 +196,13 @@ paths:
                         aspect_ratio:
                           type: string
                           description: >-
-                            Video aspect ratio. `16:9`, `9:16`, and `1:1` can be
-                            selected only when custom multi-shot mode is enabled
-                            through `customize_multi_shots`; otherwise, use
-                            `auto`.
+                            Aspect ratio of the output video. When
+                            `customize_multi_shots` is false, `aspect_ratio`
+                            must be `auto` and the video follows the aspect
+                            ratio of the first frame; `prefer_multi_shots` does
+                            not change this. When `customize_multi_shots` is
+                            true, `aspect_ratio` must be one of `16:9`, `9:16`,
+                            `1:1`, and `prefer_multi_shots` must be false.
                           enum:
                             - '16:9'
                             - '9:16'
@@ -490,10 +494,13 @@ paths:
                         aspect_ratio:
                           type: string
                           description: >-
-                            Video aspect ratio. `16:9`, `9:16`, and `1:1` can be
-                            selected only when custom multi-shot mode is enabled
-                            through `customize_multi_shots`; otherwise, use
-                            `auto`.
+                            Aspect ratio of the output video. When
+                            `customize_multi_shots` is false, `aspect_ratio`
+                            must be `auto` and the video follows the aspect
+                            ratio of the first frame; `prefer_multi_shots` does
+                            not change this. When `customize_multi_shots` is
+                            true, `aspect_ratio` must be one of `16:9`, `9:16`,
+                            `1:1`, and `prefer_multi_shots` must be false.
                           enum:
                             - '16:9'
                             - '9:16'
@@ -704,6 +711,23 @@ paths:
                     audio: false
                     resolution: 720p
                     aspect_ratio: auto
+                    duration: 5
+                    elements: []
+                - model: kling-3.0-omni/image-to-video
+                  callBackUrl: https://your-domain.com/api/callback
+                  input:
+                    prompt: A happy golden retriever running across a grassy field
+                    image_urls:
+                      - https://example.com/first-frame.jpg
+                    customize_multi_shots: true
+                    multi_prompt:
+                      - prompt: A wide shot of the dog running toward the camera
+                        duration: 2
+                      - prompt: Close-up of the dog stopping and looking around
+                        duration: 3
+                    audio: false
+                    resolution: 720p
+                    aspect_ratio: '16:9'
                     duration: 5
                     elements: []
               x-apidog-ignore-properties: []

@@ -248,6 +248,12 @@ const PRICE_ALIASES: [string, string][] = [
   ["google/gemini-3-8-flash-tts", "Gemini 3.8 Flash TTS"],
   ["nano-banana-pro", "Google nano banana pro"],
   ["happyhorse/", "HappyHorse-1.0"],
+  ["happywan/video-prime", "HappyWan Prime"],
+  ["happywan/", "HappyWan"],
+  // "MiniMax H3 Image" would otherwise outrank "MiniMax H3" for minimax-h3/image-to-video.
+  ["minimax-h3/image-edit", "MiniMax H3 Image"],
+  ["minimax-h3/text-to-image", "MiniMax H3 Image"],
+  ["minimax-h3/", "MiniMax H3"],
   ["infinitalk/", "MeiGen-AI InfiniteTalk"],
   ["kling/v2-1", "Kling 2.1"],
   ["kling/v2-5-turbo", "kling 2.5 turbo"],

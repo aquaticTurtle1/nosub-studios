@@ -111,11 +111,17 @@ paths:
                       type: string
                       enum:
                         - 1080p
+                        - 4k
                       x-apidog-enum:
                         - value: 1080p
                           name: 1080p
                           description: ''
-                      description: output video resolution.
+                        - value: 4k
+                          name: 4k
+                          description: ''
+                      description: >-
+                        Output video resolution. Supports 1080p or 4k (native
+                        4K). Defaults to 1080p.
                     output_format:
                       type: string
                       description: ouput video format.

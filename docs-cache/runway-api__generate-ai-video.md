@@ -12,8 +12,19 @@ paths:
   /api/v1/jobs/createTask:
     post:
       summary: Generate AI Video
-      deprecated: false
+      deprecated: true
       description: >-
+        :::warning
+
+        **No longer available** Runway is no longer available on Kie.ai.
+        Requests to `runway` return an error (response `code: 410`) and are not
+        charged. If you need a replacement, MiniMax H3 is available on Kie.ai:
+        [MiniMax H3 Image to
+        Video](https://docs.kie.ai/market/minimax-h3/image-to-video).
+
+        :::
+
+
         :::warning
 
         This is the new version of the API documentation; for the old version of
@@ -450,7 +461,7 @@ paths:
                 '200':
                   description: Callback received successfully
       x-apidog-folder: docs/en/Market/Video Models/Runway API
-      x-apidog-status: released
+      x-apidog-status: obsolete
       x-run-in-apidog: https://app.apidog.com/web/project/1184766/apis/api-43159962-run
 components:
   schemas: {}

@@ -436,7 +436,7 @@ paths:
                 '200':
                   description: Callback received successfully
       x-apidog-folder: docs/en/Market/Video Models/Runway API/Aleph
-      x-apidog-status: deprecated
+      x-apidog-status: obsolete
       x-run-in-apidog: https://app.apidog.com/web/project/1184766/apis/api-43159965-run
 components:
   schemas: {}

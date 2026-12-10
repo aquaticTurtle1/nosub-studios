@@ -260,6 +260,60 @@ paths:
                         exclusive with first/last frames; total duration of
                         reference audio must not exceed 30 seconds.
                       maxItems: 10
+                    omni_reference_task_type:
+                      type: string
+                      enum:
+                        - auto
+                        - reference
+                        - edit
+                        - extend
+                      description: >-
+                        Optional. Explicitly sets the task type for a multimodal
+                        reference request, instead of letting the model detect
+                        it automatically.
+
+
+                        Only takes effect when reference materials are provided
+                        (`reference_image_urls`, `reference_video_urls`, or
+                        `reference_audio_urls`). Do not pass it for
+                        text-to-video, first-frame, or first-and-last-frame
+                        requests — those requests will be rejected.
+
+
+                        - `auto`: the model determines the task type
+                        automatically
+
+                        - `reference`: generate a new video guided by the
+                        reference materials
+
+                        - `edit`: edit the reference video. Requires
+                        `reference_video_urls` with a 4–30 second video,
+                        `aspect_ratio` set to `adaptive`, and `duration` set to
+                        `-1`
+
+                        - `extend`: extend the reference video. Requires
+                        `reference_video_urls` and `aspect_ratio` set to
+                        `adaptive`
+
+
+                        If omitted, the task type is detected automatically.
+                        Specifying it lets an invalid combination be rejected
+                        immediately at submission instead of failing later.
+                      examples:
+                        - reference
+                      x-apidog-enum:
+                        - value: auto
+                          name: ''
+                          description: Detect the task type automatically
+                        - value: reference
+                          name: ''
+                          description: Generate a new video guided by the references
+                        - value: edit
+                          name: ''
+                          description: Edit the reference video
+                        - value: extend
+                          name: ''
+                          description: Extend the reference video
                     return_last_frame:
                       type: boolean
                       description: >-
@@ -279,11 +333,16 @@ paths:
                       type: string
                       description: >-
                         Video resolution - 480p for faster generation, 720p for
-                        balance.
+                        balance, 1080p for high-quality video, 4k for Ultra-High
+                        Definition with the finest visual detail. 4k output is
+                        3840×2160 at 16:9, encoded as H.265 (HEVC) 10-bit, and
+                        takes longer to generate than lower resolutions. Make
+                        sure your player or pipeline supports HEVC.
                       enum:
                         - 480p
                         - 720p
                         - 1080p
+                        - 4k
                       default: 720p
                       examples:
                         - 720p
@@ -295,6 +354,9 @@ paths:
                           name: ''
                           description: ''
                         - value: 1080p
+                          name: ''
+                          description: ''
+                        - value: 4k
                           name: ''
                           description: ''
                     aspect_ratio:
@@ -383,6 +445,7 @@ paths:
                     - reference_image_urls
                     - reference_video_urls
                     - reference_audio_urls
+                    - omni_reference_task_type
                     - return_last_frame
                     - generate_audio
                     - resolution
@@ -416,6 +479,7 @@ paths:
                   - https://example.com/your-video.mp4
                 reference_audio_urls:
                   - https://example.com/your-audio.mp3
+                omni_reference_task_type: reference
                 return_last_frame: false
                 generate_audio: false
                 resolution: 720p
@@ -429,11 +493,6 @@ paths:
               schema:
                 allOf:
                   - $ref: '#/components/schemas/response%20not%20with%20recordId'
-              example:
-                code: 200
-                msg: success
-                data:
-                  taskId: task_bytedance_1765186743319
           headers: {}
           x-apidog-name: ''
       security:

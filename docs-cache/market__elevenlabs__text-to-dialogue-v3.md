@@ -17,6 +17,98 @@ paths:
         Dialogue text-to-speech generation using elevenlabs/text-to-dialogue-v3
 
 
+        ## Supported Voices
+
+
+        Set `voice` in each dialogue item to one of the voice IDs below. Use the
+        Preview link to listen to a voice sample.
+
+
+        | Voice | Voice ID | Preview |
+
+        |---|---|---|
+
+        | Adam - Dominant, Firm | `pNInz6obpgDQGcFmaJgB` |
+        [Listen](https://static.aiquickdraw.com/elevenlabs/voice/pNInz6obpgDQGcFmaJgB.mp3)
+        |
+
+        | Alice - Clear, Engaging Educator | `Xb7hH8MSUJpSbSDYk0k2` |
+        [Listen](https://static.aiquickdraw.com/elevenlabs/voice/Xb7hH8MSUJpSbSDYk0k2.mp3)
+        |
+
+        | Bill - Wise, Mature, Balanced | `pqHfZKP75CvOlQylNhV4` |
+        [Listen](https://static.aiquickdraw.com/elevenlabs/voice/pqHfZKP75CvOlQylNhV4.mp3)
+        |
+
+        | Brian - Deep, Resonant and Comforting | `nPczCjzI2devNBz1zQrb` |
+        [Listen](https://static.aiquickdraw.com/elevenlabs/voice/nPczCjzI2devNBz1zQrb.mp3)
+        |
+
+        | Callum - Husky Trickster | `N2lVS1w4EtoT3dr4eOWO` |
+        [Listen](https://static.aiquickdraw.com/elevenlabs/voice/N2lVS1w4EtoT3dr4eOWO.mp3)
+        |
+
+        | Charlie - Deep, Confident, Energetic | `IKne3meq5aSn9XLyUdCD` |
+        [Listen](https://static.aiquickdraw.com/elevenlabs/voice/IKne3meq5aSn9XLyUdCD.mp3)
+        |
+
+        | Chris - Charming, Down-to-Earth | `iP95p4xoKVk53GoZ742B` |
+        [Listen](https://static.aiquickdraw.com/elevenlabs/voice/iP95p4xoKVk53GoZ742B.mp3)
+        |
+
+        | Daniel - Steady Broadcaster | `onwK4e9ZLuTAKqWW03F9` |
+        [Listen](https://static.aiquickdraw.com/elevenlabs/voice/onwK4e9ZLuTAKqWW03F9.mp3)
+        |
+
+        | Eric - Smooth, Trustworthy | `cjVigY5qzO86Huf0OWal` |
+        [Listen](https://static.aiquickdraw.com/elevenlabs/voice/cjVigY5qzO86Huf0OWal.mp3)
+        |
+
+        | George - Warm, Captivating Storyteller | `JBFqnCBsd6RMkjVDRZzb` |
+        [Listen](https://static.aiquickdraw.com/elevenlabs/voice/JBFqnCBsd6RMkjVDRZzb.mp3)
+        |
+
+        | Harry - Fierce Warrior | `SOYHLrjzK2X1ezoPC6cr` |
+        [Listen](https://static.aiquickdraw.com/elevenlabs/voice/SOYHLrjzK2X1ezoPC6cr.mp3)
+        |
+
+        | Jessica - Playful, Bright, Warm | `cgSgspJ2msm6clMCkdW9` |
+        [Listen](https://static.aiquickdraw.com/elevenlabs/voice/cgSgspJ2msm6clMCkdW9.mp3)
+        |
+
+        | Laura - Enthusiast, Quirky Attitude | `FGY2WhTYpPnrIDTdsKH5` |
+        [Listen](https://static.aiquickdraw.com/elevenlabs/voice/FGY2WhTYpPnrIDTdsKH5.mp3)
+        |
+
+        | Liam - Energetic, Social Media Creator | `TX3LPaxmHKxFdv7VOQHJ` |
+        [Listen](https://static.aiquickdraw.com/elevenlabs/voice/TX3LPaxmHKxFdv7VOQHJ.mp3)
+        |
+
+        | Lily - Velvety Actress | `pFZP5JQG7iQjIQuC4Bku` |
+        [Listen](https://static.aiquickdraw.com/elevenlabs/voice/pFZP5JQG7iQjIQuC4Bku.mp3)
+        |
+
+        | Matilda - Knowledgable, Professional | `XrExE9yKIg1WjnnlVkGX` |
+        [Listen](https://static.aiquickdraw.com/elevenlabs/voice/XrExE9yKIg1WjnnlVkGX.mp3)
+        |
+
+        | River - Relaxed, Neutral, Informative | `SAz9YHcvj6GT2YYXdXww` |
+        [Listen](https://static.aiquickdraw.com/elevenlabs/voice/SAz9YHcvj6GT2YYXdXww.mp3)
+        |
+
+        | Roger - Laid-Back, Casual, Resonant | `CwhRBWXzGAHq8TQ4Fs17` |
+        [Listen](https://static.aiquickdraw.com/elevenlabs/voice/CwhRBWXzGAHq8TQ4Fs17.mp3)
+        |
+
+        | Sarah - Mature, Reassuring, Confident | `EXAVITQu4vr4xnSDxMaL` |
+        [Listen](https://static.aiquickdraw.com/elevenlabs/voice/EXAVITQu4vr4xnSDxMaL.mp3)
+        |
+
+        | Will - Relaxed Optimist | `bIHbv24MWmeRgasZH58o` |
+        [Listen](https://static.aiquickdraw.com/elevenlabs/voice/bIHbv24MWmeRgasZH58o.mp3)
+        |
+
+
         ## Query Task Status
 
 
@@ -111,9 +203,11 @@ paths:
                     dialogue:
                       type: array
                       description: >-
-                        Array of dialogue items. Each item contains text and
-                        voice. The total character count of all text fields
-                        combined must not exceed 5000 characters.
+                        Array of dialogue items. Each item contains `text` and
+                        `voice`; see Supported Voices at the top of this page
+                        for the available voice IDs. The total character count
+                        of all text fields combined must not exceed 5000
+                        characters.
                       items:
                         type: object
                         required:
@@ -131,9 +225,10 @@ paths:
                           voice:
                             type: string
                             description: >-
-                              The voice to use for speech generation. Can be a
-                              preset voice name (e.g. Rachel, Adam) or a voice
-                              ID. You can preview a voice by opening
+                              The voice for this line. Use a voice ID from the
+                              list below (the same list is shown under Supported
+                              Voices at the top of this page). You can preview a
+                              voice by opening
                               https://static.aiquickdraw.com/elevenlabs/voice/<voice_id>.mp3
                               in your browser (replace <voice_id> with the
                               actual voice ID). For example:
@@ -143,473 +238,153 @@ paths:
                               Available voices:
 
 
-                              EkK5I93UQWFDigLMpZcX - James - Husky, Engaging and
-                              Bold
+                              pNInz6obpgDQGcFmaJgB - Adam - Dominant, Firm
 
-                              Z3R5wn05IrDiVCyEkUrK - Arabella - Mysterious and
-                              Emotive
+                              Xb7hH8MSUJpSbSDYk0k2 - Alice - Clear, Engaging
+                              Educator
 
-                              NNl6r8mD7vthiJatiJt1 - Bradford - Expressive and
-                              Articulate
-
-                              YOq2y2Up4RgXP2HyXjE5 - Xavier - Dominating,
-                              Metallic Announcer
-
-                              B8gJV1IhpuegLxdpXFOE - Kuon - Cheerful, Clear and
-                              Steady
-
-                              2zRM7PkgwBPiau2jvVXc - Monika Sogam - Deep and
-                              Natural
-
-                              1SM7GgM6IMuvQlz2BwM3 - Mark - Casual, Relaxed and
-                              Light
-
-                              5l5f8iK3YPeGga21rQIX - Adeline - Feminine and
-                              Conversational
-
-                              scOwDtmlUjD3prqpp97I - Sam - Support Agent
-
-                              NOpBlnGInO9m6vDvFkFC - Spuds Oxley - Wise and
-                              Approachable
-
-                              BZgkqPqms7Kj9ulSkVzn - Eve - Authentic, Energetic
-                              and Happy
-
-                              wo6udizrrtpIxWGp2qJk - Northern Terry
-
-                              gU0LNdkMOQCOrPrwtbee - British Football Announcer
-
-                              DGzg6RaUqxGRTHSBjfgF - Brock - Commanding and Loud
-                              Sergeant
-
-                              x70vRnQBMBu4FAYhjJbO - Nathan - Virtual Radio Host
-
-                              Sm1seazb4gs7RSlUVw7c - Anika - Animated, Friendly
-                              and Engaging
-
-                              P1bg08DkjqiVEzOn76yG - Viraj - Rich and Soft
-
-                              qDuRKMlYmrm8trt5QyBn - Taksh - Calm, Serious and
-                              Smooth
-
-                              qXpMhyvQqiRxWQs4qSSB - Horatius - Energetic
-                              Character Voice
-
-                              TX3LPaxmHKxFdv7VOQHJ - Liam - Energetic, Social
-                              Media Creator
-
-                              N2lVS1w4EtoT3dr4eOWO - Callum - Husky Trickster
-
-                              FGY2WhTYpPnrIDTdsKH5 - Laura - Enthusiast, Quirky
-                              Attitude
-
-                              kPzsL2i3teMYv0FxEYQ6 - Brittney - Social Media
-                              Voice - Fun, Youthful & Informative
-
-                              UgBBYS2sOqTuMpoF3BR0 - Mark - Natural
-                              Conversations
-
-                              hpp4J3VqNfWAUOO0d1Us - Bella - Professional,
-                              Bright, Warm
+                              pqHfZKP75CvOlQylNhV4 - Bill - Wise, Mature,
+                              Balanced
 
                               nPczCjzI2devNBz1zQrb - Brian - Deep, Resonant and
                               Comforting
 
-                              uYXf8XasLslADfZ2MB4u - Hope - Bubbly, Gossipy and
-                              Girly
+                              N2lVS1w4EtoT3dr4eOWO - Callum - Husky Trickster
 
-                              gs0tAILXbY5DNrJrsM6F - Jeff - Classy, Resonating
-                              and Strong
-
-                              DTKMou8ccj1ZaWGBiotd - Jamahal - Young, Vibrant,
-                              and Natural
-
-                              vBKc2FfBKJfcZNyEt1n6 - Finn - Youthful, Eager and
+                              IKne3meq5aSn9XLyUdCD - Charlie - Deep, Confident,
                               Energetic
 
-                              DYkrAHD8iwork3YSUBbs - Tom - Conversations & Books
+                              iP95p4xoKVk53GoZ742B - Chris - Charming,
+                              Down-to-Earth
 
-                              56AoDkrOh6qfVPDXZ7Pt - Cassidy - Crisp, Direct and
-                              Clear
+                              onwK4e9ZLuTAKqWW03F9 - Daniel - Steady Broadcaster
 
-                              eR40ATw9ArzDf9h3v7t7 - Addison 2.0 - Australian
-                              Audiobook & Podcast
+                              cjVigY5qzO86Huf0OWal - Eric - Smooth, Trustworthy
 
-                              g6xIsTj2HwM6VR4iXFCw - Jessica Anne Bogart -
-                              Chatty and Friendly
+                              JBFqnCBsd6RMkjVDRZzb - George - Warm, Captivating
+                              Storyteller
 
-                              lcMyyd2HUfFzxdCaC4Ta - Lucy - Fresh & Casual
+                              SOYHLrjzK2X1ezoPC6cr - Harry - Fierce Warrior
 
-                              6aDn1KB0hjpdcocrUkmq - Tiffany - Natural and
-                              Welcoming
+                              cgSgspJ2msm6clMCkdW9 - Jessica - Playful, Bright,
+                              Warm
 
-                              Sq93GQT4X1lKDXsQcixO - Felix - Warm, Positive &
-                              Contemporary RP
+                              FGY2WhTYpPnrIDTdsKH5 - Laura - Enthusiast, Quirky
+                              Attitude
 
-                              flHkNRp1BlvT73UL6gyz - Jessica Anne Bogart -
-                              Eloquent Villain
+                              TX3LPaxmHKxFdv7VOQHJ - Liam - Energetic, Social
+                              Media Creator
 
-                              9yzdeviXkFddZ4Oz8Mok - Lutz - Chuckling, Giggly
-                              and Cheerful
+                              pFZP5JQG7iQjIQuC4Bku - Lily - Velvety Actress
 
-                              pPdl9cQBQq4p6mRkZy2Z - Emma - Adorable and Upbeat
+                              XrExE9yKIg1WjnnlVkGX - Matilda - Knowledgable,
+                              Professional
 
-                              zYcjlYFOd3taleS0gkk3 - Edward - Loud, Confident
-                              and Cocky
+                              SAz9YHcvj6GT2YYXdXww - River - Relaxed, Neutral,
+                              Informative
 
-                              nzeAacJi50IvxcyDnMXa - Marshal - Friendly, Funny
-                              Professor
+                              CwhRBWXzGAHq8TQ4Fs17 - Roger - Laid-Back, Casual,
+                              Resonant
 
-                              ruirxsoakN0GWmGNIo04 - John Morgan - Gritty,
-                              Rugged Cowboy
+                              EXAVITQu4vr4xnSDxMaL - Sarah - Mature, Reassuring,
+                              Confident
 
-                              TC0Zp7WVFzhA8zpTlRqV - Aria - Sultry Villain
-
-                              ljo9gAlSqKOvF6D8sOsX - Viking Bjorn - Epic
-                              Medieval Raider
-
-                              PPzYpIqttlTYA83688JI - Pirate Marshal
-
-                              8JVbfL6oEdmuxKn5DK2C - Johnny Kid - Serious and
-                              Calm Narrator
-
-                              iCrDUkL56s3C8sCRl7wb - Hope - Poetic, Romantic and
-                              Captivating
-
-                              wJqPPQ618aTW29mptyoc - Ana Rita - Smooth,
-                              Expressive and Bright
-
-                              EiNlNiXeDU1pqqOPrYMO - John Doe - Deep
-
-                              4YYIPFl9wE5c4L2eu2Gb - Burt Reynolds™ - Deep,
-                              Smooth and Clear
-
-                              6F5Zhi321D3Oq7v1oNT4 - Hank - Deep and Engaging
-                              Narrator
-
-                              YXpFCvM1S3JbWEJhoskW - Wyatt - Wise Rustic Cowboy
-
-                              LG95yZDEHg6fCZdQjLqj - Phil - Explosive,
-                              Passionate Announcer
-
-                              CeNX9CMwmxDxUF5Q2Inm - Johnny Dynamite - Vintage
-                              Radio DJ
-
-                              aD6riP1btT197c6dACmy - Rachel M - Pro British
-                              Radio Presenter
-
-                              mtrellq69YZsNwzUSyXh - Rex Thunder - Deep N Tough
-
-                              dHd5gvgSOzSfduK4CvEg - Ed - Late Night Announcer
-
-                              eVItLK1UvXctxuaRV2Oq - Jean - Alluring and Playful
-                              Femme Fatale
-
-                              esy0r39YPLQjOczyOib8 - Britney - Calm and
-                              Calculative Villain
-
-                              Tsns2HvNFKfGiNjllgqo - Sven - Emotional and Nice
-
-                              1U02n4nD6AdIZ9CjF053 - Viraj - Smooth and Gentle
-
-                              AeRdCCKzvd23BpJoofzx - Nathaniel - Engaging,
-                              British and Calm
-
-                              LruHrtVF6PSyGItzMNHS - Benjamin - Deep, Warm,
-                              Calming
-
-                              1wGbFxmAM3Fgw63G1zZJ - Allison - Calm, Soothing
-                              and Meditative
-
-                              hqfrgApggtO1785R4Fsn - Theodore HQ - Serene and
-                              Grounded
-
-                              MJ0RnG71ty4LH3dvNfSd - Leon - Soothing and
-                              Grounded
+                              bIHbv24MWmeRgasZH58o - Will - Relaxed Optimist
                             enum:
-                              - EkK5I93UQWFDigLMpZcX
-                              - Z3R5wn05IrDiVCyEkUrK
-                              - NNl6r8mD7vthiJatiJt1
-                              - YOq2y2Up4RgXP2HyXjE5
-                              - B8gJV1IhpuegLxdpXFOE
-                              - 2zRM7PkgwBPiau2jvVXc
-                              - 1SM7GgM6IMuvQlz2BwM3
-                              - 5l5f8iK3YPeGga21rQIX
-                              - scOwDtmlUjD3prqpp97I
-                              - NOpBlnGInO9m6vDvFkFC
-                              - BZgkqPqms7Kj9ulSkVzn
-                              - wo6udizrrtpIxWGp2qJk
-                              - gU0LNdkMOQCOrPrwtbee
-                              - DGzg6RaUqxGRTHSBjfgF
-                              - x70vRnQBMBu4FAYhjJbO
-                              - Sm1seazb4gs7RSlUVw7c
-                              - P1bg08DkjqiVEzOn76yG
-                              - qDuRKMlYmrm8trt5QyBn
-                              - qXpMhyvQqiRxWQs4qSSB
-                              - TX3LPaxmHKxFdv7VOQHJ
-                              - N2lVS1w4EtoT3dr4eOWO
-                              - FGY2WhTYpPnrIDTdsKH5
-                              - kPzsL2i3teMYv0FxEYQ6
-                              - UgBBYS2sOqTuMpoF3BR0
-                              - hpp4J3VqNfWAUOO0d1Us
+                              - pNInz6obpgDQGcFmaJgB
+                              - Xb7hH8MSUJpSbSDYk0k2
+                              - pqHfZKP75CvOlQylNhV4
                               - nPczCjzI2devNBz1zQrb
-                              - uYXf8XasLslADfZ2MB4u
-                              - gs0tAILXbY5DNrJrsM6F
-                              - DTKMou8ccj1ZaWGBiotd
-                              - vBKc2FfBKJfcZNyEt1n6
-                              - DYkrAHD8iwork3YSUBbs
-                              - 56AoDkrOh6qfVPDXZ7Pt
-                              - eR40ATw9ArzDf9h3v7t7
-                              - g6xIsTj2HwM6VR4iXFCw
-                              - lcMyyd2HUfFzxdCaC4Ta
-                              - 6aDn1KB0hjpdcocrUkmq
-                              - Sq93GQT4X1lKDXsQcixO
-                              - flHkNRp1BlvT73UL6gyz
-                              - 9yzdeviXkFddZ4Oz8Mok
-                              - pPdl9cQBQq4p6mRkZy2Z
-                              - zYcjlYFOd3taleS0gkk3
-                              - nzeAacJi50IvxcyDnMXa
-                              - ruirxsoakN0GWmGNIo04
-                              - TC0Zp7WVFzhA8zpTlRqV
-                              - ljo9gAlSqKOvF6D8sOsX
-                              - PPzYpIqttlTYA83688JI
-                              - 8JVbfL6oEdmuxKn5DK2C
-                              - iCrDUkL56s3C8sCRl7wb
-                              - wJqPPQ618aTW29mptyoc
-                              - EiNlNiXeDU1pqqOPrYMO
-                              - 4YYIPFl9wE5c4L2eu2Gb
-                              - 6F5Zhi321D3Oq7v1oNT4
-                              - YXpFCvM1S3JbWEJhoskW
-                              - LG95yZDEHg6fCZdQjLqj
-                              - CeNX9CMwmxDxUF5Q2Inm
-                              - aD6riP1btT197c6dACmy
-                              - mtrellq69YZsNwzUSyXh
-                              - dHd5gvgSOzSfduK4CvEg
-                              - eVItLK1UvXctxuaRV2Oq
-                              - esy0r39YPLQjOczyOib8
-                              - Tsns2HvNFKfGiNjllgqo
-                              - 1U02n4nD6AdIZ9CjF053
-                              - AeRdCCKzvd23BpJoofzx
-                              - LruHrtVF6PSyGItzMNHS
-                              - 1wGbFxmAM3Fgw63G1zZJ
-                              - hqfrgApggtO1785R4Fsn
-                              - MJ0RnG71ty4LH3dvNfSd
-                            default: EkK5I93UQWFDigLMpZcX
+                              - N2lVS1w4EtoT3dr4eOWO
+                              - IKne3meq5aSn9XLyUdCD
+                              - iP95p4xoKVk53GoZ742B
+                              - onwK4e9ZLuTAKqWW03F9
+                              - cjVigY5qzO86Huf0OWal
+                              - JBFqnCBsd6RMkjVDRZzb
+                              - SOYHLrjzK2X1ezoPC6cr
+                              - cgSgspJ2msm6clMCkdW9
+                              - FGY2WhTYpPnrIDTdsKH5
+                              - TX3LPaxmHKxFdv7VOQHJ
+                              - pFZP5JQG7iQjIQuC4Bku
+                              - XrExE9yKIg1WjnnlVkGX
+                              - SAz9YHcvj6GT2YYXdXww
+                              - CwhRBWXzGAHq8TQ4Fs17
+                              - EXAVITQu4vr4xnSDxMaL
+                              - bIHbv24MWmeRgasZH58o
                             x-apidog-enum:
-                              - value: EkK5I93UQWFDigLMpZcX
-                                name: ''
+                              - value: pNInz6obpgDQGcFmaJgB
+                                name: Adam - Dominant, Firm
                                 description: ''
-                              - value: Z3R5wn05IrDiVCyEkUrK
-                                name: ''
+                              - value: Xb7hH8MSUJpSbSDYk0k2
+                                name: Alice - Clear, Engaging Educator
                                 description: ''
-                              - value: NNl6r8mD7vthiJatiJt1
-                                name: ''
-                                description: ''
-                              - value: YOq2y2Up4RgXP2HyXjE5
-                                name: ''
-                                description: ''
-                              - value: B8gJV1IhpuegLxdpXFOE
-                                name: ''
-                                description: ''
-                              - value: 2zRM7PkgwBPiau2jvVXc
-                                name: ''
-                                description: ''
-                              - value: 1SM7GgM6IMuvQlz2BwM3
-                                name: ''
-                                description: ''
-                              - value: 5l5f8iK3YPeGga21rQIX
-                                name: ''
-                                description: ''
-                              - value: scOwDtmlUjD3prqpp97I
-                                name: ''
-                                description: ''
-                              - value: NOpBlnGInO9m6vDvFkFC
-                                name: ''
-                                description: ''
-                              - value: BZgkqPqms7Kj9ulSkVzn
-                                name: ''
-                                description: ''
-                              - value: wo6udizrrtpIxWGp2qJk
-                                name: ''
-                                description: ''
-                              - value: gU0LNdkMOQCOrPrwtbee
-                                name: ''
-                                description: ''
-                              - value: DGzg6RaUqxGRTHSBjfgF
-                                name: ''
-                                description: ''
-                              - value: x70vRnQBMBu4FAYhjJbO
-                                name: ''
-                                description: ''
-                              - value: Sm1seazb4gs7RSlUVw7c
-                                name: ''
-                                description: ''
-                              - value: P1bg08DkjqiVEzOn76yG
-                                name: ''
-                                description: ''
-                              - value: qDuRKMlYmrm8trt5QyBn
-                                name: ''
-                                description: ''
-                              - value: qXpMhyvQqiRxWQs4qSSB
-                                name: ''
-                                description: ''
-                              - value: TX3LPaxmHKxFdv7VOQHJ
-                                name: ''
-                                description: ''
-                              - value: N2lVS1w4EtoT3dr4eOWO
-                                name: ''
-                                description: ''
-                              - value: FGY2WhTYpPnrIDTdsKH5
-                                name: ''
-                                description: ''
-                              - value: kPzsL2i3teMYv0FxEYQ6
-                                name: ''
-                                description: ''
-                              - value: UgBBYS2sOqTuMpoF3BR0
-                                name: ''
-                                description: ''
-                              - value: hpp4J3VqNfWAUOO0d1Us
-                                name: ''
+                              - value: pqHfZKP75CvOlQylNhV4
+                                name: Bill - Wise, Mature, Balanced
                                 description: ''
                               - value: nPczCjzI2devNBz1zQrb
-                                name: ''
+                                name: Brian - Deep, Resonant and Comforting
                                 description: ''
-                              - value: uYXf8XasLslADfZ2MB4u
-                                name: ''
+                              - value: N2lVS1w4EtoT3dr4eOWO
+                                name: Callum - Husky Trickster
                                 description: ''
-                              - value: gs0tAILXbY5DNrJrsM6F
-                                name: ''
+                              - value: IKne3meq5aSn9XLyUdCD
+                                name: Charlie - Deep, Confident, Energetic
                                 description: ''
-                              - value: DTKMou8ccj1ZaWGBiotd
-                                name: ''
+                              - value: iP95p4xoKVk53GoZ742B
+                                name: Chris - Charming, Down-to-Earth
                                 description: ''
-                              - value: vBKc2FfBKJfcZNyEt1n6
-                                name: ''
+                              - value: onwK4e9ZLuTAKqWW03F9
+                                name: Daniel - Steady Broadcaster
                                 description: ''
-                              - value: DYkrAHD8iwork3YSUBbs
-                                name: ''
+                              - value: cjVigY5qzO86Huf0OWal
+                                name: Eric - Smooth, Trustworthy
                                 description: ''
-                              - value: 56AoDkrOh6qfVPDXZ7Pt
-                                name: ''
+                              - value: JBFqnCBsd6RMkjVDRZzb
+                                name: George - Warm, Captivating Storyteller
                                 description: ''
-                              - value: eR40ATw9ArzDf9h3v7t7
-                                name: ''
+                              - value: SOYHLrjzK2X1ezoPC6cr
+                                name: Harry - Fierce Warrior
                                 description: ''
-                              - value: g6xIsTj2HwM6VR4iXFCw
-                                name: ''
+                              - value: cgSgspJ2msm6clMCkdW9
+                                name: Jessica - Playful, Bright, Warm
                                 description: ''
-                              - value: lcMyyd2HUfFzxdCaC4Ta
-                                name: ''
+                              - value: FGY2WhTYpPnrIDTdsKH5
+                                name: Laura - Enthusiast, Quirky Attitude
                                 description: ''
-                              - value: 6aDn1KB0hjpdcocrUkmq
-                                name: ''
+                              - value: TX3LPaxmHKxFdv7VOQHJ
+                                name: Liam - Energetic, Social Media Creator
                                 description: ''
-                              - value: Sq93GQT4X1lKDXsQcixO
-                                name: ''
+                              - value: pFZP5JQG7iQjIQuC4Bku
+                                name: Lily - Velvety Actress
                                 description: ''
-                              - value: flHkNRp1BlvT73UL6gyz
-                                name: ''
+                              - value: XrExE9yKIg1WjnnlVkGX
+                                name: Matilda - Knowledgable, Professional
                                 description: ''
-                              - value: 9yzdeviXkFddZ4Oz8Mok
-                                name: ''
+                              - value: SAz9YHcvj6GT2YYXdXww
+                                name: River - Relaxed, Neutral, Informative
                                 description: ''
-                              - value: pPdl9cQBQq4p6mRkZy2Z
-                                name: ''
+                              - value: CwhRBWXzGAHq8TQ4Fs17
+                                name: Roger - Laid-Back, Casual, Resonant
                                 description: ''
-                              - value: zYcjlYFOd3taleS0gkk3
-                                name: ''
+                              - value: EXAVITQu4vr4xnSDxMaL
+                                name: Sarah - Mature, Reassuring, Confident
                                 description: ''
-                              - value: nzeAacJi50IvxcyDnMXa
-                                name: ''
-                                description: ''
-                              - value: ruirxsoakN0GWmGNIo04
-                                name: ''
-                                description: ''
-                              - value: TC0Zp7WVFzhA8zpTlRqV
-                                name: ''
-                                description: ''
-                              - value: ljo9gAlSqKOvF6D8sOsX
-                                name: ''
-                                description: ''
-                              - value: PPzYpIqttlTYA83688JI
-                                name: ''
-                                description: ''
-                              - value: 8JVbfL6oEdmuxKn5DK2C
-                                name: ''
-                                description: ''
-                              - value: iCrDUkL56s3C8sCRl7wb
-                                name: ''
-                                description: ''
-                              - value: wJqPPQ618aTW29mptyoc
-                                name: ''
-                                description: ''
-                              - value: EiNlNiXeDU1pqqOPrYMO
-                                name: ''
-                                description: ''
-                              - value: 4YYIPFl9wE5c4L2eu2Gb
-                                name: ''
-                                description: ''
-                              - value: 6F5Zhi321D3Oq7v1oNT4
-                                name: ''
-                                description: ''
-                              - value: YXpFCvM1S3JbWEJhoskW
-                                name: ''
-                                description: ''
-                              - value: LG95yZDEHg6fCZdQjLqj
-                                name: ''
-                                description: ''
-                              - value: CeNX9CMwmxDxUF5Q2Inm
-                                name: ''
-                                description: ''
-                              - value: aD6riP1btT197c6dACmy
-                                name: ''
-                                description: ''
-                              - value: mtrellq69YZsNwzUSyXh
-                                name: ''
-                                description: ''
-                              - value: dHd5gvgSOzSfduK4CvEg
-                                name: ''
-                                description: ''
-                              - value: eVItLK1UvXctxuaRV2Oq
-                                name: ''
-                                description: ''
-                              - value: esy0r39YPLQjOczyOib8
-                                name: ''
-                                description: ''
-                              - value: Tsns2HvNFKfGiNjllgqo
-                                name: ''
-                                description: ''
-                              - value: 1U02n4nD6AdIZ9CjF053
-                                name: ''
-                                description: ''
-                              - value: AeRdCCKzvd23BpJoofzx
-                                name: ''
-                                description: ''
-                              - value: LruHrtVF6PSyGItzMNHS
-                                name: ''
-                                description: ''
-                              - value: 1wGbFxmAM3Fgw63G1zZJ
-                                name: ''
-                                description: ''
-                              - value: hqfrgApggtO1785R4Fsn
-                                name: ''
-                                description: ''
-                              - value: MJ0RnG71ty4LH3dvNfSd
-                                name: ''
+                              - value: bIHbv24MWmeRgasZH58o
+                                name: Will - Relaxed Optimist
                                 description: ''
                             examples:
-                              - EkK5I93UQWFDigLMpZcX
+                              - TX3LPaxmHKxFdv7VOQHJ
                         x-apidog-orders:
                           - text
                           - voice
                         x-apidog-ignore-properties: []
                       examples:
                         - - text: I have a pen, I have an apple, ah, Apple pen~
-                            voice: EkK5I93UQWFDigLMpZcX
+                            voice: TX3LPaxmHKxFdv7VOQHJ
                           - text: a happy dog
-                            voice: Z3R5wn05IrDiVCyEkUrK
+                            voice: cgSgspJ2msm6clMCkdW9
                           - text: a happy cat
-                            voice: NNl6r8mD7vthiJatiJt1
+                            voice: nPczCjzI2devNBz1zQrb
                     stability:
                       type: number
                       description: >-
@@ -625,8 +400,8 @@ paths:
                     language_code:
                       type: string
                       description: >-
-                        Language code for the speech. Default is empty string or
-                        omit the parameter for automatic language detection.
+                        Language code for the speech. Omit this parameter for
+                        automatic language detection.
                       enum:
                         - af
                         - ar
@@ -718,11 +493,11 @@ paths:
               input:
                 dialogue:
                   - text: I have a pen, I have an apple, ah, Apple pen~
-                    voice: EkK5I93UQWFDigLMpZcX
+                    voice: TX3LPaxmHKxFdv7VOQHJ
                   - text: a happy dog
-                    voice: Z3R5wn05IrDiVCyEkUrK
+                    voice: cgSgspJ2msm6clMCkdW9
                   - text: a happy cat
-                    voice: NNl6r8mD7vthiJatiJt1
+                    voice: nPczCjzI2devNBz1zQrb
                 stability: 0.5
       responses:
         '200':
@@ -786,12 +561,6 @@ paths:
                       - code
                       - msg
                       - data
-              example:
-                code: 200
-                msg: success
-                data:
-                  taskId: task_elevenlabs_1765185448724
-                  recordId: elevenlabs_1765185448724
           headers: {}
           x-apidog-name: ''
         '500':
@@ -991,7 +760,7 @@ paths:
                             param: >-
                               {"input":"{\"dialogue\":[{\"text\":\"I have a pen,
                               I have an apple, ah, Apple
-                              pen~\",\"voice\":\"EkK5I93UQWFDigLMpZcX\"}],\"stability\":0.5}","callBackUrl":"https://example.com/callback","model":"elevenlabs/text-to-dialogue-v3"}
+                              pen~\",\"voice\":\"TX3LPaxmHKxFdv7VOQHJ\"}],\"stability\":0.5}","callBackUrl":"https://example.com/callback","model":"elevenlabs/text-to-dialogue-v3"}
                             resultJson: >-
                               {"resultUrls":["https://example.com/generated-audio.mp3"],"resultObject":null}
                             costTime: 12
@@ -1011,7 +780,7 @@ paths:
                             param: >-
                               {"input":"{\"dialogue\":[{\"text\":\"I have a pen,
                               I have an apple, ah, Apple
-                              pen~\",\"voice\":\"EkK5I93UQWFDigLMpZcX\"}],\"stability\":0.5}","callBackUrl":"https://example.com/callback","model":"elevenlabs/text-to-dialogue-v3"}
+                              pen~\",\"voice\":\"TX3LPaxmHKxFdv7VOQHJ\"}],\"stability\":0.5}","callBackUrl":"https://example.com/callback","model":"elevenlabs/text-to-dialogue-v3"}
                             failCode: '400'
                             failMsg: <error detail>
                             costTime: 12

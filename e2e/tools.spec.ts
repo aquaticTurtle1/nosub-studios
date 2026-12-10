@@ -11,7 +11,7 @@ test("the grid shows every tool by section and opens its own panel", async ({ pa
   await expect(page.getByRole("heading", { name: "Tools", level: 1 })).toBeVisible({ timeout: 30_000 });
   for (const s of ["Image", "Video", "Audio", "Characters and voices"]) await expect(page.getByRole("heading", { name: s, level: 2 })).toBeVisible();
   await expect(page.locator('main a[href^="/tools/"]')).toHaveCount(TOOLS.length);
-  await expect(page.getByRole("link", { name: /Upscale image/ })).toContainText("2 engines");
+  await expect(page.getByRole("link", { name: /Upscale image/ })).toContainText("3 engines");
 
   await page.getByRole("link", { name: /^Remove background/ }).click();
   await expect(page).toHaveURL(/\/tools\/remove-background$/);
@@ -36,7 +36,7 @@ test("Upscale image: References, engine switch, required setting, and its own dr
   await expect(page.getByTestId("resolved-model")).toHaveText("recraft/crisp-upscale");
 
   const engines = page.getByRole("radiogroup", { name: "Engine" });
-  await expect(engines.getByRole("radio")).toHaveText(["Recraft Crisp", "Topaz"]);
+  await expect(engines.getByRole("radio")).toHaveText(["Recraft Crisp", "Topaz", "Kie"]);
   await engines.getByRole("radio", { name: "Topaz" }).click();
   await expect(page.getByTestId("resolved-model")).toHaveText("topaz/image-upscale");
   await expect(page.getByTestId("ref-thumb")).toHaveCount(1);

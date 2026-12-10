@@ -148,6 +148,12 @@ paths:
                       default: '5'
                       examples:
                         - '5'
+                    nsfw_checker:
+                      type: boolean
+                      description: >-
+                        Defaults to false. When false, no additional content
+                        filtering is applied and results are returned directly
+                        by the model.
                   required:
                     - prompt
                     - image_url
@@ -160,21 +166,13 @@ paths:
                   x-apidog-refs:
                     01KWKMR03MX9CVVNRTQQHMG7VD:
                       $ref: '#/components/schemas/nsfw_checker'
-                  x--orders:
-                    - prompt
-                    - image_url
-                    - resolution
-                    - duration
-                  x--ignore-properties: []
+                  x-apidog-ignore-properties:
+                    - nsfw_checker
               x-apidog-orders:
                 - model
                 - callBackUrl
                 - input
-              x--orders:
-                - model
-                - callBackUrl
-                - input
-              x--ignore-properties: []
+              x-apidog-ignore-properties: []
             example:
               model: bytedance/v1-pro-fast-image-to-video
               callBackUrl: https://your-domain.com/api/callback
@@ -398,9 +396,7 @@ components:
             applied and results are returned directly by the model.
       x-apidog-orders:
         - nsfw_checker
-      x--orders:
-        - nsfw_checker
-      x--ignore-properties: []
+      x-apidog-ignore-properties: []
       x-apidog-folder: ''
     response not with recordId:
       type: object
@@ -447,18 +443,12 @@ components:
                 - dc1928bfcbc77cb6c85f3359a9c718b3
           x-apidog-orders:
             - taskId
-          x--orders:
-            - taskId
-          x--ignore-properties: []
+          x-apidog-ignore-properties: []
       x-apidog-orders:
         - code
         - msg
         - data
-      x--orders:
-        - code
-        - msg
-        - data
-      x--ignore-properties: []
+      x-apidog-ignore-properties: []
       x-apidog-folder: ''
   securitySchemes:
     BearerAuth:

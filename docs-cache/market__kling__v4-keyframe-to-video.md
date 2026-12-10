@@ -19,6 +19,37 @@ paths:
         and `@last_frame`.
 
 
+        ## Resolution and HDR
+
+
+        `resolution` sets the frame size and `dynamic_range` sets SDR or HDR;
+        the two are set independently.
+
+
+        | `resolution` | `dynamic_range` | Output (16:9, MP4) |
+
+        |---|---|---|
+
+        | `720p` | `sdr` | 1280×720 |
+
+        | `1080p` | `sdr` | 1920×1080 |
+
+        | `4k` | `sdr` | 3840×2160, H.264 8-bit |
+
+        | `1080p` | `hdr` | 1920×1080, HEVC 10-bit, BT.2020, HLG |
+
+        | `4k` | `hdr` | 3840×2160, HEVC 10-bit, BT.2020, HLG |
+
+        | `720p` | `hdr` | Not supported, returns a parameter error |
+
+
+        - 4K and HDR files are larger and take longer. Measured for a 5-second
+        video: 4K about 164 s, 1080p HDR about 156 s, 4K HDR about 226 s.
+
+        - If a `4k` or `hdr` task cannot get a result at that spec, the task
+        fails; it never falls back to 1080p SDR.
+
+
         ## Query Task Status
 
 
@@ -167,8 +198,47 @@ paths:
                       enum:
                         - 720p
                         - 1080p
+                        - 4k
                       default: 720p
-                      description: 'Output resolution. `720p` or `1080p`. Default: `720p`. '
+                      description: >-
+                        Output resolution. Default: `720p`.
+
+
+                        - `720p`: 1280×720 (16:9)
+
+                        - `1080p`: 1920×1080 (16:9)
+
+                        - `4k`: 3840×2160 (16:9)
+
+
+                        Sizes for other aspect ratios scale accordingly. `4k`
+                        takes noticeably longer to generate (about 160 seconds
+                        for a 5-second video).
+                    dynamic_range:
+                      type: string
+                      enum:
+                        - sdr
+                        - hdr
+                      default: sdr
+                      description: >-
+                        Dynamic range of the output video. Optional. Default:
+                        `sdr`.
+
+
+                        - `sdr`: standard dynamic range, H.264 8-bit MP4
+
+                        - `hdr`: high dynamic range, HEVC (H.265) 10-bit,
+                        BT.2020, HLG
+
+
+                        `hdr` only works with `resolution` set to `1080p` or
+                        `4k`; `720p` with `hdr` is rejected with a parameter
+                        error. HLG/HEVC playback is not supported by every
+                        browser, player, or transcoding pipeline and may look
+                        washed out or fail to play, so check your playback chain
+                        before using `hdr`. If a `4k` or `hdr` result cannot be
+                        produced at that spec, the task fails instead of falling
+                        back to 1080p SDR.
                     aspect_ratio:
                       type: string
                       enum:
@@ -177,6 +247,8 @@ paths:
                         - '9:16'
                         - '1:1'
                         - '21:9'
+                        - '4:3'
+                        - '3:4'
                       description: >-
                         Output aspect ratio. Only used when no frame is provided
                         (text-to-video); default is `16:9`. If any frame is
@@ -212,6 +284,7 @@ paths:
                     - prompt
                     - duration
                     - resolution
+                    - dynamic_range
                     - aspect_ratio
                     - first_frame_url
                     - keyframe_urls
@@ -229,6 +302,7 @@ paths:
                   @keyframe_1, and arrives at the party in @last_frame
                 duration: 10
                 resolution: 720p
+                dynamic_range: sdr
                 first_frame_url: https://example.com/first.png
                 keyframe_urls:
                   - https://example.com/street.png
@@ -312,11 +386,6 @@ paths:
                   - code
                   - msg
                   - data
-              example:
-                code: 200
-                msg: success
-                data:
-                  taskId: task_kling-4.0-keyframe-to-video_abc123
           headers: {}
           x-apidog-name: ''
       security:

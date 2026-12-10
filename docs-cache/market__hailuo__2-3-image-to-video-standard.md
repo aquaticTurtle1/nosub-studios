@@ -108,9 +108,9 @@ paths:
                     prompt:
                       description: >-
                         Text prompt describing the desired video animation (Max
-                        length: 5000 characters)
+                        length: 3000 characters)
                       type: string
-                      maxLength: 5000
+                      maxLength: 3000
                       examples:
                         - >-
                           Two armored medieval knights clash in an intense duel

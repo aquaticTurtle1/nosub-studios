@@ -55,10 +55,10 @@ paths:
         * In Non-custom Mode (`custom_mode: false`):
           * `prompt` is optional; it serves as the core idea, and lyrics are generated automatically (not a strict match), maximum 3000 characters
           * `lyrics` can be used as a lyrics attachment together with `prompt`
-          * At least one of `image_urls`, `video_urls`, `audio_urls`, `style`, or `lyrics` must be provided; generation is rejected if all are empty
-          * `image_urls`, `video_urls`, and `audio_urls` are only valid in this mode
+          * At least one of `image_urls`, `video_urls`, `audio_urls`, `midi_urls`, `style`, or `lyrics` must be provided; generation is rejected if all are empty
+          * `image_urls`, `video_urls`, `audio_urls`, and `midi_urls` are only valid in this mode
           * Do not pass parameters that are only effective in custom mode: `duration`, `vocal_gender`, `style_weight`, `weirdness_constraint`, `audio_weight`, `variety`
-          * Total attachments must not exceed 10: `style` + `lyrics` + `image_urls` + `video_urls` + `audio_urls`
+          * Total attachments must not exceed 10: `style` + `lyrics` + `image_urls` + `video_urls` + `audio_urls` + `midi_urls`
 
         ### Optional Parameters
 
@@ -83,6 +83,12 @@ paths:
         * `audio_urls` (array): Audio references. Only effective when
         `custom_mode` is `false`. Duration must be between 6 seconds and 30
         minutes; each file no more than 500 MB.
+
+        * `midi_urls` (array): MIDI references. Only effective when
+        `custom_mode` is `false`. Currently up to 1 file, each no more than 256
+        KB, and must start with the standard `MThd\x00\x00\x00\x06` header.
+        Supported formats: mid, midi. Only supported by `V6_WILD`; other models
+        will be switched to `V6_WILD`.
 
         * `style` (string): Music style specification. See character limits in
         Parameter Details above.
@@ -200,9 +206,10 @@ paths:
 
                         `prompt` is not required. In non-custom mode, provide at
                         least one of `image_urls`, `video_urls`, `audio_urls`,
-                        `style`, or `lyrics`. In custom mode, provide at least
-                        one of `style`, `lyrics`, or `negative_tags`. Generation
-                        is rejected if all related inputs are empty.
+                        `midi_urls`, `style`, or `lyrics`. In custom mode,
+                        provide at least one of `style`, `lyrics`, or
+                        `negative_tags`. Generation is rejected if all related
+                        inputs are empty.
                       examples:
                         - A calm and relaxing piano track with soft melodies
                     style:
@@ -487,6 +494,29 @@ paths:
 
                         - Supported formats: mp4, mov, and webm
                       maxItems: 1
+                    midi_urls:
+                      type: array
+                      maxItems: 1
+                      description: >-
+                        MIDI references. Only effective when
+                        `custom_mode=false`.
+
+                        - Optional
+
+                        - Currently up to 1 MIDI file; multiple MIDI files in
+                        one request are not supported
+
+                        - Supported formats: `mid`, `midi`
+
+                        - Each file must not exceed 256 KB and must start with
+                        the standard `MThd\x00\x00\x00\x06` header
+
+                        - Only supported by `V6_WILD`; if another model is
+                        passed, it will be switched to `V6_WILD`
+                      items:
+                        type: string
+                      examples:
+                        - - https://example.com/midi/reference.mid
                   required:
                     - custom_mode
                     - instrumental
@@ -497,6 +527,7 @@ paths:
                     - image_urls
                     - video_urls
                     - audio_urls
+                    - midi_urls
                     - style
                     - title
                     - custom_mode

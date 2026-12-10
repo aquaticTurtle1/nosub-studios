@@ -59,6 +59,17 @@ paths:
           application/json:
             schema:
               properties:
+                model:
+                  default: ideogram/character-remix
+                  description: |-
+                    The model name to use for generation. Required field.
+
+                    - Must be `ideogram/character-remix` for this endpoint
+                  enum:
+                    - ideogram/character-remix
+                  examples:
+                    - ideogram/character-remix
+                  type: string
                 callBackUrl:
                   description: >-
                     The URL to receive generation task completion updates.
@@ -87,71 +98,6 @@ paths:
                 input:
                   description: Input parameters for the generation task
                   properties:
-                    expand_prompt:
-                      description: >-
-                        Determine if MagicPrompt should be used in generating
-                        the request or not. Default value: true (Boolean value
-                        (true/false))
-                      examples:
-                        - true
-                      type: boolean
-                    image_size:
-                      default: square_hd
-                      description: Output image size.
-                      enum:
-                        - square
-                        - square_hd
-                        - portrait_4_3
-                        - portrait_16_9
-                        - landscape_4_3
-                        - landscape_16_9
-                      examples:
-                        - square_hd
-                      type: string
-                    image_url:
-                      description: >-
-                        The image URL to remix (File URL after upload, not file
-                        content; Accepted types: image/jpeg, image/png,
-                        image/webp; Max size: 10.0MB)
-                      examples:
-                        - >-
-                          https://file.aiquickdraw.com/custom-page/akr/section-images/1755768466167d0tiuc6e.webp
-                      type: string
-                    image_urls:
-                      description: >-
-                        A set of images to use as style references (maximum
-                        total size 10MB across all style references). The images
-                        should be in JPEG, PNG or WebP format (File URL after
-                        upload, not file content; Accepted types: image/jpeg,
-                        image/png, image/webp; Max size: 10.0MB)
-                      examples:
-                        - []
-                      items:
-                        format: uri
-                        type: string
-                      type: array
-                      maxItems: 5
-                    negative_prompt:
-                      description: >-
-                        Description of what to exclude from an image.
-                        Descriptions in the prompt take precedence to
-                        descriptions in the negative prompt. Default value: ""
-                        (Max length: 500 characters)
-                      examples:
-                        - ''
-                      maxLength: 500
-                      type: string
-                    num_images:
-                      default: '1'
-                      description: Number of images to generate.
-                      enum:
-                        - '1'
-                        - '2'
-                        - '3'
-                        - '4'
-                      examples:
-                        - '1'
-                      type: string
                     prompt:
                       description: >-
                         The prompt to remix the image with (Max length: 5000
@@ -179,6 +125,15 @@ paths:
                           illuminated storefronts above.
                       maxLength: 5000
                       type: string
+                    image_url:
+                      description: >-
+                        The image URL to remix (File URL after upload, not file
+                        content; Accepted types: image/jpeg, image/png,
+                        image/webp; Max size: 10.0MB)
+                      examples:
+                        - >-
+                          https://file.aiquickdraw.com/custom-page/akr/section-images/1755768466167d0tiuc6e.webp
+                      type: string
                     reference_image_urls:
                       description: >-
                         A set of images to use as character references.
@@ -196,18 +151,6 @@ paths:
                         type: string
                       type: array
                       maxItems: 1
-                    reference_mask_urls:
-                      description: >-
-                        A set of masks to apply to the character references.
-                        Currently only 1 mask is supported, rest will be
-                        ignored. (maximum total size 10MB across all character
-                        references). The masks should be in JPEG, PNG or WebP
-                        format (File URL after upload, not file content;
-                        Accepted types: image/jpeg, image/png, image/webp; Max
-                        size: 10.0MB)
-                      examples:
-                        - ''
-                      type: string
                     rendering_speed:
                       default: BALANCED
                       description: 'The rendering speed to use. Default value: "BALANCED"'
@@ -217,6 +160,48 @@ paths:
                         - QUALITY
                       examples:
                         - BALANCED
+                      type: string
+                    style:
+                      default: AUTO
+                      description: 'The style type to generate with. Default value: "AUTO"'
+                      enum:
+                        - AUTO
+                        - REALISTIC
+                        - FICTION
+                      examples:
+                        - AUTO
+                      type: string
+                    expand_prompt:
+                      description: >-
+                        Determine if MagicPrompt should be used in generating
+                        the request or not. Default value: true (Boolean value
+                        (true/false))
+                      examples:
+                        - true
+                      type: boolean
+                    image_size:
+                      default: square_hd
+                      description: Output image size.
+                      enum:
+                        - square
+                        - square_hd
+                        - portrait_4_3
+                        - portrait_16_9
+                        - landscape_4_3
+                        - landscape_16_9
+                      examples:
+                        - square_hd
+                      type: string
+                    num_images:
+                      default: '1'
+                      description: Number of images to generate.
+                      enum:
+                        - '1'
+                        - '2'
+                        - '3'
+                        - '4'
+                      examples:
+                        - '1'
                       type: string
                     seed:
                       description: Seed for the random number generator
@@ -231,19 +216,45 @@ paths:
                       maximum: 1
                       minimum: 0.1
                       type: number
-                    style:
-                      default: AUTO
-                      description: 'The style type to generate with. Default value: "AUTO"'
-                      enum:
-                        - AUTO
-                        - REALISTIC
-                        - FICTION
+                    negative_prompt:
+                      description: >-
+                        Description of what to exclude from an image.
+                        Descriptions in the prompt take precedence to
+                        descriptions in the negative prompt. Default value: ""
+                        (Max length: 500 characters)
                       examples:
-                        - AUTO
+                        - ''
+                      maxLength: 500
+                      type: string
+                    image_urls:
+                      description: >-
+                        A set of images to use as style references (maximum
+                        total size 10MB across all style references). The images
+                        should be in JPEG, PNG or WebP format (File URL after
+                        upload, not file content; Accepted types: image/jpeg,
+                        image/png, image/webp; Max size: 10.0MB)
+                      examples:
+                        - []
+                      items:
+                        format: uri
+                        type: string
+                      type: array
+                      maxItems: 5
+                    reference_mask_urls:
+                      description: >-
+                        A set of masks to apply to the character references.
+                        Currently only 1 mask is supported, rest will be
+                        ignored. (maximum total size 10MB across all character
+                        references). The masks should be in JPEG, PNG or WebP
+                        format (File URL after upload, not file content;
+                        Accepted types: image/jpeg, image/png, image/webp; Max
+                        size: 10.0MB)
+                      examples:
+                        - ''
                       type: string
                   required:
-                    - image_url
                     - prompt
+                    - image_url
                     - reference_image_urls
                   type: object
                   x-apidog-orders:
@@ -260,32 +271,7 @@ paths:
                     - negative_prompt
                     - image_urls
                     - reference_mask_urls
-                  x--orders:
-                    - expand_prompt
-                    - image_size
-                    - image_url
-                    - image_urls
-                    - negative_prompt
-                    - num_images
-                    - prompt
-                    - reference_image_urls
-                    - reference_mask_urls
-                    - rendering_speed
-                    - seed
-                    - strength
-                    - style
-                  x--ignore-properties: []
-                model:
-                  default: ideogram/character-remix
-                  description: |-
-                    The model name to use for generation. Required field.
-
-                    - Must be `ideogram/character-remix` for this endpoint
-                  enum:
-                    - ideogram/character-remix
-                  examples:
-                    - ideogram/character-remix
-                  type: string
+                  x-apidog-ignore-properties: []
               required:
                 - model
               type: object
@@ -293,11 +279,7 @@ paths:
                 - model
                 - callBackUrl
                 - input
-              x--orders:
-                - callBackUrl
-                - input
-                - model
-              x--ignore-properties: []
+              x-apidog-ignore-properties: []
             example:
               model: ideogram/character-remix
               callBackUrl: https://your-domain.com/api/callback
@@ -619,18 +601,12 @@ components:
                 - dc1928bfcbc77cb6c85f3359a9c718b3
           x-apidog-orders:
             - taskId
-          x--orders:
-            - taskId
-          x--ignore-properties: []
+          x-apidog-ignore-properties: []
       x-apidog-orders:
         - code
         - msg
         - data
-      x--orders:
-        - code
-        - msg
-        - data
-      x--ignore-properties: []
+      x-apidog-ignore-properties: []
       x-apidog-folder: ''
   securitySchemes:
     BearerAuth:

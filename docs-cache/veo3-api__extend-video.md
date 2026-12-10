@@ -369,15 +369,17 @@ paths:
                     model:
                       type: string
                       description: >-
-                        Extension tier: "fast" (default), "quality" or "lite".
-                        Billed per extension at the chosen tier.
+                        Extension tier: "lite" (default), "fast" or "quality".
+                        fast and quality are no longer available as of
+                        2026-12-09; please use lite. Billed per extension at the
+                        chosen tier.
                       enum:
                         - fast
                         - quality
                         - lite
-                      default: fast
+                      default: lite
                       examples:
-                        - fast
+                        - lite
                     watermark:
                       type: string
                       description: >-

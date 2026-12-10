@@ -25,6 +25,8 @@ const EXCLUDE = [
   /\/market\/kimi\//,
   /\/market\/deepseek/,
   /\/old-model\//,
+  /\/market\/kie\/nsfw-moderation/, // moderation endpoint, not a generator
+  /docs\.kie\.ai\/[0-9a-f]{10}\.md$/, // untitled Chinese-only duplicates (e.g. Seedream5.5 文生图)
 ];
 
 async function main() {

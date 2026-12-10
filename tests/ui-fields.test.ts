@@ -70,7 +70,7 @@ describe("file limits from docs", () => {
 });
 
 describe("references → request payload", () => {
-  const fields = layoutFields(model("kling/v2-1-pro").variants[0].schema).refFields;
+  const fields = layoutFields(model("kling/v25-turbo-image-to-video-pro").variants[0].schema).refFields;
 
   it("fills required fields first and respects capacity", () => {
     const refs = assignTargets(
@@ -84,7 +84,7 @@ describe("references → request payload", () => {
     expect(refs.map((r) => r.target)).toEqual(["image_url", "tail_image_url", null]);
     const input = mergeRefs({ prompt: "x", duration: "5" }, refs, fields);
     expect(input).toEqual({ prompt: "x", duration: "5", image_url: "A", tail_image_url: "B" });
-    expect(validateInput(model("kling/v2-1-pro").variants[0].schema, input).ok).toBe(true);
+    expect(validateInput(model("kling/v25-turbo-image-to-video-pro").variants[0].schema, input).ok).toBe(true);
   });
 
   it("keeps a valid manual target", () => {

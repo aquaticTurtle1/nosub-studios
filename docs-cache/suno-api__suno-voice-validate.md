@@ -49,6 +49,12 @@ paths:
         :::
 
 
+        When polling Get Task Details, read the phrase from
+        resultJson.data.verify_phrase_text. The task state stays "generating"
+        while it waits for the user's recording, so stop polling as soon as
+        verify_phrase_text appears instead of waiting for "success".
+
+
         ## Next Step
 
 

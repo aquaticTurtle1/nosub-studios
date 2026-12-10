@@ -57,12 +57,13 @@ paths:
 
 
         Get the Voice ID: the Voice ID is the taskId of your validation-phrase
-        task, which create-voice also returns in resultJson.resultUrls[0].
-        create-voice returns success immediately; that only means the request
-        was accepted. The voice is ready when the validation-phrase task changes
-        to state "success" (usually within a minute). If it changes to "fail",
-        the recording did not pass verification. Receive the result on the
-        validation-phrase task's callBackUrl (data.status is "success" or
+        task, which create-voice also returns in resultJson.resultUrls[0]. Use
+        this Voice ID, not the create-voice taskId, as task_id in Check Voice
+        Availability. create-voice returns success immediately; that only means
+        the request was accepted. The voice is ready when the validation-phrase
+        task changes to state "success" (usually within a minute). If it changes
+        to "fail", the recording did not pass verification. Receive the result
+        on the validation-phrase task's callBackUrl (data.status is "success" or
         "fail"), or poll Get Task Details with that taskId. To use the voice,
         pass the Voice ID as persona_id together with persona_model:
         "voice_persona" in Generate Music.
