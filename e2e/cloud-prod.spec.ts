@@ -35,7 +35,7 @@ test("page works under the CSP", async ({ page }) => {
   });
   await page.goto("/");
   // Hydration needs the nonce'd scripts: the key dialog only opens when React runs.
-  await page.getByRole("button", { name: "Connect API key" }).click();
+  await page.getByRole("button", { name: "Get started" }).first().click();
   await expect(page.getByRole("dialog")).toBeVisible();
   expect(violations).toEqual([]);
   expect(await page.evaluate(() => (window as unknown as { __csp: string[] }).__csp)).toEqual([]);

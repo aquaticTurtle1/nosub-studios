@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import * as yaml from "js-yaml";
+import { keepLastKnownPrices } from "../lib/catalog/pricing";
 import { syntaxFor } from "../lib/catalog/prompt-syntax";
 import type { Catalog, CatalogModel, Category, Family, JsonSchema, PriceRow } from "../lib/catalog/types";
 import { layoutFields } from "../lib/ui/fields";
@@ -248,6 +249,7 @@ const PRICE_ALIASES: [string, string][] = [
   ["google/gemini-3-8-flash-tts", "Gemini 3.8 Flash TTS"],
   ["nano-banana-pro", "Google nano banana pro"],
   ["happyhorse/", "HappyHorse-1.0"],
+  ["bytedance/seed-audio-1-5", "Seed Audio 1.5"],
   ["happywan/video-prime", "HappyWan Prime"],
   ["happywan/", "HappyWan"],
   // "MiniMax H3 Image" would otherwise outrank "MiniMax H3" for minimax-h3/image-to-video.
@@ -318,7 +320,12 @@ function buildPriceMatcher(rows: RawPrice[]) {
         }
         // Families priced per endpoint (Suno, Veo): keep rows naming this endpoint.
         const words = (candidates[1] ?? "").split("/").pop()!.split("-").filter((w) => w.length > 2);
-        if (rows.length > 1 && words.length) {
+        if (rows.length > 1 && candidates[0].startsWith("bytedance/seed-audio")) {
+          // Seed Audio rows are named per endpoint ("…, video dubbing, …"): match the slug phrase.
+          const phrase = compact(candidates[0].split("/").pop()!);
+          const narrowed = rows.filter((r) => compact(r.modelDescription).includes(phrase));
+          if (narrowed.length) rows = narrowed;
+        } else if (rows.length > 1 && words.length) {
           const narrowed = rows.filter((r) => words.every((w) => compact(r.modelDescription).includes(compact(w))));
           if (narrowed.length) rows = narrowed;
         }
@@ -448,6 +455,9 @@ function main() {
       });
     }
   }
+
+  const prev = fs.existsSync(OUT_FILE) ? (JSON.parse(fs.readFileSync(OUT_FILE, "utf8")) as Catalog).models : [];
+  for (const k of keepLastKnownPrices(models, prev)) console.warn(`  ! ${k}: no price in the pricing list, kept last known price`);
 
   const catalog: Catalog = {
     generatedAt: new Date().toISOString(),

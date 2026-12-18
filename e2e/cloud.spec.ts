@@ -61,8 +61,9 @@ function spyOnStudio(context: BrowserContext) {
 
 async function connectKey(page: Page, key = E2E_KEY) {
   await page.goto("/");
-  await page.getByRole("button", { name: "Connect API key" }).click();
-  const dialog = page.getByRole("dialog");
+  await page.getByRole("button", { name: "Get started" }).first().click();
+  await page.getByRole("dialog").getByRole("button", { name: "Connect API key" }).click();
+  const dialog = page.getByRole("dialog").filter({ has: page.getByLabel("API key") });
   await dialog.getByLabel("API key").fill(key);
   await dialog.getByRole("button", { name: "Connect API key" }).click();
   // Onboarding unmounts as soon as the key is stored, taking the dialog with it; the account pill shows the balance.
@@ -186,7 +187,7 @@ test("disconnect wipes the key", async ({ page }) => {
   await page.getByRole("button", { name: "Manage API key" }).click();
   await page.getByRole("button", { name: "Disconnect key" }).click();
   await page.reload();
-  await expect(page.getByRole("heading", { name: /Get started with/ })).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByRole("button", { name: "Get started" }).first()).toBeVisible({ timeout: 20_000 });
   const stored = await page.evaluate(async () => {
     const db = await new Promise<IDBDatabase>((res, rej) => {
       const r = indexedDB.open("studio-vault");
@@ -282,6 +283,8 @@ test("large reference bypasses Studio server", async ({ page, context }) => {
 
 test("expiry badge", async ({ page }) => {
   await connectKey(page);
+  await page.goto("/explore"); // opens the local DB the seed below writes to
+  await expect(page.getByRole("heading", { name: "What are we making?" })).toBeVisible();
   await page.goto("/library");
   const day = 86_400_000;
   const seed = (id: string, completedAt: number) => ({
@@ -327,7 +330,7 @@ test("a cloud result shows in the library and Explore, and can be picked as a re
   await page.goto("/library");
   await expect(results(page).first()).toBeVisible({ timeout: 20_000 });
 
-  await page.goto("/");
+  await page.goto("/explore");
   await expect(page.getByText(/Kie\.ai keeps your results for 14 days/)).toBeVisible();
   await expect(page.getByText(/stay on this computer/)).toHaveCount(0);
   await expect(page.getByLabel("Start here").locator(`img[src^="${MOCK}/files/"]`).first()).toBeVisible({ timeout: 20_000 });

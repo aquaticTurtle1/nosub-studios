@@ -1,7 +1,8 @@
-import { AudioLines, Clapperboard, Compass, Image as ImageIcon, LayoutGrid, Wrench } from "lucide-react";
+import { AudioLines, Clapperboard, Compass, House, Image as ImageIcon, LayoutGrid, Wrench } from "lucide-react";
 
 export const NAV = [
-  { href: "/", label: "Explore", icon: Compass },
+  { href: "/", label: "Home", icon: House },
+  { href: "/explore", label: "Explore", icon: Compass },
   { href: "/image", label: "Image", icon: ImageIcon },
   { href: "/video", label: "Video", icon: Clapperboard },
   { href: "/audio", label: "Audio", icon: AudioLines },

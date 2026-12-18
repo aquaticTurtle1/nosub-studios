@@ -26,6 +26,7 @@ export function costLabel(g: Generator): { button: string; note: string } {
   if (est?.credits !== null && est?.credits !== undefined) {
     return { button: `${est.credits} credits`, note: `≈ $${(est.credits * 0.005).toFixed(3)} · ${est.basis}` };
   }
+  if (est?.row && /second/i.test(est.row.unit)) return { button: `${est.row.credits} credits/s`, note: "Add a video to see the total" };
   if (g.historyAverage !== null) return { button: `~${g.historyAverage} credits`, note: "Your average for this model" };
   return { button: "cost unknown", note: est?.basis ?? "No price known for these settings" };
 }

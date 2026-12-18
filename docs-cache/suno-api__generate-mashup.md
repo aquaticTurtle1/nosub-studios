@@ -49,7 +49,18 @@ paths:
             - ~~**V4_5 & V4_5PLUS**: `prompt`  5000 characters, `style` 1000 characters, `title` 100 characters~~
             - ~~**V4_5ALL**: `prompt`  5000 characters, `style` 1000 characters, `title` 80 characters~~
             - ~~**V5_5 & V5**: `prompt`  5000 characters, `style` 1000 characters, `title` 100 characters~~
-            - **V6, V6_WILD, and V6_MINI**: `lyrics` / `prompt` 5000 characters, `style` 1000 characters, `title` 100 characters
+            - **V6, V6_WILD, V6_MINI, V6_1, and V6_1_WILD**: `lyrics` / `prompt` 5000 characters, `style` 1000 characters, `title` 100 characters
+
+        :::tip Max Mode
+
+        Set `max_mode: true` to use more compute and keep vocals and style
+        consistent from the start of the song to the end. Tasks with Max Mode
+        enabled consume 2× the credits of the same request without Max Mode.
+        Supported models: V6, V6_MINI, V6_WILD, V6_1 and V6_1_WILD. See
+        [Pricing](https://kie.ai/pricing).
+
+        :::
+
 
         ### Developer Notes
 
@@ -101,7 +112,12 @@ paths:
         `voice_persona`. Default: `style_persona`. |
 
         | `duration` | number | Audio duration in seconds. Range 10–360, default
-        20. Valid when `model` is ~~V5_5~~, V6, V6_MINI, or V6_WILD. |
+        20. Valid when `model` is ~~V5_5~~, V6, V6_MINI, V6_WILD, V6_1, or
+        V6_1_WILD. |
+
+        | `max_mode` | boolean | Enable Max Mode. Default `false`. Uses more
+        compute to keep vocals and style consistent from start to finish, and
+        consumes 2× the credits of the same request. |
       operationId: generate-mashup
       tags:
         - docs/en/Market/Music Models/Suno/Music Generation
@@ -172,7 +188,8 @@ paths:
                         - Used as lyrics only when `lyrics` is not provided. If
                         `lyrics` is present, `prompt` is not used as lyrics.
 
-                        - V6, V6_MINI, and V6_WILD: Maximum 5000 characters.
+                        - V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD: Maximum
+                        5000 characters.
                       examples:
                         - A calm and relaxing piano track with soft melodies
                       maxLength: 5000
@@ -187,7 +204,7 @@ paths:
                           - **V4_5 & V4_5PLUS** (Discontinued): Maximum 1000 characters
                           - **V4_5ALL** (Discontinued): Maximum 1000 characters
                           - **V5 & V5_5** (Discontinued): Maximum 1000 characters
-                          - **V6, V6_MINI & V6_WILD**: Maximum 1000 characters
+                          - **V6, V6_MINI, V6_WILD, V6_1 & V6_1_WILD**: Maximum 1000 characters
                         - Common examples: Jazz, Classical, Electronic, Pop,
                         Rock, Hip-hop, etc.
                       examples:
@@ -202,14 +219,14 @@ paths:
                           - **V4_5 & V4_5PLUS** (Discontinued): Maximum 100 characters
                           - **V4_5ALL** (Discontinued): Maximum 80 characters
                           - **V5 & V5_5** (Discontinued): Maximum 100 characters
-                          - **V6, V6_MINI & V6_WILD**: Maximum 100 characters
+                          - **V6, V6_MINI, V6_WILD, V6_1 & V6_1_WILD**: Maximum 100 characters
                         - Will be displayed in player interfaces and filenames.
                       examples:
                         - Relaxing Piano
                     model:
                       type: string
                       description: >-
-                        Required. Use V6, V6_MINI or V6_WILD.
+                        Required. Use V6, V6_MINI, V6_WILD, V6_1 or V6_1_WILD.
 
                         - **`V6_WILD`**: Pushes creative boundaries for bolder,
                         more distinctive musical expression.
@@ -219,6 +236,13 @@ paths:
 
                         - **`V6`**: Greater musical expression with more natural
                         vocals and richer details.
+
+                        - **`V6_1`**: Builds on V6 with clearer sound throughout
+                        the track, crisper vocals with better pronunciation, and
+                        closer adherence to longer, more detailed prompts.
+
+                        - **`V6_1_WILD`**: Builds on V6_WILD with a wider sonic
+                        palette and more varied melodies in every take.
                       enum:
                         - V4
                         - V4_5
@@ -229,6 +253,8 @@ paths:
                         - V6
                         - V6_WILD
                         - V6_MINI
+                        - V6_1
+                        - V6_1_WILD
                       examples:
                         - V6
                       x-apidog-enum:
@@ -257,6 +283,12 @@ paths:
                           name: ''
                           description: ''
                         - value: V6_MINI
+                          name: ''
+                          description: ''
+                        - value: V6_1
+                          name: ''
+                          description: ''
+                        - value: V6_1_WILD
                           name: ''
                           description: ''
                     vocal_gender:
@@ -312,7 +344,8 @@ paths:
                       description: >-
                         Audio duration in seconds. Optional. Range 10–360,
                         default 20. Valid when `model` is ~~V5_5~~
-                        (Discontinued), V6, V6_MINI, or V6_WILD.
+                        (Discontinued), V6, V6_MINI, V6_WILD, V6_1, or
+                        V6_1_WILD.
                     lyrics:
                       type: string
                       maxLength: 5000
@@ -322,7 +355,8 @@ paths:
                         - Takes priority over `prompt` as lyrics. If omitted,
                         `prompt` is used as lyrics when provided.
 
-                        - V6, V6_MINI, and V6_WILD: Maximum 5000 characters.
+                        - V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD: Maximum
+                        5000 characters.
                       examples:
                         - >-
                           [Verse]\nKeep the melody flowing\nInto a gentle
@@ -391,8 +425,25 @@ paths:
                         Persona model. Optional. Use `style_persona` for
                         Generate Persona IDs, or `voice_persona` for Suno Voice
                         IDs. Default: `style_persona`. Available for V5
-                        (Discontinued), V5_5 (Discontinued), V6, V6_MINI, and
-                        V6_WILD.
+                        (Discontinued), V5_5 (Discontinued), V6, V6_MINI,
+                        V6_WILD, V6_1, and V6_1_WILD.
+                    max_mode:
+                      type: boolean
+                      default: false
+                      examples:
+                        - false
+                      description: >-
+                        Enable Max Mode. Optional. Default: `false`.
+
+                        - When `true`, generation uses more compute to keep
+                        vocals and style consistent from the start of the song
+                        to the end.
+
+                        - Tasks with Max Mode enabled consume 2× the credits of
+                        the same request without Max Mode.
+
+                        - Supported models: V6, V6_MINI, V6_WILD, V6_1 and
+                        V6_1_WILD.
                   required:
                     - upload_url_list
                     - model
@@ -413,6 +464,7 @@ paths:
                     - persona_id
                     - persona_model
                     - duration
+                    - max_mode
               x-apidog-orders:
                 - model
                 - callBackUrl

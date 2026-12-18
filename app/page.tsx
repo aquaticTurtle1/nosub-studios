@@ -1,7 +1,7 @@
-import { ExplorePage } from "@/components/app/explore/explore-page";
+import { HomePage } from "@/components/app/home/home-page";
 
-export const metadata = { title: "Explore · Studio" };
+export const metadata = { title: "Home · Studio" };
 
 export default function Page() {
-  return <ExplorePage />;
+  return <HomePage />;
 }

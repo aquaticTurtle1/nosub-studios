@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-10T18:28:01.498Z",
- "pricingFetchedAt": "2026-12-10T18:11:54.886Z",
+ "generatedAt": "2026-12-18T16:00:30.010Z",
+ "pricingFetchedAt": "2026-12-18T15:51:32.965Z",
  "models": [
   {
    "key": "4o-image-api/generate-4-o-image",
@@ -292,7 +292,14 @@
    ],
    "docUrl": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-audio-separation",
    "issues": [],
-   "pricing": [],
+   "pricing": [
+    {
+     "description": "Seed Audio 1.5, audio separation, all output tracks",
+     "credits": 9,
+     "unit": "per minute",
+     "usd": "0.045"
+    }
+   ],
    "summary": "Seed Audio 1.5 Audio Separation splits audio into separate tracks. The model uses the parameter model=bytedance/seed-audio-1-5-audio-separation .",
    "free": false,
    "promptReferenceSyntax": {
@@ -378,7 +385,14 @@
    ],
    "docUrl": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-text-to-audio",
    "issues": [],
-   "pricing": [],
+   "pricing": [
+    {
+     "description": "Seed Audio 1.5, text to audio, output audio",
+     "credits": 0.45,
+     "unit": "per second",
+     "usd": "0.00225"
+    }
+   ],
    "summary": "Seed Audio 1.5 Text to Audio generates voices, sound effects and music from a prompt, optionally with reference voices or one reference image. The model uses the parameter model=bytedance/seed-audio-1-5-text-to-audio .",
    "free": false,
    "promptReferenceSyntax": {
@@ -478,7 +492,14 @@
    ],
    "docUrl": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-video-dubbing",
    "issues": [],
-   "pricing": [],
+   "pricing": [
+    {
+     "description": "Seed Audio 1.5, video dubbing, output audio",
+     "credits": 1.8,
+     "unit": "per second",
+     "usd": "0.009"
+    }
+   ],
    "summary": "Seed Audio 1.5 Video Dubbing translates the speech in a video into another language. The model uses the parameter model=bytedance/seed-audio-1-5-video-dubbing .",
    "free": false,
    "promptReferenceSyntax": {
@@ -565,8 +586,340 @@
    ],
    "docUrl": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-video-to-audio",
    "issues": [],
-   "pricing": [],
+   "pricing": [
+    {
+     "description": "Seed Audio 1.5, video to audio, output audio",
+     "credits": 2.7,
+     "unit": "per second",
+     "usd": "0.0135"
+    }
+   ],
    "summary": "Seed Audio 1.5 Video to Audio creates a soundtrack for your video. The model uses the parameter model=bytedance/seed-audio-1-5-video-to-audio .",
+   "free": false,
+   "promptReferenceSyntax": {
+    "kind": "none",
+    "unverified": true
+   }
+  },
+  {
+   "key": "bytedance/seed3d-3-0-image-to-3d",
+   "modelId": "bytedance/seed3d-3-0-image-to-3d",
+   "title": "Seed3D 3.0 Image to 3D",
+   "provider": "Bytedance",
+   "family": "market",
+   "category": "image",
+   "operation": "image-to-image",
+   "createPath": "/api/v1/jobs/createTask",
+   "bodyMode": "nested",
+   "variants": [
+    {
+     "title": "Default",
+     "schema": {
+      "type": "object",
+      "description": "Input parameters for the generation task.",
+      "required": [
+       "front_image_url"
+      ],
+      "properties": {
+       "front_image_url": {
+        "type": "string",
+        "format": "uri",
+        "maxLength": 2048,
+        "description": "Required. A publicly accessible image of the object seen from the front. One object on a plain background works best.",
+        "examples": [
+         "https://example.com/your-object-front.jpg"
+        ]
+       },
+       "back_image_url": {
+        "type": "string",
+        "format": "uri",
+        "maxLength": 2048,
+        "description": "Optional. An image of the same object seen from the back.",
+        "examples": [
+         "https://example.com/your-object-back.jpg"
+        ]
+       },
+       "left_image_url": {
+        "type": "string",
+        "format": "uri",
+        "maxLength": 2048,
+        "description": "Optional. An image of the same object seen from the left.",
+        "examples": [
+         "https://example.com/your-object-left.jpg"
+        ]
+       },
+       "right_image_url": {
+        "type": "string",
+        "format": "uri",
+        "maxLength": 2048,
+        "description": "Optional. An image of the same object seen from the right.",
+        "examples": [
+         "https://example.com/your-object-right.jpg"
+        ]
+       },
+       "top_image_url": {
+        "type": "string",
+        "format": "uri",
+        "maxLength": 2048,
+        "description": "Optional. An image of the same object seen from the top.",
+        "examples": [
+         "https://example.com/your-object-top.jpg"
+        ]
+       },
+       "bottom_image_url": {
+        "type": "string",
+        "format": "uri",
+        "maxLength": 2048,
+        "description": "Optional. An image of the same object seen from the bottom.",
+        "examples": [
+         "https://example.com/your-object-bottom.jpg"
+        ]
+       },
+       "geometry_quality": {
+        "type": "string",
+        "enum": [
+         "low",
+         "medium",
+         "high",
+         "xhigh",
+         "ultra"
+        ],
+        "description": "Optional. Mesh detail level: `low`, `medium` (default), `high`, `xhigh` or `ultra`. Higher levels give more faces and finer geometry, take longer and cost more; `ultra` is much slower.",
+        "default": "medium",
+        "examples": [
+         "medium"
+        ]
+       },
+       "face_count": {
+        "type": "integer",
+        "description": "Optional. Target number of faces. The allowed range depends on `geometry_quality`: `low` 10,000-500,000; `medium` 30,000-1,000,000; `high` 30,000-2,000,000; `xhigh` 1,500,000-2,500,000; `ultra` 2,000,000-3,500,000. If omitted, the model decides.",
+        "examples": [
+         500000
+        ]
+       },
+       "geometry_detail": {
+        "type": "string",
+        "enum": [
+         "micro",
+         "smooth"
+        ],
+        "description": "Optional. Surface detail mode: `micro` or `smooth`. Only available when `geometry_quality` is `high`, `xhigh` or `ultra`.",
+        "examples": [
+         "micro"
+        ]
+       },
+       "texture": {
+        "type": "boolean",
+        "default": true,
+        "examples": [
+         true
+        ],
+        "description": "Optional. `true` (default): a textured model with PBR materials. `false`: an untextured (white) model; `texture_resolution` is ignored."
+       },
+       "texture_resolution": {
+        "type": "string",
+        "enum": [
+         "4k",
+         "8k"
+        ],
+        "description": "Optional. Texture resolution: `4k` (default) or `8k`. Ignored when `texture` is `false`.",
+        "default": "4k",
+        "examples": [
+         "4k"
+        ]
+       },
+       "file_format": {
+        "type": "string",
+        "enum": [
+         "glb",
+         "obj",
+         "usd",
+         "usdz",
+         "fbx",
+         "3mf",
+         "stl"
+        ],
+        "description": "Optional. Format of the 3D file in the result ZIP: `glb` (default), `obj`, `usd`, `usdz`, `fbx`, `3mf`, or `stl` (only when `texture` is `false`).",
+        "default": "glb",
+        "examples": [
+         "glb"
+        ]
+       }
+      }
+     },
+     "referenceFields": [
+      "front_image_url",
+      "back_image_url",
+      "left_image_url",
+      "right_image_url",
+      "top_image_url",
+      "bottom_image_url"
+     ]
+    }
+   ],
+   "referenceFields": [
+    "front_image_url",
+    "back_image_url",
+    "left_image_url",
+    "right_image_url",
+    "top_image_url",
+    "bottom_image_url"
+   ],
+   "docUrl": "https://docs.kie.ai/market/bytedance/seed3d-3-0-image-to-3d",
+   "issues": [],
+   "pricing": [],
+   "summary": "Seed3D 3.0 Image to 3D turns photos of an object into a 3D model, either textured with PBR materials or untextured (white). The model uses the parameter model=bytedance/seed3d-3-0-image-to-3d . Try Seed3D 3.0 in the online playground and see pricing on the [Seed3D 3.0 API page](h",
+   "free": false,
+   "promptReferenceSyntax": {
+    "kind": "none",
+    "unverified": true
+   }
+  },
+  {
+   "key": "bytedance/seed3d-3-0-mesh-to-texture",
+   "modelId": "bytedance/seed3d-3-0-mesh-to-texture",
+   "title": "Seed3D 3.0 Mesh to Texture",
+   "provider": "Bytedance",
+   "family": "market",
+   "category": "image",
+   "operation": "image-to-image",
+   "createPath": "/api/v1/jobs/createTask",
+   "bodyMode": "nested",
+   "variants": [
+    {
+     "title": "Default",
+     "schema": {
+      "type": "object",
+      "description": "Input parameters for the generation task.",
+      "required": [
+       "mesh_url",
+       "front_image_url"
+      ],
+      "properties": {
+       "mesh_url": {
+        "type": "string",
+        "format": "uri",
+        "maxLength": 2048,
+        "description": "Required. A direct link to the untextured 3D model to texture, as a GLB file. ZIP archives and other 3D formats are not supported.",
+        "examples": [
+         "https://example.com/your-untextured-model.glb"
+        ]
+       },
+       "front_image_url": {
+        "type": "string",
+        "format": "uri",
+        "maxLength": 2048,
+        "description": "Required. A publicly accessible image of the same object seen from the front, used to paint the texture.",
+        "examples": [
+         "https://example.com/your-object-front.jpg"
+        ]
+       },
+       "back_image_url": {
+        "type": "string",
+        "format": "uri",
+        "maxLength": 2048,
+        "description": "Optional. An image of the same object seen from the back.",
+        "examples": [
+         "https://example.com/your-object-back.jpg"
+        ]
+       },
+       "left_image_url": {
+        "type": "string",
+        "format": "uri",
+        "maxLength": 2048,
+        "description": "Optional. An image of the same object seen from the left.",
+        "examples": [
+         "https://example.com/your-object-left.jpg"
+        ]
+       },
+       "right_image_url": {
+        "type": "string",
+        "format": "uri",
+        "maxLength": 2048,
+        "description": "Optional. An image of the same object seen from the right.",
+        "examples": [
+         "https://example.com/your-object-right.jpg"
+        ]
+       },
+       "top_image_url": {
+        "type": "string",
+        "format": "uri",
+        "maxLength": 2048,
+        "description": "Optional. An image of the same object seen from the top.",
+        "examples": [
+         "https://example.com/your-object-top.jpg"
+        ]
+       },
+       "bottom_image_url": {
+        "type": "string",
+        "format": "uri",
+        "maxLength": 2048,
+        "description": "Optional. An image of the same object seen from the bottom.",
+        "examples": [
+         "https://example.com/your-object-bottom.jpg"
+        ]
+       },
+       "texture_resolution": {
+        "type": "string",
+        "enum": [
+         "4k",
+         "8k"
+        ],
+        "description": "Optional. Texture resolution: `4k` (default) or `8k`.",
+        "default": "4k",
+        "examples": [
+         "4k"
+        ]
+       },
+       "preserve_uv": {
+        "type": "boolean",
+        "examples": [
+         false
+        ],
+        "description": "Optional. Whether to keep the UV coordinates of the input model."
+       },
+       "file_format": {
+        "type": "string",
+        "enum": [
+         "glb",
+         "obj",
+         "usd",
+         "usdz",
+         "fbx",
+         "3mf"
+        ],
+        "description": "Optional. Format of the 3D file in the result ZIP: `glb` (default), `obj`, `usd`, `usdz`, `fbx` or `3mf`.",
+        "default": "glb",
+        "examples": [
+         "glb"
+        ]
+       }
+      }
+     },
+     "referenceFields": [
+      "mesh_url",
+      "front_image_url",
+      "back_image_url",
+      "left_image_url",
+      "right_image_url",
+      "top_image_url",
+      "bottom_image_url"
+     ]
+    }
+   ],
+   "referenceFields": [
+    "mesh_url",
+    "front_image_url",
+    "back_image_url",
+    "left_image_url",
+    "right_image_url",
+    "top_image_url",
+    "bottom_image_url"
+   ],
+   "docUrl": "https://docs.kie.ai/market/bytedance/seed3d-3-0-mesh-to-texture",
+   "issues": [],
+   "pricing": [],
+   "summary": "Seed3D 3.0 Mesh to Texture paints PBR textures onto an untextured 3D model (GLB) using photos of the same object. The model uses the parameter model=bytedance/seed3d-3-0-mesh-to-texture . Try Seed3D 3.0 in the online playground and see pricing on the [Seed3D 3.0 API page](https /",
    "free": false,
    "promptReferenceSyntax": {
     "kind": "none",
@@ -6042,7 +6395,7 @@
        },
        "num_layers": {
         "default": "auto",
-        "description": "Total layers including the background. For images with only a few distinct elements, use auto or a smaller number. Optional.\n\n- An integer from 3 to 6 (for example `4` = background + 3 element layers), or `\"auto\"` to let the model decide\n- Billing follows the number of layers actually returned\n- Default: `auto`",
+        "description": "Total layers including the background. For images with only a few distinct elements, use auto or a smaller number. Optional.\n\n- An integer from 3 to 6 (for example `4` = background + 3 element layers), or `\"auto\"` to let the model decide\n- Billing follows the number of layers actually returned\n- Default: `auto`\n\nRelated parameters:\n- `layer_prompts`: when both are set, use `auto` or the number of items in `layer_prompts`",
         "oneOf": [
          {
           "type": "integer",
@@ -6058,6 +6411,17 @@
           "title": "Auto"
          }
         ]
+       },
+       "layer_prompts": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 500
+        },
+        "minItems": 3,
+        "maxItems": 6,
+        "description": "Descriptions of the layers to separate, one item per layer. Optional.\n\n- 3 to 6 items: the first item describes the background layer, and each following item describes one element layer\n- Each item is 1 to 500 characters and cannot be blank\n- When set, the layers are split following the descriptions, item by item: the background layer first, then the element layers in the order of the items\n\nRelated parameters:\n- `num_layers`: when both are set, `num_layers` must be `auto` or equal to the number of items"
        }
       }
      },
@@ -6105,6 +6469,204 @@
    }
   },
   {
+   "key": "google/nano-banana-3-segment",
+   "modelId": "nano-banana-3-segment",
+   "title": "Google - Nano Banana 3 Segment",
+   "provider": "Google",
+   "family": "market",
+   "category": "image",
+   "operation": "image-to-image",
+   "createPath": "/api/v1/jobs/createTask",
+   "bodyMode": "nested",
+   "variants": [
+    {
+     "title": "Default",
+     "schema": {
+      "type": "object",
+      "description": "Input parameters for the task",
+      "required": [
+       "image_url"
+      ],
+      "properties": {
+       "image_url": {
+        "type": "string",
+        "format": "uri",
+        "description": "URL of the source image. Required.\n\n- Exactly 1 image\n- Accepted types: PNG, JPEG; max 50 MB\n- Must be a publicly accessible URL; pass the file URL (after upload), not file contents"
+       },
+       "objects": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 200
+        },
+        "minItems": 1,
+        "maxItems": 6,
+        "description": "Objects to cut out, one item per object. At least one of `objects` and `marked_image_url` is required.\n\n- 1 to 6 items; each item is 1 to 200 characters and cannot be blank\n- One transparent PNG is returned per item, in the same order as the items\n- To get several objects of the same kind in one image, describe them in one item (for example, the two pine trees on the left)\n\nRelated parameters:\n- `marked_image_url`: when both are set, the items describe the marked objects"
+       },
+       "marked_image_url": {
+        "type": "string",
+        "format": "uri",
+        "description": "URL of a marked copy of the source image. At least one of `objects` and `marked_image_url` is required.\n\n- A copy of `image_url` with the same width and height, with the target object marked by a red box or circle\n- Useful when an object is hard to describe in words, or when the image contains several similar objects\n- When used without `objects`, one image of the marked object is returned\n- The marks do not appear in the results\n- Accepted types: PNG, JPEG; max 50 MB"
+       },
+       "placement": {
+        "type": "string",
+        "enum": [
+         "original",
+         "centered"
+        ],
+        "default": "original",
+        "description": "How each object is placed in its result. Optional.\n\n- `original`: same aspect ratio as the source image, with the object at its original position and everything else transparent; scale the result to the source image's size before overlaying it\n- `centered`: the object is centered and tightly cropped, and each result can have a different size; the object is redrawn as a cleaner version of the same kind of object. Use `original` to stay faithful to the source\n- Default: `original`"
+       },
+       "resolution": {
+        "type": "string",
+        "enum": [
+         "1K",
+         "2K",
+         "4K",
+         "8K"
+        ],
+        "default": "1K",
+        "description": "Resolution of each output image. Optional.\n\n- `1K`, `2K`, `4K`, or `8K`\n- Default: `1K`"
+       },
+       "prompt": {
+        "type": "string",
+        "maxLength": 500,
+        "description": "Additional instructions for the cutout. Optional.\n\n- For example: exclude the reflection in the water\n- Up to 500 characters"
+       }
+      }
+     },
+     "referenceFields": [
+      "image_url",
+      "marked_image_url"
+     ]
+    }
+   ],
+   "referenceFields": [
+    "image_url",
+    "marked_image_url"
+   ],
+   "docUrl": "https://docs.kie.ai/market/google/nano-banana-3-segment",
+   "issues": [],
+   "pricing": [
+    {
+     "description": "nano-banana-3-segment, segment, 8K",
+     "credits": 18,
+     "unit": "per image",
+     "usd": "0.090"
+    },
+    {
+     "description": "nano-banana-3-segment, segment, 4K",
+     "credits": 9,
+     "unit": "per image",
+     "usd": "0.045"
+    },
+    {
+     "description": "nano-banana-3-segment, segment, 2K",
+     "credits": 6,
+     "unit": "per image",
+     "usd": "0.030"
+    },
+    {
+     "description": "nano-banana-3-segment, segment, 1K",
+     "credits": 4,
+     "unit": "per image",
+     "usd": "0.020"
+    }
+   ],
+   "summary": "Cut out objects from an image with Google's Nano Banana 3. Each object is returned as its own transparent PNG. Describe the objects in objects , mark the target on a copy of the image with marked_image_url , or use both. The model uses the parameter \"model\" \"nano-banana-3-segment",
+   "free": false,
+   "promptReferenceSyntax": {
+    "kind": "none",
+    "unverified": true
+   }
+  },
+  {
+   "key": "google/nano-banana-3-upscale",
+   "modelId": "nano-banana-3-upscale",
+   "title": "Google - Nano Banana 3 Upscale",
+   "provider": "Google",
+   "family": "market",
+   "category": "tools",
+   "operation": "upscale",
+   "createPath": "/api/v1/jobs/createTask",
+   "bodyMode": "nested",
+   "variants": [
+    {
+     "title": "Default",
+     "schema": {
+      "type": "object",
+      "description": "Input parameters for the task",
+      "required": [
+       "image_url"
+      ],
+      "properties": {
+       "image_url": {
+        "type": "string",
+        "format": "uri",
+        "description": "URL of the image to upscale. Required.\n\n- Exactly 1 image\n- Accepted types: PNG, JPEG; max 50 MB\n- Each side 16 to 16,384 px; total pixels at most 8192×8192; aspect ratio between 1:8 and 8:1\n- Must be a publicly accessible URL; pass the file URL (after upload), not file contents"
+       },
+       "resolution": {
+        "type": "string",
+        "enum": [
+         "2K",
+         "4K",
+         "8K"
+        ],
+        "default": "2K",
+        "description": "Target resolution of the upscaled image. Optional.\n\n- `2K`, `4K`, or `8K`\n- `8K` works best with source images at 2K or above; smaller images can also be upscaled to `8K`, which takes longer\n- Default: `2K`"
+       },
+       "output_format": {
+        "type": "string",
+        "enum": [
+         "auto",
+         "jpeg",
+         "png",
+         "webp"
+        ],
+        "default": "auto",
+        "description": "File format of the upscaled image. Optional.\n\n- `auto`: returns JPEG\n- `jpeg`: JPEG image\n- `png`: PNG image\n- `webp`: WEBP image\n- Default: `auto`"
+       }
+      }
+     },
+     "referenceFields": [
+      "image_url"
+     ]
+    }
+   ],
+   "referenceFields": [
+    "image_url"
+   ],
+   "docUrl": "https://docs.kie.ai/market/google/nano-banana-3-upscale",
+   "issues": [],
+   "pricing": [
+    {
+     "description": "nano-banana-3-upscale, image-upscale, 8K",
+     "credits": 18,
+     "unit": "per image",
+     "usd": "0.090"
+    },
+    {
+     "description": "nano-banana-3-upscale, image-upscale, 4K",
+     "credits": 9,
+     "unit": "per image",
+     "usd": "0.045"
+    },
+    {
+     "description": "nano-banana-3-upscale, image-upscale, 2K",
+     "credits": 6,
+     "unit": "per image",
+     "usd": "0.030"
+    }
+   ],
+   "summary": "Upscale an image to 2K, 4K, or 8K with Google's Nano Banana 3 while keeping the original composition and aspect ratio. Send one image; no prompt is needed. The model uses the parameter \"model\" \"nano-banana-3-upscale\" .",
+   "free": false,
+   "promptReferenceSyntax": {
+    "kind": "none",
+    "unverified": true
+   }
+  },
+  {
    "key": "google/nano-banana-3",
    "modelId": "nano-banana-3",
    "title": "Google - Nano Banana 3",
@@ -6137,7 +6699,7 @@
         },
         "maxItems": 14,
         "default": [],
-        "description": "URLs of reference images to edit, combine, or draw from. Optional; leave it empty for text-to-image.\n\n- Up to 14 images: up to 10 object images reproduced with high fidelity and up to 4 character images for character consistency\n- Accepted types: JPEG, PNG, WEBP; max 50 MB per file\n- Pass file URLs (after upload), not file contents\n- Default: `[]`\n\nRelated parameters:\n- `background`: when `background` is `transparent` or `opaque`, only PNG and JPEG reference images are accepted"
+        "description": "URLs of reference images to edit, combine, or draw from. Optional; leave it empty for text-to-image.\n\n- Up to 14 images: up to 10 object images reproduced with high fidelity and up to 4 character images for character consistency\n- Accepted types: JPEG, PNG, WEBP; max 50 MB per file\n- Pass file URLs (after upload), not file contents\n- Default: `[]`\n\nRelated parameters:\n- `background`: when `background` is `transparent` or `opaque`, only PNG and JPEG reference images are accepted\n- `mask_url`: with a mask, the first image is the one to edit and up to 13 images are accepted\n- `video_url`: can be used together with `image_input`"
        },
        "aspect_ratio": {
         "type": "string",
@@ -6159,7 +6721,7 @@
          "auto"
         ],
         "default": "auto",
-        "description": "Aspect ratio of the output image. Optional.\n\n- `auto`: follows the input image's aspect ratio when an input image is provided; otherwise 1:1\n- Standard ratios: `1:1`, `2:3`, `3:2`, `3:4`, `4:3`, `4:5`, `5:4`, `9:16`, `16:9`, `21:9`\n- Extra-tall and extra-wide ratios: `1:4`, `4:1`, `1:8`, `8:1`\n- Default: `auto`"
+        "description": "Aspect ratio of the output image. Optional.\n\n- `auto`: follows the input image's aspect ratio when an input image is provided; otherwise 1:1\n- Standard ratios: `1:1`, `2:3`, `3:2`, `3:4`, `4:3`, `4:5`, `5:4`, `9:16`, `16:9`, `21:9`\n- Extra-tall and extra-wide ratios: `1:4`, `4:1`, `1:8`, `8:1`\n- Default: `auto`\n\nRelated parameters:\n- `mask_url`: must be `auto` when `mask_url` is set"
        },
        "resolution": {
         "type": "string",
@@ -6180,17 +6742,43 @@
          "opaque"
         ],
         "default": "auto",
-        "description": "Background of the output image. Optional.\n\n- `auto`: the model decides the background\n- `transparent`: keeps only the subject on a fully transparent background and returns a PNG with an alpha channel\n- `opaque`: a solid, non-transparent background\n- Default: `auto`\n- With `transparent` the result is a PNG; in other cases it is usually a JPEG. Read the file type from the returned file instead of assuming a fixed extension\n- Use `transparent` for product images, icons, stickers, and other assets you place on your own designs; use `opaque` when the result must have a solid background, for example when placing a transparent subject into a new scene\n- With `transparent`, describe only the subject in the prompt and leave out background words such as \"checkerboard\" or \"white background\"\n\nRelated parameters:\n- `image_input`: when `background` is `transparent` or `opaque`, reference images must be PNG or JPEG"
+        "description": "Background of the output image. Optional.\n\n- `auto`: the model decides the background\n- `transparent`: keeps only the subject on a fully transparent background and returns a PNG with an alpha channel (a WebP when `output_format` is `webp`)\n- `opaque`: a solid, non-transparent background\n- Default: `auto`\n- The file format follows `output_format`: with the default `auto`, `transparent` returns a PNG and other cases usually a JPEG. With `auto`, read the file type from the returned file instead of assuming a fixed extension\n- Use `transparent` for product images, icons, stickers, and other assets you place on your own designs; use `opaque` when the result must have a solid background, for example when placing a transparent subject into a new scene\n- With `transparent`, describe only the subject in the prompt and leave out background words such as \"checkerboard\" or \"white background\"\n\nRelated parameters:\n- `image_input`: when `background` is `transparent` or `opaque`, reference images must be PNG or JPEG\n- `output_format`: with a transparent background, use `png` or `webp`\n- `mask_url`: `transparent` and `opaque` cannot be used together with `mask_url`"
+       },
+       "video_url": {
+        "type": "string",
+        "format": "uri",
+        "description": "URL of a reference video for the model to draw from. Optional.\n\n- A public YouTube link (`youtube.com` or `youtu.be`; the video must be public), or the URL of a video file\n- Video files: MP4, MOV, or WebM; max 100 MB and 10 minutes; the file must include duration information\n- Must be an `http` or `https` URL\n- Longer videos take a few minutes to process\n\nRelated parameters:\n- `image_input`: can be used together with `video_url` (video plus reference images)\n- `mask_url`: cannot be used together with `video_url`"
+       },
+       "mask_url": {
+        "type": "string",
+        "format": "uri",
+        "description": "URL of a mask image, to change only part of the image. Optional.\n\n- PNG only, max 50 MB, with the same width and height as the first image in `image_input`\n- white = editable area, black = keep\n- Requires `image_input`: the first image is the one to edit; any others are used as references\n- Sizes are compared as the image is displayed; for phone photos, use the displayed orientation\n- Must be an `http` or `https` URL\n\nRelated parameters:\n- `image_input`: up to 13 images when `mask_url` is set\n- `aspect_ratio`: must be `auto` when `mask_url` is set\n- `background`: cannot be `transparent` or `opaque` when `mask_url` is set\n- `video_url`: cannot be used together with `mask_url`"
+       },
+       "output_format": {
+        "type": "string",
+        "enum": [
+         "auto",
+         "png",
+         "jpeg",
+         "jpg",
+         "webp"
+        ],
+        "default": "auto",
+        "description": "File format of the output image. Optional.\n\n- `auto`: usually a JPEG; a PNG when `background` is `transparent`\n- `png`, `webp`: return the image in that format\n- `jpg` and `jpeg` both return a JPEG\n- Default: `auto`\n\nRelated parameters:\n- `background`: with a transparent background, use `png` or `webp` (WebP keeps the transparency)"
        }
       }
      },
      "referenceFields": [
-      "image_input"
+      "image_input",
+      "video_url",
+      "mask_url"
      ]
     }
    ],
    "referenceFields": [
-    "image_input"
+    "image_input",
+    "video_url",
+    "mask_url"
    ],
    "docUrl": "https://docs.kie.ai/market/google/nano-banana-3",
    "issues": [],
@@ -11283,10 +11871,20 @@
         "enum": [
          "480P",
          "720P",
-         "1080P"
+         "1080P",
+         "4K"
         ],
         "default": "1080P",
-        "description": "Output resolution. Default: **1080P**. The price depends on the resolution."
+        "description": "Output resolution. Default: **1080P**. `4K` outputs 10-bit H.265/HEVC video; with `4K`, `output_format` must be `mp4`. The price depends on the resolution."
+       },
+       "dynamic_range": {
+        "type": "string",
+        "enum": [
+         "sdr",
+         "hdr"
+        ],
+        "default": "sdr",
+        "description": "Dynamic range of the output video: `sdr` (default, standard dynamic range) or `hdr` (high dynamic range). `hdr` is only available when `resolution` is `4K`. The price depends on the dynamic range."
        },
        "aspect_ratio": {
         "type": "string",
@@ -11297,10 +11895,12 @@
          "4:3",
          "1:1",
          "3:4",
-         "9:16"
+         "9:16",
+         "UHD",
+         "DCI"
         ],
         "default": "adaptive",
-        "description": "Aspect ratio of the output video. `adaptive` (default) picks the ratio from the input media and prompt. `edit` and `extend` only support `adaptive`."
+        "description": "Aspect ratio of the output video. `adaptive` (default) picks the ratio from the input media and prompt. `edit` and `extend` only support `adaptive`. `UHD` (16:9, 3840 × 2160) and `DCI` (17:9, 4096 × 2160) are only available when `resolution` is `4K`, and not for first-frame / last-frame video; at 4K, `16:9` and `UHD` produce the same video."
        },
        "duration": {
         "type": "integer",
@@ -11324,7 +11924,7 @@
          "mov"
         ],
         "default": "mp4",
-        "description": "Format of the output video: `mp4` (default) or `mov`."
+        "description": "Format of the output video: `mp4` (default) or `mov`. When `resolution` is `4K`, only `mp4` is supported."
        },
        "return_last_frame": {
         "type": "boolean",
@@ -11357,6 +11957,30 @@
    "docUrl": "https://docs.kie.ai/market/happywan/video-prime",
    "issues": [],
    "pricing": [
+    {
+     "description": "HappyWan Prime, video generation, 4K HDR output video",
+     "credits": 118,
+     "unit": "per second",
+     "usd": "0.59"
+    },
+    {
+     "description": "HappyWan Prime, video generation, 4K output video",
+     "credits": 102,
+     "unit": "per second",
+     "usd": "0.51"
+    },
+    {
+     "description": "HappyWan Prime, video generation, 4K HDR input video",
+     "credits": 62,
+     "unit": "per second",
+     "usd": "0.31"
+    },
+    {
+     "description": "HappyWan Prime, video generation, 4K input video",
+     "credits": 62,
+     "unit": "per second",
+     "usd": "0.31"
+    },
     {
      "description": "HappyWan Prime, video generation, 1080P input video",
      "credits": 33.6,
@@ -11394,7 +12018,7 @@
      "usd": "0.068"
     }
    ],
-   "summary": "Create Task Generate video with HappyWan Video Prime. This endpoint uses model=happywan/video-prime . One endpoint covers text-to-video, first-frame and first-and-last-frame video, multi-reference video (images, videos and audio), video editing and video extension.",
+   "summary": "Create Task Generate video with HappyWan Video Prime. This endpoint uses model=happywan/video-prime . One endpoint covers text-to-video, first-frame and first-and-last-frame video, multi-reference video (images, videos and audio), video editing and video extension. It also suppor",
    "free": false,
    "promptReferenceSyntax": {
     "kind": "none",
@@ -12468,6 +13092,246 @@
     }
    ],
    "summary": "Image generation by ideogram/v3-text-to-image",
+   "free": false
+  },
+  {
+   "key": "ideogram/v4-6-dev-edit",
+   "modelId": "ideogram/v4-6-dev-edit",
+   "title": "Ideogram 4.6 Dev Edit",
+   "provider": "Ideogram",
+   "family": "market",
+   "category": "image",
+   "operation": "edit",
+   "createPath": "/api/v1/jobs/createTask",
+   "bodyMode": "nested",
+   "variants": [
+    {
+     "title": "Default",
+     "schema": {
+      "type": "object",
+      "description": "Input parameters for the generation task",
+      "required": [
+       "prompt",
+       "image_url"
+      ],
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 5000,
+        "description": "Required. The editing instruction, 1–5000 characters.",
+        "examples": [
+         "Turn the scene into a snowy winter evening: cover the cliff and hills in fresh snow, make the sky a pale icy blue with light snowfall, and keep the lighthouse and the \"PORT ELLIS\" lettering unchanged."
+        ]
+       },
+       "image_url": {
+        "type": "string",
+        "format": "uri",
+        "description": "Required. Public URL of the image to edit. JPG, PNG or WEBP, up to 30 MB; the long side may be at most 6 times the short side (6:1).",
+        "examples": [
+         "https://static.aiquickdraw.com/tools/example/1797597380194_XPTSVavg.png"
+        ]
+       },
+       "reference_image_urls": {
+        "type": "array",
+        "minItems": 0,
+        "maxItems": 4,
+        "description": "Optional. 0–4 public URLs of reference images, for combining several images into one result. Same requirements as `image_url`: JPG, PNG or WEBP, up to 30 MB, the long side at most 6 times the short side (6:1).",
+        "items": {
+         "type": "string",
+         "format": "uri",
+         "description": "Public URL of a reference image."
+        }
+       },
+       "image_size": {
+        "description": "Output size. Optional, default `auto`.\n\n- `auto`: the output has the same size as the image in `image_url` (a source image larger than 4096×4096 in total pixels is scaled down proportionally to fit; one whose short side is under 256 px is scaled up proportionally). Only with `auto` are the parts of the source image you did not ask to change kept as they are\n- Other preset names: `square_hd` (1024×1024), `square` (512×512), `portrait_4_3` (768×1024), `portrait_16_9` (576×1024), `landscape_4_3` (1024×768), `landscape_16_9` (1024×576)\n- Or a custom size `{\"width\": W, \"height\": H}`: each side 256–4096 px and a multiple of 32; the long side may be at most 6 times the short side (6:1)",
+        "default": "auto",
+        "examples": [
+         "auto"
+        ],
+        "oneOf": [
+         {
+          "title": "Preset",
+          "type": "string",
+          "enum": [
+           "auto",
+           "square_hd",
+           "square",
+           "portrait_4_3",
+           "portrait_16_9",
+           "landscape_4_3",
+           "landscape_16_9"
+          ],
+          "description": "Preset size name."
+         },
+         {
+          "title": "Custom size",
+          "type": "object",
+          "description": "Custom output size in pixels.",
+          "required": [
+           "width",
+           "height"
+          ],
+          "properties": {
+           "width": {
+            "type": "integer",
+            "minimum": 256,
+            "maximum": 4096,
+            "multipleOf": 32,
+            "description": "Output width in pixels, 256–4096, a multiple of 32.",
+            "examples": [
+             3072
+            ]
+           },
+           "height": {
+            "type": "integer",
+            "minimum": 256,
+            "maximum": 4096,
+            "multipleOf": 32,
+            "description": "Output height in pixels, 256–4096, a multiple of 32.",
+            "examples": [
+             2048
+            ]
+           }
+          }
+         }
+        ]
+       },
+       "seed": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2147483647,
+        "description": "Optional. Random seed, an integer from 0 to 2147483647. A random seed is used when omitted."
+       }
+      }
+     },
+     "referenceFields": [
+      "image_url",
+      "reference_image_urls"
+     ]
+    }
+   ],
+   "referenceFields": [
+    "image_url",
+    "reference_image_urls"
+   ],
+   "docUrl": "https://docs.kie.ai/market/ideogram/v4-6-dev-edit",
+   "issues": [],
+   "pricing": [],
+   "summary": "Edit an image with a text instruction using Ideogram 4.6 Dev, optionally adding up to 4 reference images to combine into the result. The model uses the parameter model=ideogram/v4-6-dev-edit .",
+   "free": false,
+   "promptReferenceSyntax": {
+    "kind": "none",
+    "unverified": true
+   }
+  },
+  {
+   "key": "ideogram/v4-6-dev-text-to-image",
+   "modelId": "ideogram/v4-6-dev-text-to-image",
+   "title": "Ideogram 4.6 Dev Text to Image",
+   "provider": "Ideogram",
+   "family": "market",
+   "category": "image",
+   "operation": "text-to-image",
+   "createPath": "/api/v1/jobs/createTask",
+   "bodyMode": "nested",
+   "variants": [
+    {
+     "title": "Default",
+     "schema": {
+      "type": "object",
+      "description": "Input parameters for the generation task",
+      "required": [
+       "prompt"
+      ],
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 5000,
+        "description": "Required. Text prompt, 1–5000 characters.",
+        "examples": [
+         "A vintage travel poster for a seaside town called \"PORT ELLIS\": bold art-deco lettering across the top, a white lighthouse on a cliff at sunset, layered teal and coral hills, a few gulls in the sky, flat screen-print colors with fine paper grain."
+        ]
+       },
+       "image_size": {
+        "description": "Output size. Optional, default `auto` (2048×2048).\n\n- Preset name: `auto`, `square_hd` (1024×1024), `square` (512×512), `portrait_4_3` (768×1024), `portrait_16_9` (576×1024), `landscape_4_3` (1024×768), `landscape_16_9` (1024×576)\n- Or a custom size `{\"width\": W, \"height\": H}`: each side 256–4096 px and a multiple of 32; the long side may be at most 6 times the short side (6:1)\n- 4K output is only available with a custom size larger than 2048×2048 (total pixels)",
+        "default": "auto",
+        "examples": [
+         "auto"
+        ],
+        "oneOf": [
+         {
+          "title": "Preset",
+          "type": "string",
+          "enum": [
+           "auto",
+           "square_hd",
+           "square",
+           "portrait_4_3",
+           "portrait_16_9",
+           "landscape_4_3",
+           "landscape_16_9"
+          ],
+          "description": "Preset size name."
+         },
+         {
+          "title": "Custom size",
+          "type": "object",
+          "description": "Custom output size in pixels.",
+          "required": [
+           "width",
+           "height"
+          ],
+          "properties": {
+           "width": {
+            "type": "integer",
+            "minimum": 256,
+            "maximum": 4096,
+            "multipleOf": 32,
+            "description": "Output width in pixels, 256–4096, a multiple of 32.",
+            "examples": [
+             3072
+            ]
+           },
+           "height": {
+            "type": "integer",
+            "minimum": 256,
+            "maximum": 4096,
+            "multipleOf": 32,
+            "description": "Output height in pixels, 256–4096, a multiple of 32.",
+            "examples": [
+             2048
+            ]
+           }
+          }
+         }
+        ]
+       },
+       "enable_prompt_expansion": {
+        "type": "boolean",
+        "default": true,
+        "description": "Optional, default `true`. Rewrites your prompt into a more detailed description before generating. If your prompt is already detailed, set it to `false`: generation is much faster.",
+        "examples": [
+         true
+        ]
+       },
+       "seed": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2147483647,
+        "description": "Optional. Random seed, an integer from 0 to 2147483647. A random seed is used when omitted."
+       }
+      }
+     },
+     "referenceFields": []
+    }
+   ],
+   "referenceFields": [],
+   "docUrl": "https://docs.kie.ai/market/ideogram/v4-6-dev-text-to-image",
+   "issues": [],
+   "pricing": [],
+   "summary": "Generate an image from a text prompt with Ideogram 4.6 Dev. The model uses the parameter model=ideogram/v4-6-dev-text-to-image .",
    "free": false
   },
   {
@@ -16514,6 +17378,177 @@
    "free": false
   },
   {
+   "key": "kling/v4-5-preview-image-to-video",
+   "modelId": "kling-4.5-preview/image-to-video",
+   "title": "Kling 4.5 Preview Image To Video",
+   "provider": "Kling",
+   "family": "market",
+   "category": "video",
+   "operation": "image-to-video",
+   "createPath": "/api/v1/jobs/createTask",
+   "bodyMode": "nested",
+   "variants": [
+    {
+     "title": "Default",
+     "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Input parameters for the generation task.",
+      "required": [
+       "first_frame_url"
+      ],
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "Text prompt describing what happens in the video. Optional. You can describe both what to include and what to avoid.\n\nLength limit: up to 52,000 characters if the prompt is all English, up to 22,000 characters if it contains no English. For mixed text, (English characters ÷ 52,000) + (other characters ÷ 22,000) must be 1 or less.\n\nIf `duration` is not set, the model uses a length stated in the prompt (for example, \"a 5-second video\" gives a 5-second video). Resolution is set only by `resolution`.",
+        "maxLength": 52000
+       },
+       "first_frame_url": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https?://",
+        "description": "URL of the start frame image. Required.\n\nJPG, JPEG or PNG, up to 30 MB, width and height at least 300 px, aspect ratio between 2:5 and 5:2."
+       },
+       "last_frame_url": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https?://",
+        "description": "URL of the end frame image. Optional. It can only be used together with `first_frame_url`; an end frame alone is not supported. Same format limits as `first_frame_url`."
+       },
+       "resolution": {
+        "type": "string",
+        "enum": [
+         "480p",
+         "1080p"
+        ],
+        "default": "1080p",
+        "description": "Output resolution: `480p` or `1080p`. Default: `1080p`."
+       },
+       "duration": {
+        "type": "integer",
+        "minimum": 3,
+        "maximum": 45,
+        "multipleOf": 1,
+        "description": "Video length in seconds, a whole number from 3 to 45. Optional, no default.\n\n- When set, it takes priority over any length mentioned in the prompt.\n- When omitted, the model uses the length stated in the prompt (for example, \"a 5-second video\" gives a 5-second video), or 30 seconds if the prompt does not state one.\n\nWhen omitted, you are billed for the actual length of the video."
+       }
+      }
+     },
+     "referenceFields": [
+      "first_frame_url",
+      "last_frame_url"
+     ]
+    }
+   ],
+   "referenceFields": [
+    "first_frame_url",
+    "last_frame_url"
+   ],
+   "docUrl": "https://docs.kie.ai/market/kling/v4-5-preview-image-to-video",
+   "issues": [],
+   "pricing": [
+    {
+     "description": "kling 4.5 preview, image-to-video, 480P",
+     "credits": 8.8,
+     "unit": "per second",
+     "usd": "0.044"
+    },
+    {
+     "description": "kling 4.5 preview, image-to-video, 1080P",
+     "credits": 35.4,
+     "unit": "per second",
+     "usd": "0.177"
+    }
+   ],
+   "summary": "Generate a video from a start frame, optionally with an end frame, with Kling 4.5 Preview 3 to 45 seconds per video, in 480p or 1080p. The start frame is required; an end frame alone is not supported. Audio is generated together with the video; there is no switch to turn it off. ",
+   "free": false,
+   "promptReferenceSyntax": {
+    "kind": "none",
+    "unverified": true
+   }
+  },
+  {
+   "key": "kling/v4-5-preview-text-to-video",
+   "modelId": "kling-4.5-preview/text-to-video",
+   "title": "Kling 4.5 Preview Text To Video",
+   "provider": "Kling",
+   "family": "market",
+   "category": "video",
+   "operation": "text-to-video",
+   "createPath": "/api/v1/jobs/createTask",
+   "bodyMode": "nested",
+   "variants": [
+    {
+     "title": "Default",
+     "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Input parameters for the generation task.",
+      "required": [
+       "prompt"
+      ],
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "Text prompt describing the video. Required. You can describe both what to include and what to avoid.\n\nLength limit: up to 52,000 characters if the prompt is all English, up to 22,000 characters if it contains no English. For mixed text, (English characters ÷ 52,000) + (other characters ÷ 22,000) must be 1 or less.\n\nIf `duration` is not set, the model uses a length stated in the prompt (for example, \"a 5-second video\" gives a 5-second video). With `aspect_ratio` set to `auto`, the model can follow an aspect ratio described in the prompt; if you need a specific aspect ratio, set `aspect_ratio` directly. Resolution is set only by `resolution`.",
+        "maxLength": 52000,
+        "minLength": 1
+       },
+       "resolution": {
+        "type": "string",
+        "enum": [
+         "480p",
+         "1080p"
+        ],
+        "default": "1080p",
+        "description": "Output resolution: `480p` or `1080p`. Default: `1080p`."
+       },
+       "duration": {
+        "type": "integer",
+        "minimum": 3,
+        "maximum": 45,
+        "multipleOf": 1,
+        "description": "Video length in seconds, a whole number from 3 to 45. Optional, no default.\n\n- When set, it takes priority over any length mentioned in the prompt.\n- When omitted, the model uses the length stated in the prompt (for example, \"a 5-second video\" gives a 5-second video), or 30 seconds if the prompt does not state one.\n\nWhen omitted, you are billed for the actual length of the video."
+       },
+       "aspect_ratio": {
+        "type": "string",
+        "enum": [
+         "auto",
+         "21:9",
+         "16:9",
+         "4:3",
+         "1:1",
+         "3:4",
+         "9:16"
+        ],
+        "default": "auto",
+        "description": "Aspect ratio (width:height). Default: `auto`.\n\n- `auto`: the model picks the aspect ratio. It can follow an aspect ratio described in the prompt, and uses 16:9 when it finds none.\n- Any other value is used as given. If you need a specific aspect ratio, set it here instead of relying on the prompt."
+       }
+      }
+     },
+     "referenceFields": []
+    }
+   ],
+   "referenceFields": [],
+   "docUrl": "https://docs.kie.ai/market/kling/v4-5-preview-text-to-video",
+   "issues": [],
+   "pricing": [
+    {
+     "description": "kling 4.5 preview, text-to-video, 480P",
+     "credits": 8.8,
+     "unit": "per second",
+     "usd": "0.044"
+    },
+    {
+     "description": "kling 4.5 preview, text-to-video, 1080P",
+     "credits": 35.4,
+     "unit": "per second",
+     "usd": "0.177"
+    }
+   ],
+   "summary": "Generate a video from a text prompt with Kling 4.5 Preview 3 to 45 seconds per video, in 480p or 1080p, six fixed aspect ratios plus auto . Audio is generated together with the video; there is no switch to turn it off. Try Kling 4.5 Preview in the online playground and see pricin",
+   "free": false
+  },
+  {
    "key": "kling/v4-flash-keyframe-to-video",
    "modelId": "kling-4.0/flash-keyframe-to-video",
    "title": "Kling 4.0 Flash Keyframe To Video",
@@ -18577,6 +19612,159 @@
    "free": false
   },
   {
+   "key": "muse/video-2-0",
+   "modelId": "muse/video-2-0",
+   "title": "Muse Video 2.0",
+   "provider": "Muse",
+   "family": "market",
+   "category": "video",
+   "operation": "text-or-image-to-video",
+   "createPath": "/api/v1/jobs/createTask",
+   "bodyMode": "nested",
+   "variants": [
+    {
+     "title": "Default",
+     "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Input parameters for the generation task.",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "Text prompt describing the video. 1–32000 characters, cannot be blank.\n\nRefer to reference media with `@Image1` / `@Video1` / `@Audio1` (numbered from 1 in array order, case-sensitive), e.g. \"The person from @Image1 walks with the camera movement of @Video1, speaking with the voice from @Audio1.\" When continuing with `previous_video`, call it \"the previous video\" instead of `@Video`, and only describe what happens next.",
+        "minLength": 1,
+        "maxLength": 32000,
+        "examples": [
+         "Night, a roadside diner. A trucker slams his plate down: \"I said no onions.\""
+        ]
+       },
+       "reference_images": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "format": "uri"
+        },
+        "description": "Reference images, up to 20. Public http(s) URLs; each item may be a string or `{\"image_url\": \"...\"}`. Refer to them in `prompt` as `@Image1`, `@Image2` … in array order. Use one image plus a prompt such as \"use @Image1 as the first frame\" for image-to-video. Omit for text-to-video.",
+        "maxItems": 20,
+        "examples": [
+         [
+          "https://cdn.example.com/person.jpg"
+         ]
+        ]
+       },
+       "reference_videos": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "format": "uri"
+        },
+        "description": "Reference videos (MP4 / MOV), up to 5. Public http(s) URLs; each item may be a string or `{\"video_url\": \"...\"}`. Refer to them in `prompt` as `@Video1`, `@Video2` … — for example to borrow camera movement or motion. The input videos in one request must total 30 seconds or less.",
+        "maxItems": 5,
+        "examples": [
+         [
+          "https://cdn.example.com/camera.mp4"
+         ]
+        ]
+       },
+       "reference_audios": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "format": "uri"
+        },
+        "description": "Reference audio (WAV / MP3 / OGG / FLAC / M4A), up to 5. Public http(s) URLs; each item may be a string or `{\"audio_url\": \"...\"}`. Refer to them in `prompt` as `@Audio1`, `@Audio2` … — for example to use a voice or music.",
+        "maxItems": 5,
+        "examples": [
+         [
+          "https://cdn.example.com/voice.wav"
+         ]
+        ]
+       },
+       "previous_video": {
+        "type": "string",
+        "format": "uri",
+        "description": "The previous shot to continue from, as a public http(s) URL (a string or `{\"video_url\": \"...\"}`). The prompt should only describe what happens next. The result is a new clip, not the previous clip with the new one appended. Can be combined with reference media.",
+        "examples": [
+         "https://cdn.example.com/shot1.mp4"
+        ]
+       },
+       "ratio": {
+        "type": "string",
+        "enum": [
+         "16:9",
+         "9:16",
+         "1:1",
+         "4:3",
+         "3:4",
+         "21:9",
+         "auto"
+        ],
+        "description": "Aspect ratio of the output video: `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16` or `auto`. When omitted, defaults to `16:9`. Only with `auto` does the model pick a ratio from the prompt; the size is then not fixed. See the size table above; read the final width and height from the task result. Other values return 422.",
+        "default": "16:9",
+        "examples": [
+         "16:9"
+        ]
+       },
+       "resolution": {
+        "type": "string",
+        "enum": [
+         "720p"
+        ],
+        "description": "Output resolution. Only `720p` is supported; omitting it also gives 720p. Other values return 422.",
+        "default": "720p",
+        "examples": [
+         "720p"
+        ]
+       },
+       "duration": {
+        "type": "integer",
+        "description": "Video length in seconds: an integer from 4 to 30, or `-1` to let the model decide the length. When omitted the model generates about 10 seconds. Other values return 422. The actual length is reported in the task result and may differ from the request.",
+        "default": 10,
+        "examples": [
+         10
+        ]
+       },
+       "nsfw_checker": {
+        "type": "boolean",
+        "description": "Defaults to false. When false, no additional content filtering is applied and results are returned directly by the model."
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     },
+     "referenceFields": [
+      "reference_images",
+      "reference_videos",
+      "reference_audios",
+      "previous_video"
+     ]
+    }
+   ],
+   "referenceFields": [
+    "reference_images",
+    "reference_videos",
+    "reference_audios",
+    "previous_video"
+   ],
+   "docUrl": "https://docs.kie.ai/market/muse/video-2-0",
+   "issues": [],
+   "pricing": [
+    {
+     "description": "Muse Video 2.0, video generation, 720p",
+     "credits": 6,
+     "unit": "per second",
+     "usd": "0.03"
+    }
+   ],
+   "summary": "Overview Muse Video 2.0 generates an MP4 video at 720p with sound . One endpoint covers four usages, decided by which inputs you send",
+   "free": false,
+   "promptReferenceSyntax": {
+    "kind": "none",
+    "unverified": true
+   }
+  },
+  {
    "key": "nvidia/nemotron-3-5-transcribe",
    "modelId": "nvidia/nemotron-3-5-transcribe",
    "title": "Nemotron 3.5 Transcribe",
@@ -20196,6 +21384,471 @@
     }
    ],
    "summary": "PixVerse V6 Max text-to-video. Generate cinematic video up to 15 seconds at up to 1080p, with optional native audio synchronized to the picture.",
+   "free": false
+  },
+  {
+   "key": "pixverse/v7-image-to-video",
+   "modelId": "pixverse-v7/image-to-video",
+   "title": "PixVerse V7 Image-to-Video",
+   "provider": "PixVerse",
+   "family": "market",
+   "category": "video",
+   "operation": "image-to-video",
+   "createPath": "/api/v1/jobs/createTask",
+   "bodyMode": "nested",
+   "variants": [
+    {
+     "title": "Default",
+     "schema": {
+      "type": "object",
+      "description": "Input parameters for the generation task",
+      "properties": {
+       "image_urls": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 1,
+        "items": {
+         "type": "string",
+         "format": "uri"
+        },
+        "description": "The image to animate. Provide exactly 1 publicly accessible http/https image URL: JPG, JPEG, PNG or WEBP, up to 20 MB, each side up to 10,000 px. The output aspect ratio follows this image.",
+        "examples": [
+         [
+          "https://example.com/input-image.png"
+         ]
+        ]
+       },
+       "prompt": {
+        "type": "string",
+        "maxLength": 20000,
+        "description": "Optional. Describe the motion you want in the image. Up to 20,000 characters.",
+        "examples": [
+         "The camera slowly pushes in as the person turns to look out of the window."
+        ]
+       },
+       "duration": {
+        "type": "integer",
+        "minimum": 3,
+        "maximum": 60,
+        "default": 10,
+        "examples": [
+         10
+        ],
+        "description": "Output video duration in seconds, any whole number from 3 to 60. Default `10`."
+       },
+       "quality": {
+        "type": "string",
+        "description": "Output resolution: `480p`, `720p`, `1080p` or `2k`. Default `1080p`.",
+        "enum": [
+         "480p",
+         "720p",
+         "1080p",
+         "2k"
+        ],
+        "default": "1080p",
+        "examples": [
+         "1080p"
+        ]
+       },
+       "generate_audio_switch": {
+        "type": "boolean",
+        "default": true,
+        "examples": [
+         true
+        ],
+        "description": "Whether to generate audio together with the video. Default `true`."
+       }
+      },
+      "required": [
+       "image_urls"
+      ]
+     },
+     "referenceFields": [
+      "image_urls"
+     ]
+    }
+   ],
+   "referenceFields": [
+    "image_urls"
+   ],
+   "docUrl": "https://docs.kie.ai/market/pixverse/v7-image-to-video",
+   "issues": [],
+   "pricing": [
+    {
+     "description": "pixverse-v7, Image to Video, 480p",
+     "credits": 7.2,
+     "unit": "per second",
+     "usd": "0.036"
+    },
+    {
+     "description": "pixverse-v7, Image to Video, 720p",
+     "credits": 14.2,
+     "unit": "per second",
+     "usd": "0.071"
+    },
+    {
+     "description": "pixverse-v7, Image to Video, 1080p",
+     "credits": 28.4,
+     "unit": "per second",
+     "usd": "0.142"
+    },
+    {
+     "description": "pixverse-v7, Image to Video, 2K",
+     "credits": 53.4,
+     "unit": "per second",
+     "usd": "0.267"
+    }
+   ],
+   "summary": "Create Task Bring a single image to life with PixVerse V7. This endpoint uses model=pixverse-v7/image-to-video . Send one image and, optionally, a prompt describing the motion; the output is 3 to 60 seconds at 480p, 720p, 1080p or 2K, with optional audio generated together with t",
+   "free": false,
+   "promptReferenceSyntax": {
+    "kind": "none",
+    "unverified": true
+   }
+  },
+  {
+   "key": "pixverse/v7-reference-to-video",
+   "modelId": "pixverse-v7/reference-to-video",
+   "title": "PixVerse V7 Fusion / Reference-to-Video",
+   "provider": "PixVerse",
+   "family": "market",
+   "category": "video",
+   "operation": "reference-to-video",
+   "createPath": "/api/v1/jobs/createTask",
+   "bodyMode": "nested",
+   "variants": [
+    {
+     "title": "Default",
+     "schema": {
+      "type": "object",
+      "description": "Input parameters for the generation task",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 20000,
+        "description": "Describe how each reference should be used, calling references by `@` + `ref_name` followed by a space. Up to 20,000 characters.",
+        "examples": [
+         "@hero walks through the market following the camera move of @move , stepping on the beat of @drums ."
+        ]
+       },
+       "image_references": {
+        "type": "array",
+        "maxItems": 30,
+        "description": "Reference images, up to 30. Each image: JPG, JPEG, PNG or WEBP, up to 10 MB, each side up to 4,096 px. Provide at least one image reference or one video reference.",
+        "items": {
+         "type": "object",
+         "required": [
+          "image_url"
+         ],
+         "properties": {
+          "image_url": {
+           "type": "string",
+           "format": "uri",
+           "description": "Reference image URL (http/https).",
+           "examples": [
+            "https://example.com/hero.png"
+           ]
+          },
+          "ref_name": {
+           "type": "string",
+           "examples": [
+            "hero"
+           ],
+           "description": "Optional. Name used to call this reference in the prompt as `@` + the name, followed by a space. Names must be unique across all references in the request. Letters and digits are recommended, for example `Image1`, `Video1`, `Audio1`."
+          }
+         }
+        },
+        "examples": [
+         [
+          {
+           "image_url": "https://example.com/hero.png",
+           "ref_name": "hero"
+          }
+         ]
+        ]
+       },
+       "video_references": {
+        "type": "array",
+        "maxItems": 5,
+        "description": "Reference videos, up to 5. Each video: MP4 or MOV, 3–30 seconds, up to 50 MB, each side up to 1,920 px. All reference videos together must not exceed 30 seconds. Provide at least one image reference or one video reference.",
+        "items": {
+         "type": "object",
+         "required": [
+          "video_url"
+         ],
+         "properties": {
+          "video_url": {
+           "type": "string",
+           "format": "uri",
+           "description": "Reference video URL (http/https).",
+           "examples": [
+            "https://example.com/move.mp4"
+           ]
+          },
+          "ref_name": {
+           "type": "string",
+           "examples": [
+            "move"
+           ],
+           "description": "Optional. Name used to call this reference in the prompt as `@` + the name, followed by a space. Names must be unique across all references in the request. Letters and digits are recommended, for example `Image1`, `Video1`, `Audio1`."
+          }
+         }
+        },
+        "examples": [
+         [
+          {
+           "video_url": "https://example.com/move.mp4",
+           "ref_name": "move"
+          }
+         ]
+        ]
+       },
+       "audio_references": {
+        "type": "array",
+        "maxItems": 5,
+        "description": "Optional reference audio, up to 5 clips. Each clip: MP3, M4A or WAV, 3–30 seconds, up to 15 MB. All reference audio together must not exceed 30 seconds. Use together with at least one image or video reference.",
+        "items": {
+         "type": "object",
+         "required": [
+          "audio_url"
+         ],
+         "properties": {
+          "audio_url": {
+           "type": "string",
+           "format": "uri",
+           "description": "Reference audio URL (http/https).",
+           "examples": [
+            "https://example.com/drums.mp3"
+           ]
+          },
+          "ref_name": {
+           "type": "string",
+           "examples": [
+            "drums"
+           ],
+           "description": "Optional. Name used to call this reference in the prompt as `@` + the name, followed by a space. Names must be unique across all references in the request. Letters and digits are recommended, for example `Image1`, `Video1`, `Audio1`."
+          }
+         }
+        },
+        "examples": [
+         [
+          {
+           "audio_url": "https://example.com/drums.mp3",
+           "ref_name": "drums"
+          }
+         ]
+        ]
+       },
+       "aspect_ratio": {
+        "type": "string",
+        "description": "Output aspect ratio. `auto` lets the model choose. Default `16:9`.",
+        "enum": [
+         "auto",
+         "16:9",
+         "4:3",
+         "3:2",
+         "21:9",
+         "1:1",
+         "9:16",
+         "3:4",
+         "2:3"
+        ],
+        "default": "16:9",
+        "examples": [
+         "16:9"
+        ]
+       },
+       "duration": {
+        "type": "integer",
+        "minimum": 3,
+        "maximum": 60,
+        "default": 10,
+        "examples": [
+         10
+        ],
+        "description": "Output video duration in seconds, any whole number from 3 to 60. Default `10`. Reference video length is not included."
+       },
+       "quality": {
+        "type": "string",
+        "description": "Output resolution: `480p`, `720p`, `1080p` or `2k`. Default `1080p`.",
+        "enum": [
+         "480p",
+         "720p",
+         "1080p",
+         "2k"
+        ],
+        "default": "1080p",
+        "examples": [
+         "1080p"
+        ]
+       },
+       "generate_audio_switch": {
+        "type": "boolean",
+        "default": true,
+        "examples": [
+         true
+        ],
+        "description": "Whether to generate audio together with the video. Default `true`."
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     },
+     "referenceFields": []
+    }
+   ],
+   "referenceFields": [],
+   "docUrl": "https://docs.kie.ai/market/pixverse/v7-reference-to-video",
+   "issues": [],
+   "pricing": [
+    {
+     "description": "pixverse-v7, Reference to Video, 480p",
+     "credits": 7.2,
+     "unit": "per second",
+     "usd": "0.036"
+    },
+    {
+     "description": "pixverse-v7, Reference to Video, 720p",
+     "credits": 14.2,
+     "unit": "per second",
+     "usd": "0.071"
+    },
+    {
+     "description": "pixverse-v7, Reference to Video, 1080p",
+     "credits": 28.4,
+     "unit": "per second",
+     "usd": "0.142"
+    },
+    {
+     "description": "pixverse-v7, Reference to Video, 2K",
+     "credits": 53.4,
+     "unit": "per second",
+     "usd": "0.267"
+    }
+   ],
+   "summary": "Create Task Generate a video from reference images, videos and audio with PixVerse V7. This endpoint uses model=pixverse-v7/reference-to-video . Use images to set how subjects and scenes look, videos to guide the camera movement and motion, and audio to set the rhythm. Try PixVer",
+   "free": false,
+   "promptReferenceSyntax": {
+    "kind": "none",
+    "unverified": true
+   }
+  },
+  {
+   "key": "pixverse/v7-text-to-video",
+   "modelId": "pixverse-v7/text-to-video",
+   "title": "PixVerse V7 Text-to-Video",
+   "provider": "PixVerse",
+   "family": "market",
+   "category": "video",
+   "operation": "text-to-video",
+   "createPath": "/api/v1/jobs/createTask",
+   "bodyMode": "nested",
+   "variants": [
+    {
+     "title": "Default",
+     "schema": {
+      "type": "object",
+      "description": "Input parameters for the generation task",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 20000,
+        "description": "Text prompt describing the subject, the scene and the camera movement. Up to 20,000 characters.",
+        "examples": [
+         "Sunset over a rocky coastline, the camera slowly pushes in as waves roll gently onto the sand."
+        ]
+       },
+       "aspect_ratio": {
+        "type": "string",
+        "description": "Output aspect ratio. Default `16:9`.",
+        "enum": [
+         "16:9",
+         "4:3",
+         "3:2",
+         "21:9",
+         "1:1",
+         "9:16",
+         "3:4",
+         "2:3"
+        ],
+        "default": "16:9",
+        "examples": [
+         "16:9"
+        ]
+       },
+       "duration": {
+        "type": "integer",
+        "minimum": 3,
+        "maximum": 60,
+        "default": 10,
+        "examples": [
+         10
+        ],
+        "description": "Output video duration in seconds, any whole number from 3 to 60. Default `10`."
+       },
+       "quality": {
+        "type": "string",
+        "description": "Output resolution: `480p`, `720p`, `1080p` or `2k`. Default `1080p`.",
+        "enum": [
+         "480p",
+         "720p",
+         "1080p",
+         "2k"
+        ],
+        "default": "1080p",
+        "examples": [
+         "1080p"
+        ]
+       },
+       "generate_audio_switch": {
+        "type": "boolean",
+        "default": true,
+        "examples": [
+         true
+        ],
+        "description": "Whether to generate audio together with the video. Default `true`."
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     },
+     "referenceFields": []
+    }
+   ],
+   "referenceFields": [],
+   "docUrl": "https://docs.kie.ai/market/pixverse/v7-text-to-video",
+   "issues": [],
+   "pricing": [
+    {
+     "description": "pixverse-v7, Text to Video, 480p",
+     "credits": 7.2,
+     "unit": "per second",
+     "usd": "0.036"
+    },
+    {
+     "description": "pixverse-v7, Text to Video, 720p",
+     "credits": 14.2,
+     "unit": "per second",
+     "usd": "0.071"
+    },
+    {
+     "description": "pixverse-v7, Text to Video, 1080p",
+     "credits": 28.4,
+     "unit": "per second",
+     "usd": "0.142"
+    },
+    {
+     "description": "pixverse-v7, Text to Video, 2K",
+     "credits": 53.4,
+     "unit": "per second",
+     "usd": "0.267"
+    }
+   ],
+   "summary": "Create Task Generate a video from a text prompt with PixVerse V7. This endpoint uses model=pixverse-v7/text-to-video . Describe the subject, the scene and the camera movement; the output is 3 to 60 seconds at 480p, 720p, 1080p or 2K, with optional audio generated together with th",
    "free": false
   },
   {
@@ -27309,14 +28962,16 @@
        },
        "model": {
         "type": "string",
-        "description": "The AI model version to use for generation. \n- Available options: \n  - **`V6_WILD`**: Pushes creative boundaries for bolder, more distinctive musical expression.\n  - **`V6_MINI`**: Lightweight and fast, balancing quality and speed for effortless creation.\n  - **`V6`**: Greater musical expression with more natural vocals and richer details.\n  - **`V5_5`** (Discontinued): Custom Models Tailored to Your Unique Taste.\n  - **`V5`** (Discontinued): Superior musical expression, faster generation.\n  - **`V4_5PLUS`** (Discontinued): V4.5+ is richer sound, new ways to create.",
+        "description": "The AI model version to use for generation. \n- Available options: \n  - **`V6_WILD`**: Pushes creative boundaries for bolder, more distinctive musical expression.\n  - **`V6_MINI`**: Lightweight and fast, balancing quality and speed for effortless creation.\n  - **`V6`**: Greater musical expression with more natural vocals and richer details.\n  - **`V6_1`**: Builds on V6 with clearer sound throughout the track, crisper vocals with better pronunciation, and closer adherence to longer, more detailed prompts.\n  - **`V6_1_WILD`**: Builds on V6_WILD with a wider sonic palette and more varied melodies in every take.\n  - **`V5_5`** (Discontinued): Custom Models Tailored to Your Unique Taste.\n  - **`V5`** (Discontinued): Superior musical expression, faster generation.\n  - **`V4_5PLUS`** (Discontinued): V4.5+ is richer sound, new ways to create.",
         "enum": [
          "V4_5PLUS",
          "V5",
          "V5_5",
          "V6",
          "V6_MINI",
-         "V6_WILD"
+         "V6_WILD",
+         "V6_1",
+         "V6_1_WILD"
         ],
         "default": "V6",
         "examples": [
@@ -27390,7 +29045,7 @@
        "lyrics": {
         "type": "string",
         "maxLength": 5000,
-        "description": "Lyrics for the generated audio. Optional.\n- V6, V6_MINI, and V6_WILD: Maximum 5000 characters.\n- Not required. Source audio (`upload_url`) is enough to generate once `title`, `negative_tags`, and `tags` are provided.",
+        "description": "Lyrics for the generated audio. Optional.\n- V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD: Maximum 5000 characters.\n- Not required. Source audio (`upload_url`) is enough to generate once `title`, `negative_tags`, and `tags` are provided.",
         "examples": [
          "[Verse]\\nKeep the melody flowing\\nInto a gentle bridge\\n[Chorus]\\nLet the piano rise and fall"
         ]
@@ -27404,6 +29059,14 @@
         "minimum": 0,
         "maximum": 4,
         "description": "Controls the diversity and stylistic variation of generated results. Optional. Integer range 0–4, default 1.\n\n- **`0`**: off (exact style) — fully off, strictly the same style\n- **`1`**: normal (balanced variety) — default, balances stability and diversity\n- **`2`**: high (distinct styles) — produces results with clearly different styles\n- **`3`**: extra (bold exploration) — higher variation, encourages bold exploration of different styles\n- **`4`**: max (unreasonably varied) — maximum diversity; results may differ in style very significantly"
+       },
+       "max_mode": {
+        "type": "boolean",
+        "default": false,
+        "examples": [
+         false
+        ],
+        "description": "Enable Max Mode. Optional. Default: `false`.\n- When `true`, generation uses more compute to keep vocals and style consistent from the start of the song to the end.\n- Tasks with Max Mode enabled consume 2× the credits of the same request without Max Mode.\n- Supported models: V6, V6_MINI, V6_WILD, V6_1 and V6_1_WILD."
        }
       },
       "required": [
@@ -27424,6 +29087,12 @@
    "docUrl": "https://docs.kie.ai/suno-api/add-instrumental",
    "issues": [],
    "pricing": [
+    {
+     "description": "Suno, add-instrumental, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
     {
      "description": "Suno, add-instrumental",
      "credits": 12,
@@ -27457,7 +29126,7 @@
       "properties": {
        "prompt": {
         "type": "string",
-        "description": "Prompt for generating audio. Optional.\n- Used as lyrics only when `lyrics` is not provided. If `lyrics` is present, `prompt` is not used as lyrics.\n- V6, V6_MINI, and V6_WILD: Maximum 5000 characters.",
+        "description": "Prompt for generating audio. Optional.\n- Used as lyrics only when `lyrics` is not provided. If `lyrics` is present, `prompt` is not used as lyrics.\n- V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD: Maximum 5000 characters.",
         "examples": [
          "A calm and relaxing piano track."
         ],
@@ -27465,14 +29134,16 @@
        },
        "model": {
         "type": "string",
-        "description": "The AI model version to use for generation.    \n- Available options: \n  - **`V6_WILD`**: Pushes creative boundaries for bolder, more distinctive musical expression.\n  - **`V6_MINI`**: Lightweight and fast, balancing quality and speed for effortless creation.\n  - **`V6`**: Greater musical expression with more natural vocals and richer details.\n  - **`V5_5`** (Discontinued): Custom Models Tailored to Your Unique Taste. \n  - **`V5`** (Discontinued): Superior musical expression, faster generation.  \n  - **`V4_5PLUS`** (Discontinued): V4.5+ is richer sound, new ways to create.  ",
+        "description": "The AI model version to use for generation.    \n- Available options: \n  - **`V6_WILD`**: Pushes creative boundaries for bolder, more distinctive musical expression.\n  - **`V6_MINI`**: Lightweight and fast, balancing quality and speed for effortless creation.\n  - **`V6`**: Greater musical expression with more natural vocals and richer details.\n  - **`V6_1`**: Builds on V6 with clearer sound throughout the track, crisper vocals with better pronunciation, and closer adherence to longer, more detailed prompts.\n  - **`V6_1_WILD`**: Builds on V6_WILD with a wider sonic palette and more varied melodies in every take.\n  - **`V5_5`** (Discontinued): Custom Models Tailored to Your Unique Taste. \n  - **`V5`** (Discontinued): Superior musical expression, faster generation.  \n  - **`V4_5PLUS`** (Discontinued): V4.5+ is richer sound, new ways to create.  ",
         "enum": [
          "V4_5PLUS",
          "V5",
          "V5_5",
          "V6",
          "V6_MINI",
-         "V6_WILD"
+         "V6_WILD",
+         "V6_1",
+         "V6_1_WILD"
         ],
         "default": "V6",
         "examples": [
@@ -27554,7 +29225,7 @@
        "lyrics": {
         "type": "string",
         "maxLength": 5000,
-        "description": "Lyrics for the generated audio. Optional.\n- Takes priority over `prompt` as lyrics. If omitted, `prompt` is used as lyrics when provided.\n- V6, V6_MINI, and V6_WILD: Maximum 5000 characters.\n- Not required. Source audio (`upload_url`) is enough to generate once `title`, `negative_tags`, and `style` are provided.",
+        "description": "Lyrics for the generated audio. Optional.\n- Takes priority over `prompt` as lyrics. If omitted, `prompt` is used as lyrics when provided.\n- V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD: Maximum 5000 characters.\n- Not required. Source audio (`upload_url`) is enough to generate once `title`, `negative_tags`, and `style` are provided.",
         "examples": [
          "[Verse]\\nKeep the melody flowing\\nInto a gentle bridge\\n[Chorus]\\nLet the piano rise and fall"
         ]
@@ -27568,6 +29239,14 @@
         "minimum": 0,
         "maximum": 4,
         "description": "Controls the diversity and stylistic variation of generated results. Optional. Integer range 0–4, default 1.\n\n- **`0`**: off (exact style) — fully off, strictly the same style\n- **`1`**: normal (balanced variety) — default, balances stability and diversity\n- **`2`**: high (distinct styles) — produces results with clearly different styles\n- **`3`**: extra (bold exploration) — higher variation, encourages bold exploration of different styles\n- **`4`**: max (unreasonably varied) — maximum diversity; results may differ in style very significantly"
+       },
+       "max_mode": {
+        "type": "boolean",
+        "default": false,
+        "examples": [
+         false
+        ],
+        "description": "Enable Max Mode. Optional. Default: `false`.\n- When `true`, generation uses more compute to keep vocals and style consistent from the start of the song to the end.\n- Tasks with Max Mode enabled consume 2× the credits of the same request without Max Mode.\n- Supported models: V6, V6_MINI, V6_WILD, V6_1 and V6_1_WILD."
        }
       },
       "required": [
@@ -27588,6 +29267,12 @@
    "docUrl": "https://docs.kie.ai/suno-api/add-vocals",
    "issues": [],
    "pricing": [
+    {
+     "description": "Suno, add-vocals, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
     {
      "description": "Suno, add-vocals",
      "credits": 12,
@@ -27739,6 +29424,12 @@
    "issues": [],
    "pricing": [
     {
+     "description": "Suno, upload-and-cover-audio, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
      "description": "Suno, Cover Generate",
      "credits": 0,
      "unit": "per request",
@@ -27850,7 +29541,7 @@
        },
        "prompt": {
         "type": "string",
-        "description": "Lyrics for the extended audio. Optional.\n- Used as lyrics only when `lyrics` is not provided. If `lyrics` is present, `prompt` is not used as lyrics.\n- V6, V6_MINI, and V6_WILD: Maximum 5000 characters.\n- Not required. Source audio (`audio_id`) is enough to generate.\n- Do not pass this parameter when `instrumental` is `true`.",
+        "description": "Lyrics for the extended audio. Optional.\n- Used as lyrics only when `lyrics` is not provided. If `lyrics` is present, `prompt` is not used as lyrics.\n- V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD: Maximum 5000 characters.\n- Not required. Source audio (`audio_id`) is enough to generate.\n- Do not pass this parameter when `instrumental` is `true`.",
         "examples": [
          "Extend the music with more relaxing notes and a gentle bridge section"
         ],
@@ -27858,7 +29549,7 @@
        },
        "style": {
         "type": "string",
-        "description": "Music style specification for the extended audio. Optional.\n- Not required. Source audio (`audio_id`) is enough to generate.\n- Character limits by model:\n  - **V4** (Discontinued): Maximum 200 characters\n  - **V4_5 & V4_5PLUS** (Discontinued): Maximum 1000 characters\n  - **V4_5ALL** (Discontinued): Maximum 1000 characters\n  - **V5_5 & V5** (Discontinued): Maximum 1000 characters\n  - **V6, V6_MINI, and V6_WILD**: Maximum 1000 characters\n- Should typically align with the original audio's style for best results.",
+        "description": "Music style specification for the extended audio. Optional.\n- Not required. Source audio (`audio_id`) is enough to generate.\n- Character limits by model:\n  - **V4** (Discontinued): Maximum 200 characters\n  - **V4_5 & V4_5PLUS** (Discontinued): Maximum 1000 characters\n  - **V4_5ALL** (Discontinued): Maximum 1000 characters\n  - **V5_5 & V5** (Discontinued): Maximum 1000 characters\n  - **V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD**: Maximum 1000 characters\n- Should typically align with the original audio's style for best results.",
         "examples": [
          "Classical"
         ],
@@ -27881,7 +29572,7 @@
        },
        "model": {
         "type": "string",
-        "description": "Required. Use V6, V6_MINI or V6_WILD.\n- **`V6_WILD`**: Pushes creative boundaries for bolder, more distinctive musical expression.\n- **`V6_MINI`**: Lightweight and fast, balancing quality and speed for effortless creation.\n- **`V6`**: Greater musical expression with more natural vocals and richer details.",
+        "description": "Required. Use V6, V6_MINI, V6_WILD, V6_1 or V6_1_WILD.\n- **`V6_WILD`**: Pushes creative boundaries for bolder, more distinctive musical expression.\n- **`V6_MINI`**: Lightweight and fast, balancing quality and speed for effortless creation.\n- **`V6`**: Greater musical expression with more natural vocals and richer details.\n- **`V6_1`**: Builds on V6 with clearer sound throughout the track, crisper vocals with better pronunciation, and closer adherence to longer, more detailed prompts.\n- **`V6_1_WILD`**: Builds on V6_WILD with a wider sonic palette and more varied melodies in every take.",
         "enum": [
          "V4",
          "V4_5",
@@ -27891,7 +29582,9 @@
          "V5_5",
          "V6",
          "V6_WILD",
-         "V6_MINI"
+         "V6_MINI",
+         "V6_1",
+         "V6_1_WILD"
         ],
         "examples": [
          "V6"
@@ -27958,7 +29651,7 @@
          "style_persona",
          "voice_persona"
         ],
-        "description": "The persona model is only applicable to the V5 (deactivated), V5.5 (deactivated), V6, V6_MINI, and V6_WILD models."
+        "description": "The persona model is only applicable to the V5 (deactivated), V5.5 (deactivated), V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD models."
        },
        "instrumental": {
         "type": "boolean",
@@ -27968,7 +29661,7 @@
        "lyrics": {
         "type": "string",
         "maxLength": 5000,
-        "description": "Lyrics for the extended audio. Optional.\n- Takes priority over `prompt` as lyrics. If omitted, `prompt` is used as lyrics when provided.\n- V6, V6_MINI, and V6_WILD: Maximum 5000 characters.\n- Not required. Source audio (`audio_id`) is enough to generate.\n- Do not pass this parameter when `instrumental` is `true`.",
+        "description": "Lyrics for the extended audio. Optional.\n- Takes priority over `prompt` as lyrics. If omitted, `prompt` is used as lyrics when provided.\n- V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD: Maximum 5000 characters.\n- Not required. Source audio (`audio_id`) is enough to generate.\n- Do not pass this parameter when `instrumental` is `true`.",
         "examples": [
          "[Verse]\\nKeep the melody flowing\\nInto a gentle bridge\\n[Chorus]\\nLet the piano rise and fall"
         ]
@@ -27982,6 +29675,14 @@
         "minimum": 0,
         "maximum": 4,
         "description": "Controls the diversity and stylistic variation of generated results. Optional. Integer range 0–4, default 1.\n\n- **`0`**: off (exact style) — fully off, strictly the same style\n- **`1`**: normal (balanced variety) — default, balances stability and diversity\n- **`2`**: high (distinct styles) — produces results with clearly different styles\n- **`3`**: extra (bold exploration) — higher variation, encourages bold exploration of different styles\n- **`4`**: max (unreasonably varied) — maximum diversity; results may differ in style very significantly"
+       },
+       "max_mode": {
+        "type": "boolean",
+        "default": false,
+        "examples": [
+         false
+        ],
+        "description": "Enable Max Mode. Optional. Default: `false`.\n- When `true`, generation uses more compute to keep vocals and style consistent from the start of the song to the end.\n- Tasks with Max Mode enabled consume 2× the credits of the same request without Max Mode.\n- Supported models: V6, V6_MINI, V6_WILD, V6_1 and V6_1_WILD."
        }
       },
       "required": [
@@ -27996,6 +29697,12 @@
    "docUrl": "https://docs.kie.ai/suno-api/extend-music",
    "issues": [],
    "pricing": [
+    {
+     "description": "Suno, Extend Music, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
     {
      "description": "Suno, Extend Music",
      "credits": 12,
@@ -28086,7 +29793,7 @@
        },
        "prompt": {
         "type": "string",
-        "description": "A description of the desired audio content. Optional.\n- Used as lyrics only when `lyrics` is not provided. If `lyrics` is present, `prompt` is not used as lyrics.\n- V6, V6_MINI, and V6_WILD: Maximum 5000 characters.",
+        "description": "A description of the desired audio content. Optional.\n- Used as lyrics only when `lyrics` is not provided. If `lyrics` is present, `prompt` is not used as lyrics.\n- V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD: Maximum 5000 characters.",
         "examples": [
          "A calm and relaxing piano track with soft melodies"
         ],
@@ -28094,7 +29801,7 @@
        },
        "style": {
         "type": "string",
-        "description": "Music style specification for the generated audio. Required.\n- Character limits by model:\n  - **V4** (Discontinued): Maximum 200 characters\n  - **V4_5 & V4_5PLUS** (Discontinued): Maximum 1000 characters\n  - **V4_5ALL** (Discontinued): Maximum 1000 characters\n  - **V5 & V5_5** (Discontinued): Maximum 1000 characters\n  - **V6, V6_MINI & V6_WILD**: Maximum 1000 characters\n- Common examples: Jazz, Classical, Electronic, Pop, Rock, Hip-hop, etc.",
+        "description": "Music style specification for the generated audio. Required.\n- Character limits by model:\n  - **V4** (Discontinued): Maximum 200 characters\n  - **V4_5 & V4_5PLUS** (Discontinued): Maximum 1000 characters\n  - **V4_5ALL** (Discontinued): Maximum 1000 characters\n  - **V5 & V5_5** (Discontinued): Maximum 1000 characters\n  - **V6, V6_MINI, V6_WILD, V6_1 & V6_1_WILD**: Maximum 1000 characters\n- Common examples: Jazz, Classical, Electronic, Pop, Rock, Hip-hop, etc.",
         "examples": [
          "Jazz"
         ],
@@ -28102,14 +29809,14 @@
        },
        "title": {
         "type": "string",
-        "description": "Title for the generated music track. Required.\n- Character limits by model:\n  - **V4** (Discontinued): Maximum 80 characters\n  - **V4_5 & V4_5PLUS** (Discontinued): Maximum 100 characters\n  - **V4_5ALL** (Discontinued): Maximum 80 characters\n  - **V5 & V5_5** (Discontinued): Maximum 100 characters\n  - **V6, V6_MINI & V6_WILD**: Maximum 100 characters\n- Will be displayed in player interfaces and filenames.",
+        "description": "Title for the generated music track. Required.\n- Character limits by model:\n  - **V4** (Discontinued): Maximum 80 characters\n  - **V4_5 & V4_5PLUS** (Discontinued): Maximum 100 characters\n  - **V4_5ALL** (Discontinued): Maximum 80 characters\n  - **V5 & V5_5** (Discontinued): Maximum 100 characters\n  - **V6, V6_MINI, V6_WILD, V6_1 & V6_1_WILD**: Maximum 100 characters\n- Will be displayed in player interfaces and filenames.",
         "examples": [
          "Relaxing Piano"
         ]
        },
        "model": {
         "type": "string",
-        "description": "Required. Use V6, V6_MINI or V6_WILD.\n- **`V6_WILD`**: Pushes creative boundaries for bolder, more distinctive musical expression.\n- **`V6_MINI`**: Lightweight and fast, balancing quality and speed for effortless creation.\n- **`V6`**: Greater musical expression with more natural vocals and richer details.",
+        "description": "Required. Use V6, V6_MINI, V6_WILD, V6_1 or V6_1_WILD.\n- **`V6_WILD`**: Pushes creative boundaries for bolder, more distinctive musical expression.\n- **`V6_MINI`**: Lightweight and fast, balancing quality and speed for effortless creation.\n- **`V6`**: Greater musical expression with more natural vocals and richer details.\n- **`V6_1`**: Builds on V6 with clearer sound throughout the track, crisper vocals with better pronunciation, and closer adherence to longer, more detailed prompts.\n- **`V6_1_WILD`**: Builds on V6_WILD with a wider sonic palette and more varied melodies in every take.",
         "enum": [
          "V4",
          "V4_5",
@@ -28119,7 +29826,9 @@
          "V5_5",
          "V6",
          "V6_WILD",
-         "V6_MINI"
+         "V6_MINI",
+         "V6_1",
+         "V6_1_WILD"
         ],
         "examples": [
          "V6"
@@ -28174,12 +29883,12 @@
         ],
         "minimum": 10,
         "maximum": 360,
-        "description": "Audio duration in seconds. Optional. Range 10–360, default 20. Valid when `model` is ~~V5_5~~ (Discontinued), V6, V6_MINI, or V6_WILD."
+        "description": "Audio duration in seconds. Optional. Range 10–360, default 20. Valid when `model` is ~~V5_5~~ (Discontinued), V6, V6_MINI, V6_WILD, V6_1, or V6_1_WILD."
        },
        "lyrics": {
         "type": "string",
         "maxLength": 5000,
-        "description": "Lyrics for the mashup. Optional.\n- Takes priority over `prompt` as lyrics. If omitted, `prompt` is used as lyrics when provided.\n- V6, V6_MINI, and V6_WILD: Maximum 5000 characters.",
+        "description": "Lyrics for the mashup. Optional.\n- Takes priority over `prompt` as lyrics. If omitted, `prompt` is used as lyrics when provided.\n- V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD: Maximum 5000 characters.",
         "examples": [
          "[Verse]\\nKeep the melody flowing\\nInto a gentle bridge\\n[Chorus]\\nLet the piano rise and fall"
         ]
@@ -28208,7 +29917,15 @@
          "voice_persona"
         ],
         "default": "style_persona",
-        "description": "Persona model. Optional. Use `style_persona` for Generate Persona IDs, or `voice_persona` for Suno Voice IDs. Default: `style_persona`. Available for V5 (Discontinued), V5_5 (Discontinued), V6, V6_MINI, and V6_WILD."
+        "description": "Persona model. Optional. Use `style_persona` for Generate Persona IDs, or `voice_persona` for Suno Voice IDs. Default: `style_persona`. Available for V5 (Discontinued), V5_5 (Discontinued), V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD."
+       },
+       "max_mode": {
+        "type": "boolean",
+        "default": false,
+        "examples": [
+         false
+        ],
+        "description": "Enable Max Mode. Optional. Default: `false`.\n- When `true`, generation uses more compute to keep vocals and style consistent from the start of the song to the end.\n- Tasks with Max Mode enabled consume 2× the credits of the same request without Max Mode.\n- Supported models: V6, V6_MINI, V6_WILD, V6_1 and V6_1_WILD."
        }
       },
       "required": [
@@ -28234,6 +29951,54 @@
      "credits": 0.4,
      "unit": "per request",
      "usd": "0.002"
+    },
+    {
+     "description": "Suno, Generate Music, Max Mode (custom mode only)",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, Extend Music, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, upload-and-cover-audio, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, Upload and Extend Audio, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, Mashup, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, Replace Music Section, Max Mode",
+     "credits": 10,
+     "unit": "per request",
+     "usd": "0.05"
+    },
+    {
+     "description": "Suno, add-vocals, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, add-instrumental, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
     },
     {
      "description": "Suno, Generate Speech",
@@ -28442,7 +30207,7 @@
        },
        "style": {
         "type": "string",
-        "description": "Music style specification for the generated audio.\n- Character limits by model:\n  - **V4** (Discontinued): Maximum 200 characters\n  - **V4_5 and V4_5PLUS** (Discontinued): Maximum 1000 characters\n  - **V4_5ALL** (Discontinued): Maximum 1000 characters\n  - **V5_5 and V5** (Discontinued): Maximum 1000 characters\n  - **V6, V6_MINI, and V6_WILD**: Maximum 1000 characters\n- Common examples: Jazz, Classical, Electronic, Pop, Rock, Hip-hop, etc.",
+        "description": "Music style specification for the generated audio.\n- Character limits by model:\n  - **V4** (Discontinued): Maximum 200 characters\n  - **V4_5 and V4_5PLUS** (Discontinued): Maximum 1000 characters\n  - **V4_5ALL** (Discontinued): Maximum 1000 characters\n  - **V5_5 and V5** (Discontinued): Maximum 1000 characters\n  - **V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD**: Maximum 1000 characters\n- Common examples: Jazz, Classical, Electronic, Pop, Rock, Hip-hop, etc.",
         "examples": [
          "Classical"
         ]
@@ -28470,7 +30235,7 @@
        },
        "model": {
         "type": "string",
-        "description": "Required. Use V6, V6_MINI or V6_WILD.\n- **`V6_WILD`**: Pushes creative boundaries for bolder, more distinctive musical expression.\n- **`V6_MINI`**: Lightweight and fast, balancing quality and speed for effortless creation.\n- **`V6`**: Greater musical expression with more natural vocals and richer details.",
+        "description": "Required. Use V6, V6_MINI, V6_WILD, V6_1 or V6_1_WILD.\n- **`V6_WILD`**: Pushes creative boundaries for bolder, more distinctive musical expression.\n- **`V6_MINI`**: Lightweight and fast, balancing quality and speed for effortless creation.\n- **`V6`**: Greater musical expression with more natural vocals and richer details.\n- **`V6_1`**: Builds on V6 with clearer sound throughout the track, crisper vocals with better pronunciation, and closer adherence to longer, more detailed prompts.\n- **`V6_1_WILD`**: Builds on V6_WILD with a wider sonic palette and more varied melodies in every take.",
         "enum": [
          "V4",
          "V4_5",
@@ -28480,7 +30245,9 @@
          "V5_5",
          "V6",
          "V6_MINI",
-         "V6_WILD"
+         "V6_WILD",
+         "V6_1",
+         "V6_1_WILD"
         ],
         "examples": [
          "V6"
@@ -28547,7 +30314,7 @@
          "style_persona",
          "voice_persona"
         ],
-        "description": "Persona model. Only available for V5 (Discontinued), V5.5 (Discontinued), V6, V6_MINI, and V6_WILD."
+        "description": "Persona model. Only available for V5 (Discontinued), V5.5 (Discontinued), V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD."
        },
        "duration": {
         "type": "number",
@@ -28556,7 +30323,7 @@
         ],
         "minimum": 10,
         "maximum": 360,
-        "description": "Target length in seconds (10–360). Optional; if omitted, the model chooses the length. Only valid when `custom_mode` is true and the model is V5_5 (Discontinued), V6, V6_MINI, or V6_WILD."
+        "description": "Target length in seconds (10–360). Optional; if omitted, the model chooses the length. Only valid when `custom_mode` is true and the model is V5_5 (Discontinued), V6, V6_MINI, V6_WILD, V6_1, or V6_1_WILD."
        },
        "image_urls": {
         "type": "array",
@@ -28599,7 +30366,7 @@
        "midi_urls": {
         "type": "array",
         "maxItems": 1,
-        "description": "MIDI references. Only effective when `custom_mode=false`.\n- Optional\n- Currently up to 1 MIDI file; multiple MIDI files in one request are not supported\n- Supported formats: `mid`, `midi`\n- Each file must not exceed 256 KB and must start with the standard `MThd\\x00\\x00\\x00\\x06` header\n- Only supported by `V6_WILD`; if another model is passed, it will be switched to `V6_WILD`",
+        "description": "MIDI references. Only effective when `custom_mode=false`.\n- Optional\n- Currently up to 1 MIDI file; multiple MIDI files in one request are not supported\n- Supported formats: `mid`, `midi`\n- Each file must not exceed 256 KB and must start with the standard `MThd\\x00\\x00\\x00\\x06` header\n- Supported by `V6_1`, `V6_1_WILD` and `V6_WILD`; if another model is passed, `V6_WILD` is used automatically",
         "items": {
          "type": "string"
         },
@@ -28608,6 +30375,14 @@
           "https://example.com/midi/reference.mid"
          ]
         ]
+       },
+       "max_mode": {
+        "type": "boolean",
+        "default": false,
+        "examples": [
+         false
+        ],
+        "description": "Enable Max Mode. Optional. Default: `false`.\n- When `true`, generation uses more compute to keep vocals and style consistent from the start of the song to the end.\n- Tasks with Max Mode enabled consume 2× the credits of the same request without Max Mode.\n- Only available when `custom_mode` is `true`.\n- Supported models: V6, V6_MINI, V6_WILD, V6_1 and V6_1_WILD."
        }
       },
       "required": [
@@ -28623,6 +30398,12 @@
    "docUrl": "https://docs.kie.ai/suno-api/generate-music",
    "issues": [],
    "pricing": [
+    {
+     "description": "Suno, Generate Music, Max Mode (custom mode only)",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
     {
      "description": "Suno, Generate Music",
      "credits": 12,
@@ -28755,13 +30536,15 @@
        "model": {
         "type": "string",
         "title": "",
-        "description": "Required. Use V6, V6_MINI or V6_WILD.\n- **`V6_WILD`**: Pushes creative boundaries for bolder, more distinctive musical expression.\n- **`V6_MINI`**: Lightweight and fast, balancing quality and speed for effortless creation.\n- **`V6`**: Greater musical expression with more natural vocals and richer details.",
+        "description": "Required. Use V6, V6_MINI, V6_WILD, V6_1 or V6_1_WILD.\n- **`V6_WILD`**: Pushes creative boundaries for bolder, more distinctive musical expression.\n- **`V6_MINI`**: Lightweight and fast, balancing quality and speed for effortless creation.\n- **`V6`**: Greater musical expression with more natural vocals and richer details.\n- **`V6_1`**: Builds on V6 with clearer sound throughout the track, crisper vocals with better pronunciation, and closer adherence to longer, more detailed prompts.\n- **`V6_1_WILD`**: Builds on V6_WILD with a wider sonic palette and more varied melodies in every take.",
         "enum": [
          "V5",
          "V5_5",
          "V6",
          "V6_WILD",
-         "V6_MINI"
+         "V6_MINI",
+         "V6_1",
+         "V6_1_WILD"
         ]
        },
        "sound_loop": {
@@ -28858,7 +30641,7 @@
      "title": "Default",
      "schema": {
       "type": "object",
-      "description": "Input parameters for the generation task. Simple and Advanced fields are mutually exclusive: Simple sends only `customMode=false` and `prompt`; Advanced sends `customMode=true` and `script`, plus optional fields.",
+      "description": "Input parameters for the generation task. Simple and Advanced fields are mutually exclusive: Simple sends only `customMode=false` and `prompt`; Advanced sends `customMode=true` and `script`, plus optional fields. `model` is optional in both modes.",
       "properties": {
        "customMode": {
         "type": "boolean",
@@ -28866,6 +30649,22 @@
         "description": "Mode switch. Required. `false` is Simple, `true` is Advanced.",
         "examples": [
          false
+        ]
+       },
+       "model": {
+        "type": "string",
+        "title": "Model version",
+        "description": "Optional, available in both modes. Model version used for speech. Default: `V6_MINI`.\n- Allowed values: `V6_MINI`, `V6`, `V6_WILD`, `V6_1`, `V6_1_WILD`.",
+        "enum": [
+         "V6_MINI",
+         "V6",
+         "V6_WILD",
+         "V6_1",
+         "V6_1_WILD"
+        ],
+        "default": "V6_MINI",
+        "examples": [
+         "V6_MINI"
         ]
        },
        "prompt": {
@@ -29005,6 +30804,54 @@
      "credits": 0.4,
      "unit": "per request",
      "usd": "0.002"
+    },
+    {
+     "description": "Suno, Generate Music, Max Mode (custom mode only)",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, Extend Music, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, upload-and-cover-audio, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, Upload and Extend Audio, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, Mashup, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, Replace Music Section, Max Mode",
+     "credits": 10,
+     "unit": "per request",
+     "usd": "0.05"
+    },
+    {
+     "description": "Suno, add-vocals, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, add-instrumental, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
     },
     {
      "description": "Suno, Generate Speech",
@@ -29170,6 +31017,54 @@
      "credits": 0.4,
      "unit": "per request",
      "usd": "0.002"
+    },
+    {
+     "description": "Suno, Generate Music, Max Mode (custom mode only)",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, Extend Music, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, upload-and-cover-audio, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, Upload and Extend Audio, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, Mashup, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, Replace Music Section, Max Mode",
+     "credits": 10,
+     "unit": "per request",
+     "usd": "0.05"
+    },
+    {
+     "description": "Suno, add-vocals, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, add-instrumental, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
     },
     {
      "description": "Suno, Generate Speech",
@@ -29366,7 +31261,7 @@
        "lyrics": {
         "type": "string",
         "maxLength": 5000,
-        "description": "Lyrics for the replaced segment. Optional.\n- V6, V6_MINI, and V6_WILD: Maximum 5000 characters.",
+        "description": "Lyrics for the replaced segment. Optional.\n- V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD: Maximum 5000 characters.",
         "examples": [
          "[Chorus]\\nModified lyrics for this section"
         ]
@@ -29436,7 +31331,15 @@
          "voice_persona"
         ],
         "default": "style_persona",
-        "description": "Persona model. Optional. Use `style_persona` for Generate Persona IDs, or `voice_persona` for Suno Voice IDs. Default: `style_persona`. Available for V5 (Discontinued), V5_5 (Discontinued), V6, V6_MINI, and V6_WILD."
+        "description": "Persona model. Optional. Use `style_persona` for Generate Persona IDs, or `voice_persona` for Suno Voice IDs. Default: `style_persona`. Available for V5 (Discontinued), V5_5 (Discontinued), V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD."
+       },
+       "max_mode": {
+        "type": "boolean",
+        "default": false,
+        "examples": [
+         false
+        ],
+        "description": "Enable Max Mode. Optional. Default: `false`.\n- When `true`, generation uses more compute to keep vocals and style consistent from the start of the song to the end.\n- Tasks with Max Mode enabled consume 2× the credits of the same request without Max Mode.\n- Supported models: V6, V6_MINI, V6_WILD, V6_1 and V6_1_WILD."
        },
        "task_id": {
         "type": "string",
@@ -29526,7 +31429,7 @@
        "lyrics": {
         "type": "string",
         "maxLength": 5000,
-        "description": "Lyrics for the replaced segment. Optional.\n- V6, V6_MINI, and V6_WILD: Maximum 5000 characters.",
+        "description": "Lyrics for the replaced segment. Optional.\n- V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD: Maximum 5000 characters.",
         "examples": [
          "[Chorus]\\nModified lyrics for this section"
         ]
@@ -29596,7 +31499,15 @@
          "voice_persona"
         ],
         "default": "style_persona",
-        "description": "Persona model. Optional. Use `style_persona` for Generate Persona IDs, or `voice_persona` for Suno Voice IDs. Default: `style_persona`. Available for V5 (Discontinued), V5_5 (Discontinued), V6, V6_MINI, and V6_WILD."
+        "description": "Persona model. Optional. Use `style_persona` for Generate Persona IDs, or `voice_persona` for Suno Voice IDs. Default: `style_persona`. Available for V5 (Discontinued), V5_5 (Discontinued), V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD."
+       },
+       "max_mode": {
+        "type": "boolean",
+        "default": false,
+        "examples": [
+         false
+        ],
+        "description": "Enable Max Mode. Optional. Default: `false`.\n- When `true`, generation uses more compute to keep vocals and style consistent from the start of the song to the end.\n- Tasks with Max Mode enabled consume 2× the credits of the same request without Max Mode.\n- Supported models: V6, V6_MINI, V6_WILD, V6_1 and V6_1_WILD."
        },
        "upload_url": {
         "type": "string",
@@ -29609,7 +31520,7 @@
        "model": {
         "type": "string",
         "default": "V6",
-        "description": "The AI model version used for generation. \n- Available options:\n  - **`V6_WILD`**: Breaks through stylistic boundaries, delivering bolder and more unique musical expression.\n  - **`V6_MINI`**: Lightweight and fast, balancing audio quality and efficiency for easier inspirational creation.\n  - **`V6`**: Stronger musical expressiveness, more natural vocals, and richer details\n  - **`V5_5`** (deprecated): A dedicated model tailored to your unique taste.   \n  - **`V5`** (deprecated): Superior musical expressiveness with faster generation.  \n  - **`V4_5PLUS`** (deprecated): V4.5+ offers richer timbres, new creative methods, and supports durations of up to 8 minutes.  \n  - **`V4_5`** (deprecated): V4.5 provides smarter prompts, faster generation, and supports durations of up to 8 minutes.  \n  - **`V4_5ALL`** (deprecated): V4.5ALL provides smarter prompts, faster generation, and supports durations of up to 8 minutes.  \n  - **`V4`** (deprecated): V4 offers improved vocal quality and supports durations of up to 4 minutes.",
+        "description": "The AI model version used for generation. \n- Available options:\n  - **`V6_WILD`**: Breaks through stylistic boundaries, delivering bolder and more unique musical expression.\n  - **`V6_MINI`**: Lightweight and fast, balancing audio quality and efficiency for easier inspirational creation.\n  - **`V6`**: Stronger musical expressiveness, more natural vocals, and richer details\n  - **`V6_1`**: Builds on V6 with clearer sound throughout the track, crisper vocals with better pronunciation, and closer adherence to longer, more detailed prompts.\n  - **`V6_1_WILD`**: Builds on V6_WILD with a wider sonic palette and more varied melodies in every take.\n  - **`V5_5`** (deprecated): A dedicated model tailored to your unique taste.   \n  - **`V5`** (deprecated): Superior musical expressiveness with faster generation.  \n  - **`V4_5PLUS`** (deprecated): V4.5+ offers richer timbres, new creative methods, and supports durations of up to 8 minutes.  \n  - **`V4_5`** (deprecated): V4.5 provides smarter prompts, faster generation, and supports durations of up to 8 minutes.  \n  - **`V4_5ALL`** (deprecated): V4.5ALL provides smarter prompts, faster generation, and supports durations of up to 8 minutes.  \n  - **`V4`** (deprecated): V4 offers improved vocal quality and supports durations of up to 4 minutes.",
         "enum": [
          "V4",
          "V4_5",
@@ -29619,7 +31530,9 @@
          "V5_5",
          "V6",
          "V6_MINI",
-         "V6_WILD"
+         "V6_WILD",
+         "V6_1",
+         "V6_1_WILD"
         ],
         "examples": [
          "V6"
@@ -29648,6 +31561,12 @@
    "docUrl": "https://docs.kie.ai/suno-api/replace-section",
    "issues": [],
    "pricing": [
+    {
+     "description": "Suno, Replace Music Section, Max Mode",
+     "credits": 10,
+     "unit": "per request",
+     "usd": "0.05"
+    },
     {
      "description": "Suno, Replace Music Section",
      "credits": 5,
@@ -30032,6 +31951,54 @@
      "usd": "0.002"
     },
     {
+     "description": "Suno, Generate Music, Max Mode (custom mode only)",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, Extend Music, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, upload-and-cover-audio, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, Upload and Extend Audio, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, Mashup, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, Replace Music Section, Max Mode",
+     "credits": 10,
+     "unit": "per request",
+     "usd": "0.05"
+    },
+    {
+     "description": "Suno, add-vocals, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, add-instrumental, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
      "description": "Suno, Generate Speech",
      "credits": 12,
      "unit": "per request",
@@ -30227,6 +32194,54 @@
      "usd": "0.002"
     },
     {
+     "description": "Suno, Generate Music, Max Mode (custom mode only)",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, Extend Music, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, upload-and-cover-audio, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, Upload and Extend Audio, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, Mashup, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, Replace Music Section, Max Mode",
+     "credits": 10,
+     "unit": "per request",
+     "usd": "0.05"
+    },
+    {
+     "description": "Suno, add-vocals, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, add-instrumental, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
      "description": "Suno, Generate Speech",
      "credits": 12,
      "unit": "per request",
@@ -30392,6 +32407,54 @@
      "credits": 0.4,
      "unit": "per request",
      "usd": "0.002"
+    },
+    {
+     "description": "Suno, Generate Music, Max Mode (custom mode only)",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, Extend Music, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, upload-and-cover-audio, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, Upload and Extend Audio, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, Mashup, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, Replace Music Section, Max Mode",
+     "credits": 10,
+     "unit": "per request",
+     "usd": "0.05"
+    },
+    {
+     "description": "Suno, add-vocals, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, add-instrumental, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
     },
     {
      "description": "Suno, Generate Speech",
@@ -30575,6 +32638,54 @@
      "usd": "0.002"
     },
     {
+     "description": "Suno, Generate Music, Max Mode (custom mode only)",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, Extend Music, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, upload-and-cover-audio, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, Upload and Extend Audio, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, Mashup, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, Replace Music Section, Max Mode",
+     "credits": 10,
+     "unit": "per request",
+     "usd": "0.05"
+    },
+    {
+     "description": "Suno, add-vocals, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
+     "description": "Suno, add-instrumental, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
+    {
      "description": "Suno, Generate Speech",
      "credits": 12,
      "unit": "per request",
@@ -30729,7 +32840,7 @@
        },
        "prompt": {
         "type": "string",
-        "description": "Lyrics for the covered audio. Optional.\n- Used as lyrics only when `lyrics` is not provided. If `lyrics` is present, `prompt` is not used as lyrics.\n- V6, V6_MINI, and V6_WILD: Maximum 5000 characters.\n- Not required. Source audio (`upload_url`) is enough to generate.\n- Do not pass this parameter when `instrumental` is `true`.",
+        "description": "Lyrics for the covered audio. Optional.\n- Used as lyrics only when `lyrics` is not provided. If `lyrics` is present, `prompt` is not used as lyrics.\n- V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD: Maximum 5000 characters.\n- Not required. Source audio (`upload_url`) is enough to generate.\n- Do not pass this parameter when `instrumental` is `true`.",
         "examples": [
          "A calm and relaxing piano track with soft melodies"
         ],
@@ -30737,7 +32848,7 @@
        },
        "style": {
         "type": "string",
-        "description": "The music style or genre for the audio. Optional.\n- Not required. Source audio (`upload_url`) is enough to generate.\n- Character limits by model:\n  - **V4** (Discontinued): Maximum 200 characters\n  - **V4_5 & V4_5PLUS** (Discontinued): Maximum 1000 characters\n  - **V4_5ALL** (Discontinued): Maximum 1000 characters\n  - **V5_5 & V5** (Discontinued): Maximum 1000 characters\n  - **V6, V6_MINI, and V6_WILD**: Maximum 1000 characters",
+        "description": "The music style or genre for the audio. Optional.\n- Not required. Source audio (`upload_url`) is enough to generate.\n- Character limits by model:\n  - **V4** (Discontinued): Maximum 200 characters\n  - **V4_5 & V4_5PLUS** (Discontinued): Maximum 1000 characters\n  - **V4_5ALL** (Discontinued): Maximum 1000 characters\n  - **V5_5 & V5** (Discontinued): Maximum 1000 characters\n  - **V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD**: Maximum 1000 characters",
         "examples": [
          "Classical"
         ],
@@ -30760,7 +32871,7 @@
        },
        "model": {
         "type": "string",
-        "description": "Required. Use V6, V6_MINI or V6_WILD.\n- **`V6_WILD`**: Pushes creative boundaries for bolder, more distinctive musical expression.\n- **`V6_MINI`**: Lightweight and fast, balancing quality and speed for effortless creation.\n- **`V6`**: Greater musical expression with more natural vocals and richer details.",
+        "description": "Required. Use V6, V6_MINI, V6_WILD, V6_1 or V6_1_WILD.\n- **`V6_WILD`**: Pushes creative boundaries for bolder, more distinctive musical expression.\n- **`V6_MINI`**: Lightweight and fast, balancing quality and speed for effortless creation.\n- **`V6`**: Greater musical expression with more natural vocals and richer details.\n- **`V6_1`**: Builds on V6 with clearer sound throughout the track, crisper vocals with better pronunciation, and closer adherence to longer, more detailed prompts.\n- **`V6_1_WILD`**: Builds on V6_WILD with a wider sonic palette and more varied melodies in every take.",
         "enum": [
          "V4",
          "V4_5",
@@ -30770,7 +32881,9 @@
          "V5_5",
          "V6",
          "V6_WILD",
-         "V6_MINI"
+         "V6_MINI",
+         "V6_1",
+         "V6_1_WILD"
         ],
         "examples": [
          "V6"
@@ -30837,7 +32950,7 @@
          "voice_persona",
          "style_persona"
         ],
-        "description": "Persona model: style_persona or voice_persona. Available for V6, V6_MINI and V6_WILD."
+        "description": "Persona model: style_persona or voice_persona. Available for V6, V6_MINI, V6_WILD, V6_1 and V6_1_WILD."
        },
        "duration": {
         "type": "integer",
@@ -30846,12 +32959,12 @@
         ],
         "minimum": 10,
         "maximum": 360,
-        "description": "Target length in seconds (10–360). Optional; if omitted, the model chooses the length. Valid when `model` is ~~V5_5~~ (Discontinued), V6, V6_MINI, or V6_WILD."
+        "description": "Target length in seconds (10–360). Optional; if omitted, the model chooses the length. Valid when `model` is ~~V5_5~~ (Discontinued), V6, V6_MINI, V6_WILD, V6_1, or V6_1_WILD."
        },
        "lyrics": {
         "type": "string",
         "maxLength": 5000,
-        "description": "Lyrics for the covered audio. Optional.\n- Takes priority over `prompt` as lyrics. If omitted, `prompt` is used as lyrics when provided.\n- V6, V6_MINI, and V6_WILD: Maximum 5000 characters.\n- Not required. Source audio (`upload_url`) is enough to generate.\n- Do not pass this parameter when `instrumental` is `true`.",
+        "description": "Lyrics for the covered audio. Optional.\n- Takes priority over `prompt` as lyrics. If omitted, `prompt` is used as lyrics when provided.\n- V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD: Maximum 5000 characters.\n- Not required. Source audio (`upload_url`) is enough to generate.\n- Do not pass this parameter when `instrumental` is `true`.",
         "examples": [
          "[Verse]\\nKeep the melody flowing\\nInto a gentle bridge\\n[Chorus]\\nLet the piano rise and fall"
         ]
@@ -30873,6 +32986,14 @@
        "audio_id": {
         "type": "string",
         "description": "ID of the specific track to cover, from the generation result (the `id` of each track in the callback data or recordInfo). Use together with `task_id`; mutually exclusive with `upload_url`."
+       },
+       "max_mode": {
+        "type": "boolean",
+        "default": false,
+        "examples": [
+         false
+        ],
+        "description": "Enable Max Mode. Optional. Default: `false`.\n- When `true`, generation uses more compute to keep vocals and style consistent from the start of the song to the end.\n- Tasks with Max Mode enabled consume 2× the credits of the same request without Max Mode.\n- Supported models: V6, V6_MINI, V6_WILD, V6_1 and V6_1_WILD."
        }
       },
       "required": [
@@ -30891,6 +33012,12 @@
    "docUrl": "https://docs.kie.ai/suno-api/upload-and-cover-audio",
    "issues": [],
    "pricing": [
+    {
+     "description": "Suno, upload-and-cover-audio, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
     {
      "description": "Suno, upload-and-cover-audio",
      "credits": 12,
@@ -30940,7 +33067,7 @@
        },
        "prompt": {
         "type": "string",
-        "description": "Lyrics for the extended audio. Optional.\n- Used as lyrics only when `lyrics` is not provided. If `lyrics` is present, `prompt` is not used as lyrics.\n- V6, V6_MINI, and V6_WILD: Maximum 5000 characters.\n- Not required. Source audio (`upload_url`) is enough to generate.\n- Do not pass this parameter when `instrumental` is `true`.",
+        "description": "Lyrics for the extended audio. Optional.\n- Used as lyrics only when `lyrics` is not provided. If `lyrics` is present, `prompt` is not used as lyrics.\n- V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD: Maximum 5000 characters.\n- Not required. Source audio (`upload_url`) is enough to generate.\n- Do not pass this parameter when `instrumental` is `true`.",
         "examples": [
          "Extend the music with more relaxing notes"
         ],
@@ -30948,7 +33075,7 @@
        },
        "style": {
         "type": "string",
-        "description": "Music style, e.g., Jazz, Classical, Electronic. Optional.\n- Not required. Source audio (`upload_url`) is enough to generate.\n- Character limits by model:\n- **V6, V6_MINI & V6_WILD**: Maximum 1000 characters\n- **V5_5 & V5** (Discontinued): Maximum 1000 characters\n- **V4_5PLUS & V4_5** (Discontinued): Maximum 1000 characters\n- **V4_5ALL** (Discontinued): Maximum 1000 characters\n- **V4** (Discontinued): Maximum 200 characters",
+        "description": "Music style, e.g., Jazz, Classical, Electronic. Optional.\n- Not required. Source audio (`upload_url`) is enough to generate.\n- Character limits by model:\n- **V6, V6_MINI, V6_WILD, V6_1 & V6_1_WILD**: Maximum 1000 characters\n- **V5_5 & V5** (Discontinued): Maximum 1000 characters\n- **V4_5PLUS & V4_5** (Discontinued): Maximum 1000 characters\n- **V4_5ALL** (Discontinued): Maximum 1000 characters\n- **V4** (Discontinued): Maximum 200 characters",
         "examples": [
          "Classical"
         ],
@@ -30971,7 +33098,7 @@
        },
        "model": {
         "type": "string",
-        "description": "Required. Use V6, V6_MINI or V6_WILD.\n- **`V6_WILD`**: Pushes creative boundaries for bolder, more distinctive musical expression.\n- **`V6_MINI`**: Lightweight and fast, balancing quality and speed for effortless creation.\n- **`V6`**: Greater musical expression with more natural vocals and richer details.",
+        "description": "Required. Use V6, V6_MINI, V6_WILD, V6_1 or V6_1_WILD.\n- **`V6_WILD`**: Pushes creative boundaries for bolder, more distinctive musical expression.\n- **`V6_MINI`**: Lightweight and fast, balancing quality and speed for effortless creation.\n- **`V6`**: Greater musical expression with more natural vocals and richer details.\n- **`V6_1`**: Builds on V6 with clearer sound throughout the track, crisper vocals with better pronunciation, and closer adherence to longer, more detailed prompts.\n- **`V6_1_WILD`**: Builds on V6_WILD with a wider sonic palette and more varied melodies in every take.",
         "enum": [
          "V4",
          "V4_5",
@@ -30981,7 +33108,9 @@
          "V5_5",
          "V6",
          "V6_WILD",
-         "V6_MINI"
+         "V6_MINI",
+         "V6_1",
+         "V6_1_WILD"
         ],
         "examples": [
          "V6"
@@ -31048,12 +33177,12 @@
          "style_persona",
          "voice_persona"
         ],
-        "description": "The persona model is only available for models version V5 (Discontinued), V5_5 (Discontinued), V6, V6_MINI, and V6_WILD."
+        "description": "The persona model is only available for models version V5 (Discontinued), V5_5 (Discontinued), V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD."
        },
        "lyrics": {
         "type": "string",
         "maxLength": 5000,
-        "description": "Lyrics for the extended audio. Optional.\n- Takes priority over `prompt` as lyrics. If omitted, `prompt` is used as lyrics when provided.\n- V6, V6_MINI, and V6_WILD: Maximum 5000 characters.\n- Not required. Source audio (`upload_url`) is enough to generate.\n- Do not pass this parameter when `instrumental` is `true`.",
+        "description": "Lyrics for the extended audio. Optional.\n- Takes priority over `prompt` as lyrics. If omitted, `prompt` is used as lyrics when provided.\n- V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD: Maximum 5000 characters.\n- Not required. Source audio (`upload_url`) is enough to generate.\n- Do not pass this parameter when `instrumental` is `true`.",
         "examples": [
          "[Verse]\\nKeep the melody flowing\\nInto a gentle bridge\\n[Chorus]\\nLet the piano rise and fall"
         ]
@@ -31067,6 +33196,14 @@
         "minimum": 0,
         "maximum": 4,
         "description": "Controls the diversity and stylistic variation of generated results. Optional. Integer range 0–4, default 1.\n\n- **`0`**: off (exact style) — fully off, strictly the same style\n- **`1`**: normal (balanced variety) — default, balances stability and diversity\n- **`2`**: high (distinct styles) — produces results with clearly different styles\n- **`3`**: extra (bold exploration) — higher variation, encourages bold exploration of different styles\n- **`4`**: max (unreasonably varied) — maximum diversity; results may differ in style very significantly"
+       },
+       "max_mode": {
+        "type": "boolean",
+        "default": false,
+        "examples": [
+         false
+        ],
+        "description": "Enable Max Mode. Optional. Default: `false`.\n- When `true`, generation uses more compute to keep vocals and style consistent from the start of the song to the end.\n- Tasks with Max Mode enabled consume 2× the credits of the same request without Max Mode.\n- Supported models: V6, V6_MINI, V6_WILD, V6_1 and V6_1_WILD."
        }
       },
       "required": [
@@ -31085,6 +33222,12 @@
    "docUrl": "https://docs.kie.ai/suno-api/upload-and-extend-audio",
    "issues": [],
    "pricing": [
+    {
+     "description": "Suno, Upload and Extend Audio, Max Mode",
+     "credits": 24,
+     "unit": "per request",
+     "usd": "0.12"
+    },
     {
      "description": "Suno, Upload and Extend Audio",
      "credits": 12,

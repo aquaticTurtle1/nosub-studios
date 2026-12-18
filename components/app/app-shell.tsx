@@ -6,10 +6,11 @@ import { useStudio } from "@/components/studio/app-context";
 import { cn } from "@/lib/utils";
 import { AccountPill } from "./account-pill";
 import { APP_NAME, NAV } from "./nav";
-import { Onboarding } from "./onboarding";
+import { Button } from "@/components/ui/button";
+import { GetStartedDialog } from "./onboarding";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const { keyLoaded, keySource } = useStudio();
+  const { keyLoaded, keySource, setGetStartedOpen } = useStudio();
   const pathname = usePathname();
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
@@ -36,10 +37,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </Link>
           ))}
         </nav>
-        {keySource && <AccountPill />}
+        {keySource ? (
+          <AccountPill />
+        ) : (
+          keyLoaded && <Button onClick={() => setGetStartedOpen(true)}>Get started</Button>
+        )}
       </header>
-      {/* Pages render while the key status loads; onboarding replaces them only when no key is set. */}
-      {keyLoaded && !keySource ? <Onboarding /> : <div className="flex min-h-0 flex-1 flex-col">{children}</div>}
+      <div className="flex min-h-0 flex-1 flex-col">{children}</div>
+      {keyLoaded && !keySource && <GetStartedDialog />}
     </div>
   );
 }

@@ -31,10 +31,12 @@ paths:
 
         - By default the model decides how many layers to return. Set
         `num_layers` (3–6, including the background) to request a specific
-        total.
+        total, or use `layer_prompts` to describe each layer (3–6 items, the
+        first for the background) and have the layers split following those
+        descriptions.
 
-        - The background layer is usually a JPEG and each element layer is a
-        PNG; tell them apart by the type of each returned file.
+        - All layers are PNG files: the background layer is opaque and each
+        element layer is transparent.
 
         - Each element layer keeps its position from the original image, so
         stacking the element layers over the background rebuilds the
@@ -244,6 +246,12 @@ paths:
                         - Billing follows the number of layers actually returned
 
                         - Default: `auto`
+
+
+                        Related parameters:
+
+                        - `layer_prompts`: when both are set, use `auto` or the
+                        number of items in `layer_prompts`
                       oneOf:
                         - type: integer
                           minimum: 3
@@ -253,28 +261,74 @@ paths:
                           enum:
                             - auto
                           title: Auto
+                    layer_prompts:
+                      type: array
+                      items:
+                        type: string
+                        minLength: 1
+                        maxLength: 500
+                      minItems: 3
+                      maxItems: 6
+                      description: >-
+                        Descriptions of the layers to separate, one item per
+                        layer. Optional.
+
+
+                        - 3 to 6 items: the first item describes the background
+                        layer, and each following item describes one element
+                        layer
+
+                        - Each item is 1 to 500 characters and cannot be blank
+
+                        - When set, the layers are split following the
+                        descriptions, item by item: the background layer first,
+                        then the element layers in the order of the items
+
+
+                        Related parameters:
+
+                        - `num_layers`: when both are set, `num_layers` must be
+                        `auto` or equal to the number of items
                   x-apidog-orders:
                     - image_url
                     - prompt
                     - resolution
                     - aspect_ratio
                     - num_layers
+                    - layer_prompts
                   x-apidog-ignore-properties: []
               x-apidog-orders:
                 - model
                 - callBackUrl
                 - input
               x-apidog-ignore-properties: []
-            example:
-              model: nano-banana-3-layer-decomposition
-              callBackUrl: https://your-domain.com/api/callback
-              input:
-                image_url: https://example.com/images/bakery-window.jpg
-                prompt: >-
-                  Put the baker, the tray of croissants, and the hanging shop
-                  sign on separate layers.
-                resolution: 2K
-                num_layers: 4
+            examples:
+              '1':
+                value:
+                  model: nano-banana-3-layer-decomposition
+                  callBackUrl: https://your-domain.com/api/callback
+                  input:
+                    image_url: https://example.com/images/bakery-window.jpg
+                    prompt: >-
+                      Put the baker, the tray of croissants, and the hanging
+                      shop sign on separate layers.
+                    resolution: 2K
+                    num_layers: 4
+                summary: Example 1
+              '2':
+                value:
+                  model: nano-banana-3-layer-decomposition
+                  callBackUrl: https://your-domain.com/api/callback
+                  input:
+                    image_url: https://example.com/images/bakery-window.jpg
+                    layer_prompts:
+                      - >-
+                        The bakery window and the street behind it, with the
+                        baker and the croissants removed
+                      - The baker in a white apron
+                      - The tray of croissants on the counter
+                    resolution: 2K
+                summary: Example 2 (layer_prompts)
       responses:
         '200':
           description: Request successful.
@@ -479,12 +533,14 @@ paths:
                                 Result in JSON string format. Present only when
                                 state is success. After parsing, resultUrls
                                 lists all layers in the order they are returned:
-                                a background image with the elements removed
-                                (usually a JPEG) and one transparent PNG per
-                                element. The number of layers is decided by the
-                                model.
+                                a background image with the elements removed,
+                                then one transparent layer per element. All
+                                layers are PNG files (the background layer is
+                                opaque). By default the model decides the number
+                                of layers; num_layers or layer_prompts can set
+                                it.
                               example: >-
-                                {"resultUrls":["https://example.com/results/nb3-layers-background.jpg","https://example.com/results/nb3-layers-baker.png","https://example.com/results/nb3-layers-croissants.png","https://example.com/results/nb3-layers-shop-sign.png"]}
+                                {"resultUrls":["https://example.com/results/nb3-layers-background.png","https://example.com/results/nb3-layers-baker.png","https://example.com/results/nb3-layers-croissants.png","https://example.com/results/nb3-layers-shop-sign.png"]}
                             completeTime:
                               type: integer
                               format: int64
@@ -540,7 +596,7 @@ paths:
                               shop sign on separate
                               layers.\",\"resolution\":\"2K\",\"num_layers\":4}","callBackUrl":"https://your-domain.com/api/callback","model":"nano-banana-3-layer-decomposition"}
                             resultJson: >-
-                              {"resultUrls":["https://example.com/results/nb3-layers-background.jpg","https://example.com/results/nb3-layers-baker.png","https://example.com/results/nb3-layers-croissants.png","https://example.com/results/nb3-layers-shop-sign.png"]}
+                              {"resultUrls":["https://example.com/results/nb3-layers-background.png","https://example.com/results/nb3-layers-baker.png","https://example.com/results/nb3-layers-croissants.png","https://example.com/results/nb3-layers-shop-sign.png"]}
                       failure:
                         summary: Failure
                         value:

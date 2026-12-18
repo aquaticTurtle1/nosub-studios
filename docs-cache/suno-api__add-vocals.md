@@ -56,6 +56,17 @@ paths:
         `style_weight`, `weirdness_constraint`, `audio_weight`, `variety`
 
 
+        :::tip Max Mode
+
+        Set `max_mode: true` to use more compute and keep vocals and style
+        consistent from the start of the song to the end. Tasks with Max Mode
+        enabled consume 2× the credits of the same request without Max Mode.
+        Supported models: V6, V6_MINI, V6_WILD, V6_1 and V6_1_WILD. See
+        [Pricing](https://kie.ai/pricing).
+
+        :::
+
+
         ### Developer Notes
 
         - Generated files will be retained for 14 days
@@ -117,7 +128,8 @@ paths:
                         - Used as lyrics only when `lyrics` is not provided. If
                         `lyrics` is present, `prompt` is not used as lyrics.
 
-                        - V6, V6_MINI, and V6_WILD: Maximum 5000 characters.
+                        - V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD: Maximum
+                        5000 characters.
                       examples:
                         - A calm and relaxing piano track.
                       maxLength: 5000
@@ -129,6 +141,8 @@ paths:
                           - **`V6_WILD`**: Pushes creative boundaries for bolder, more distinctive musical expression.
                           - **`V6_MINI`**: Lightweight and fast, balancing quality and speed for effortless creation.
                           - **`V6`**: Greater musical expression with more natural vocals and richer details.
+                          - **`V6_1`**: Builds on V6 with clearer sound throughout the track, crisper vocals with better pronunciation, and closer adherence to longer, more detailed prompts.
+                          - **`V6_1_WILD`**: Builds on V6_WILD with a wider sonic palette and more varied melodies in every take.
                           - **`V5_5`** (Discontinued): Custom Models Tailored to Your Unique Taste. 
                           - **`V5`** (Discontinued): Superior musical expression, faster generation.  
                           - **`V4_5PLUS`** (Discontinued): V4.5+ is richer sound, new ways to create.  
@@ -139,6 +153,8 @@ paths:
                         - V6
                         - V6_MINI
                         - V6_WILD
+                        - V6_1
+                        - V6_1_WILD
                       default: V6
                       examples:
                         - V6
@@ -159,6 +175,12 @@ paths:
                           name: ''
                           description: ''
                         - value: V6_WILD
+                          name: ''
+                          description: ''
+                        - value: V6_1
+                          name: ''
+                          description: ''
+                        - value: V6_1_WILD
                           name: ''
                           description: ''
                     title:
@@ -244,7 +266,8 @@ paths:
                         - Takes priority over `prompt` as lyrics. If omitted,
                         `prompt` is used as lyrics when provided.
 
-                        - V6, V6_MINI, and V6_WILD: Maximum 5000 characters.
+                        - V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD: Maximum
+                        5000 characters.
 
                         - Not required. Source audio (`upload_url`) is enough to
                         generate once `title`, `negative_tags`, and `style` are
@@ -281,6 +304,23 @@ paths:
                         - **`4`**: max (unreasonably varied) — maximum
                         diversity; results may differ in style very
                         significantly
+                    max_mode:
+                      type: boolean
+                      default: false
+                      examples:
+                        - false
+                      description: >-
+                        Enable Max Mode. Optional. Default: `false`.
+
+                        - When `true`, generation uses more compute to keep
+                        vocals and style consistent from the start of the song
+                        to the end.
+
+                        - Tasks with Max Mode enabled consume 2× the credits of
+                        the same request without Max Mode.
+
+                        - Supported models: V6, V6_MINI, V6_WILD, V6_1 and
+                        V6_1_WILD.
                   required:
                     - upload_url
                     - title
@@ -299,6 +339,7 @@ paths:
                     - weirdness_constraint
                     - audio_weight
                     - variety
+                    - max_mode
               x-apidog-orders:
                 - model
                 - callBackUrl

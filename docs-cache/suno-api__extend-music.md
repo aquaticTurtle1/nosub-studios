@@ -53,7 +53,18 @@ paths:
           - ~~**V4_5 & V4_5PLUS**: `prompt`  5000 characters, `style` 1000 characters, `title` 100 characters~~
           - ~~**V4_5ALL**: `prompt`  5000 characters, `style` 1000 characters, `title` 80 characters~~
           - ~~**V5_5 & V5**: `prompt`  5000 characters, `style` 1000 characters, `title` 100 characters~~
-          - **V6, V6_WILD, and V6_MINI**: `lyrics` / `prompt` 5000 characters, `style` 1000 characters, `title` 100 characters
+          - **V6, V6_WILD, V6_MINI, V6_1, and V6_1_WILD**: `lyrics` / `prompt` 5000 characters, `style` 1000 characters, `title` 100 characters
+
+        :::tip Max Mode
+
+        Set `max_mode: true` to use more compute and keep vocals and style
+        consistent from the start of the song to the end. Tasks with Max Mode
+        enabled consume 2× the credits of the same request without Max Mode.
+        Supported models: V6, V6_MINI, V6_WILD, V6_1 and V6_1_WILD. See
+        [Pricing](https://kie.ai/pricing).
+
+        :::
+
 
         ### Developer Notes
 
@@ -127,7 +138,8 @@ paths:
                         - Used as lyrics only when `lyrics` is not provided. If
                         `lyrics` is present, `prompt` is not used as lyrics.
 
-                        - V6, V6_MINI, and V6_WILD: Maximum 5000 characters.
+                        - V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD: Maximum
+                        5000 characters.
 
                         - Not required. Source audio (`audio_id`) is enough to
                         generate.
@@ -153,7 +165,7 @@ paths:
                           - **V4_5 & V4_5PLUS** (Discontinued): Maximum 1000 characters
                           - **V4_5ALL** (Discontinued): Maximum 1000 characters
                           - **V5_5 & V5** (Discontinued): Maximum 1000 characters
-                          - **V6, V6_MINI, and V6_WILD**: Maximum 1000 characters
+                          - **V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD**: Maximum 1000 characters
                         - Should typically align with the original audio's style
                         for best results.
                       examples:
@@ -184,7 +196,7 @@ paths:
                     model:
                       type: string
                       description: >-
-                        Required. Use V6, V6_MINI or V6_WILD.
+                        Required. Use V6, V6_MINI, V6_WILD, V6_1 or V6_1_WILD.
 
                         - **`V6_WILD`**: Pushes creative boundaries for bolder,
                         more distinctive musical expression.
@@ -194,6 +206,13 @@ paths:
 
                         - **`V6`**: Greater musical expression with more natural
                         vocals and richer details.
+
+                        - **`V6_1`**: Builds on V6 with clearer sound throughout
+                        the track, crisper vocals with better pronunciation, and
+                        closer adherence to longer, more detailed prompts.
+
+                        - **`V6_1_WILD`**: Builds on V6_WILD with a wider sonic
+                        palette and more varied melodies in every take.
                       enum:
                         - V4
                         - V4_5
@@ -204,6 +223,8 @@ paths:
                         - V6
                         - V6_WILD
                         - V6_MINI
+                        - V6_1
+                        - V6_1_WILD
                       x-apidog-enum:
                         - value: V4
                           name: ''
@@ -230,6 +251,12 @@ paths:
                           name: ''
                           description: ''
                         - value: V6_MINI
+                          name: ''
+                          description: ''
+                        - value: V6_1
+                          name: ''
+                          description: ''
+                        - value: V6_1_WILD
                           name: ''
                           description: ''
                       examples:
@@ -319,8 +346,8 @@ paths:
                           description: ''
                       description: >-
                         The persona model is only applicable to the V5
-                        (deactivated), V5.5 (deactivated), V6, V6_MINI, and
-                        V6_WILD models.
+                        (deactivated), V5.5 (deactivated), V6, V6_MINI, V6_WILD,
+                        V6_1, and V6_1_WILD models.
                     instrumental:
                       type: boolean
                       default: false
@@ -337,7 +364,8 @@ paths:
                         - Takes priority over `prompt` as lyrics. If omitted,
                         `prompt` is used as lyrics when provided.
 
-                        - V6, V6_MINI, and V6_WILD: Maximum 5000 characters.
+                        - V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD: Maximum
+                        5000 characters.
 
                         - Not required. Source audio (`audio_id`) is enough to
                         generate.
@@ -376,6 +404,23 @@ paths:
                         - **`4`**: max (unreasonably varied) — maximum
                         diversity; results may differ in style very
                         significantly
+                    max_mode:
+                      type: boolean
+                      default: false
+                      examples:
+                        - false
+                      description: >-
+                        Enable Max Mode. Optional. Default: `false`.
+
+                        - When `true`, generation uses more compute to keep
+                        vocals and style consistent from the start of the song
+                        to the end.
+
+                        - Tasks with Max Mode enabled consume 2× the credits of
+                        the same request without Max Mode.
+
+                        - Supported models: V6, V6_MINI, V6_WILD, V6_1 and
+                        V6_1_WILD.
                   required:
                     - audio_id
                     - model
@@ -396,6 +441,7 @@ paths:
                     - persona_id
                     - persona_model
                     - instrumental
+                    - max_mode
               x-apidog-orders:
                 - model
                 - callBackUrl

@@ -37,8 +37,8 @@ paths:
         Character limits vary depending on the model version:
 
 
-        *   **V6, V6_WILD, and V6_MINI**: `style` (max 1000 chars), `title` (max
-        100 chars), `lyrics` / `prompt` (max 5000 chars)
+        *   **V6, V6_WILD, V6_MINI, V6_1, and V6_1_WILD**: `style` (max 1000
+        chars), `title` (max 100 chars), `lyrics` / `prompt` (max 5000 chars)
 
         *   ~~**Model V5_5 and V5**: `style` (max 1000 chars), `title` (max 100
         chars), `prompt` (max 5000 chars)~~
@@ -75,6 +75,17 @@ paths:
 
         *   `upload_url`: The URL of the audio file. The audio must not exceed 8
         minutes
+
+
+        :::tip Max Mode
+
+        Set `max_mode: true` to use more compute and keep vocals and style
+        consistent from the start of the song to the end. Tasks with Max Mode
+        enabled consume 2× the credits of the same request without Max Mode.
+        Supported models: V6, V6_MINI, V6_WILD, V6_1 and V6_1_WILD. See
+        [Pricing](https://kie.ai/pricing).
+
+        :::
 
 
         ### Developer Notes
@@ -125,6 +136,10 @@ paths:
 
         | `persona_id` | `string` | Persona ID or Voice ID to apply to the
         generated music. To generate a persona_id, visit **Generate Persona**. |
+
+        | `max_mode` | `boolean` | Enable Max Mode. Default `false`. Uses more
+        compute to keep vocals and style consistent from start to finish, and
+        consumes 2× the credits of the same request. |
       operationId: upload-and-extend-audio
       tags:
         - docs/en/Market/Music Models/Suno/Music Generation
@@ -206,7 +221,8 @@ paths:
                         - Used as lyrics only when `lyrics` is not provided. If
                         `lyrics` is present, `prompt` is not used as lyrics.
 
-                        - V6, V6_MINI, and V6_WILD: Maximum 5000 characters.
+                        - V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD: Maximum
+                        5000 characters.
 
                         - Not required. Source audio (`upload_url`) is enough to
                         generate.
@@ -227,7 +243,8 @@ paths:
 
                         - Character limits by model:
 
-                        - **V6, V6_MINI & V6_WILD**: Maximum 1000 characters
+                        - **V6, V6_MINI, V6_WILD, V6_1 & V6_1_WILD**: Maximum
+                        1000 characters
 
                         - **V5_5 & V5** (Discontinued): Maximum 1000 characters
 
@@ -265,7 +282,7 @@ paths:
                     model:
                       type: string
                       description: >-
-                        Required. Use V6, V6_MINI or V6_WILD.
+                        Required. Use V6, V6_MINI, V6_WILD, V6_1 or V6_1_WILD.
 
                         - **`V6_WILD`**: Pushes creative boundaries for bolder,
                         more distinctive musical expression.
@@ -275,6 +292,13 @@ paths:
 
                         - **`V6`**: Greater musical expression with more natural
                         vocals and richer details.
+
+                        - **`V6_1`**: Builds on V6 with clearer sound throughout
+                        the track, crisper vocals with better pronunciation, and
+                        closer adherence to longer, more detailed prompts.
+
+                        - **`V6_1_WILD`**: Builds on V6_WILD with a wider sonic
+                        palette and more varied melodies in every take.
                       enum:
                         - V4
                         - V4_5
@@ -285,6 +309,8 @@ paths:
                         - V6
                         - V6_WILD
                         - V6_MINI
+                        - V6_1
+                        - V6_1_WILD
                       examples:
                         - V6
                       x-apidog-enum:
@@ -313,6 +339,12 @@ paths:
                           name: ''
                           description: ''
                         - value: V6_MINI
+                          name: ''
+                          description: ''
+                        - value: V6_1
+                          name: ''
+                          description: ''
+                        - value: V6_1_WILD
                           name: ''
                           description: ''
                     negative_tags:
@@ -397,8 +429,8 @@ paths:
                           description: ''
                       description: >-
                         The persona model is only available for models version
-                        V5 (Discontinued), V5_5 (Discontinued), V6, V6_MINI, and
-                        V6_WILD.
+                        V5 (Discontinued), V5_5 (Discontinued), V6, V6_MINI,
+                        V6_WILD, V6_1, and V6_1_WILD.
                     lyrics:
                       type: string
                       maxLength: 5000
@@ -408,7 +440,8 @@ paths:
                         - Takes priority over `prompt` as lyrics. If omitted,
                         `prompt` is used as lyrics when provided.
 
-                        - V6, V6_MINI, and V6_WILD: Maximum 5000 characters.
+                        - V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD: Maximum
+                        5000 characters.
 
                         - Not required. Source audio (`upload_url`) is enough to
                         generate.
@@ -447,6 +480,23 @@ paths:
                         - **`4`**: max (unreasonably varied) — maximum
                         diversity; results may differ in style very
                         significantly
+                    max_mode:
+                      type: boolean
+                      default: false
+                      examples:
+                        - false
+                      description: >-
+                        Enable Max Mode. Optional. Default: `false`.
+
+                        - When `true`, generation uses more compute to keep
+                        vocals and style consistent from the start of the song
+                        to the end.
+
+                        - Tasks with Max Mode enabled consume 2× the credits of
+                        the same request without Max Mode.
+
+                        - Supported models: V6, V6_MINI, V6_WILD, V6_1 and
+                        V6_1_WILD.
                   required:
                     - upload_url
                     - model
@@ -467,6 +517,7 @@ paths:
                     - variety
                     - persona_id
                     - persona_model
+                    - max_mode
               x-apidog-orders:
                 - model
                 - callBackUrl

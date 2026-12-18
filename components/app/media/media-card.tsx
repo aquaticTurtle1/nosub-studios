@@ -7,7 +7,7 @@ import { daysLeft } from "@/lib/cloud/expiry";
 import { isCloud } from "@/lib/mode";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { isTerminal, type TaskOutput, type TaskRecord } from "@/lib/task-types";
-import { humanError } from "@/lib/ui/human-error";
+import { humanError, isServiceDown } from "@/lib/ui/human-error";
 import { cn } from "@/lib/utils";
 
 export type CardAction = "download" | "open" | "reuse" | "reference" | "animate" | "stop" | "resume" | "redownload";
@@ -128,13 +128,14 @@ export function MediaCard({
   // fail / submit_failed / submit_unknown
   const err = task.error ?? { kind: "server" as const, label: "Failed", message: "No reason given", ambiguous: false, code: undefined };
   const h = humanError(err);
+  const down = isServiceDown(err);
   const unknown = task.state === "submit_unknown";
   return (
     <article className={cn("grid gap-2 rounded-np-lg p-4", unknown ? "bg-np-warning-soft" : "bg-np-danger-soft")}>
       <CardHead task={task} status={unknown ? "Not confirmed" : task.state === "submit_failed" ? "Not submitted" : "Failed"} tone={unknown ? "warning" : "danger"} />
       <p className="text-[13px] text-np-text-primary">
-        {task.state === "fail" && task.error?.message ? `${task.error.message}. ` : `${h.title} `}
-        <span className="text-np-text-secondary">{task.state === "fail" ? "Try a different prompt or settings." : h.next}</span>
+        {task.state === "fail" && task.error?.message && !down ? `${task.error.message}. ` : `${h.title} `}
+        <span className="text-np-text-secondary">{task.state === "fail" && !down ? "Try a different prompt or settings." : h.next}</span>
       </p>
       {prompt && <p className="line-clamp-2 text-xs text-np-text-muted">{prompt}</p>}
       <div className="flex flex-wrap items-center gap-2">

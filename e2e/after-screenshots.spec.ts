@@ -8,7 +8,8 @@ import { expect, test } from "@playwright/test";
 test.skip(!process.env.SCREENSHOTS, "set SCREENSHOTS=1 to regenerate design/after");
 
 const PAGES = [
-  { name: "explore", url: "/", ready: () => /What are we making/ },
+  { name: "home", url: "/" },
+  { name: "explore", url: "/explore", ready: () => /What are we making/ },
   { name: "image", url: "/image" },
   { name: "video", url: "/video" },
   { name: "audio", url: "/audio" },

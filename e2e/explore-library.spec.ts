@@ -14,8 +14,8 @@ async function resetDrafts(page: Page) {
   for (const m of ["image", "video"]) await page.request.put(`/api/drafts/${m}`, { data: {} });
 }
 
-test("Explore is the home page with four start cards", async ({ page }) => {
-  await page.goto("/");
+test("Explore has four start cards", async ({ page }) => {
+  await page.goto("/explore");
   await expect(page.getByRole("heading", { name: "What are we making?", level: 1 })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole("link", { name: "Explore" })).toHaveAttribute("aria-current", "page");
   const starts = page.getByRole("region", { name: "Start here" }).getByRole("link");
@@ -25,28 +25,28 @@ test("Explore is the home page with four start cards", async ({ page }) => {
 
 test("start cards open the right page, model and helper", async ({ page }) => {
   await resetDrafts(page);
-  await page.goto("/");
+  await page.goto("/explore");
   await page.getByRole("link", { name: /^Product shot/ }).click();
   await expect(page).toHaveURL(/\/image$/);
   await expect(page.getByRole("button", { name: /^Model: Nano Banana Pro\./ }).filter({ visible: true })).toBeVisible({ timeout: 30_000 });
   await expectPrompt(promptEditor(page), /Clean studio product shot on a seamless backdrop/);
 
   await resetDrafts(page);
-  await page.goto("/");
+  await page.goto("/explore");
   await page.getByRole("link", { name: /^Animate a photo/ }).click();
   await expect(page).toHaveURL(/\/video$/);
   await expect(page.getByRole("dialog").getByRole("heading", { name: "Media library" })).toBeVisible({ timeout: 30_000 });
   await page.keyboard.press("Escape"); // the modal hides the page from the accessibility tree
   await expect(page.getByRole("button", { name: /^Model: PixVerse V6\./ }).filter({ visible: true })).toBeVisible();
 
-  await page.goto("/");
+  await page.goto("/explore");
   await page.getByRole("link", { name: /^Upscale/ }).click();
   await expect(page).toHaveURL(/\/tools\/upscale-image$/);
 });
 
 test("Generate examples lists runs and costs, and runs nothing until confirmed", async ({ page }) => {
   await page.request.post(`${MOCK}/__reset`);
-  await page.goto("/");
+  await page.goto("/explore");
   await page.getByRole("button", { name: "Generate examples" }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("heading", { name: "Generate examples?" })).toBeVisible();
@@ -93,4 +93,27 @@ test("Library: select generations and download them as one ZIP", async ({ page }
 
   await page.getByRole("button", { name: "Done" }).click();
   await expect(bar).toHaveCount(0);
+});
+
+test("Home: carousel, six model cards, Get started opens onboarding, a card preselects its model", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
+  await expect(page.getByRole("region", { name: "Showcase" }).locator("video").first()).toBeAttached();
+  await expect(page.getByRole("button", { name: "Next video" })).toBeVisible();
+  await expect(page.getByRole("list").filter({ has: page.getByRole("link", { name: /^Nano Banana 3/ }) }).getByRole("link")).toHaveCount(6);
+
+  await page.getByRole("link", { name: /^Nano Banana 3/ }).click();
+  await expect(page).toHaveURL(/\/image$/);
+  await expect(page.getByRole("button", { name: /^Model: Nano Banana 3\./ }).filter({ visible: true })).toBeVisible({ timeout: 30_000 });
+});
+
+test("Home: Get started opens the onboarding dialog when no key is connected", async ({ page }) => {
+  await page.route("**/api/key", (r) => (r.request().method() === "GET" ? r.fulfill({ json: { configured: false, source: null } }) : r.continue()));
+  await page.goto("/");
+  await page.getByRole("button", { name: "Get started" }).first().click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { name: /Get started with/ })).toBeVisible();
+  await expect(dialog.getByRole("listitem")).toHaveCount(4);
+  await expect(dialog.getByRole("button", { name: "Connect API key" })).toBeVisible();
 });

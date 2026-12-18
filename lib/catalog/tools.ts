@@ -26,8 +26,8 @@ export const TOOLS: ToolDef[] = [
     blurb: "A larger, sharper version of an image.",
     section: "Image",
     icon: "image-up",
-    members: ["recraft/crisp-upscale", "topaz/image-upscale", "kie/image-upscale"],
-    engines: { "recraft/crisp-upscale": "Recraft Crisp", "topaz/image-upscale": "Topaz", "kie/image-upscale": "Kie" },
+    members: ["recraft/crisp-upscale", "topaz/image-upscale", "kie/image-upscale", "google/nano-banana-3-upscale"],
+    engines: { "recraft/crisp-upscale": "Recraft Crisp", "topaz/image-upscale": "Topaz", "kie/image-upscale": "Kie", "google/nano-banana-3-upscale": "Nano Banana 3" },
   },
   { id: "remove-background", name: "Remove background", blurb: "Cut the subject out onto a transparent background.", section: "Image", icon: "eraser", members: ["recraft/remove-background"] },
   {
@@ -52,7 +52,7 @@ export const TOOLS: ToolDef[] = [
     icon: "scan",
     members: ["grok-imagine-image-2-0/segment-map"],
   },
-  { id: "upscale-video", name: "Upscale video", blurb: "A higher-resolution version of a video.", section: "Video", icon: "video", members: ["topaz/video-upscale", "kie/video-upscale"], engines: { "topaz/video-upscale": "Topaz", "kie/video-upscale": "Kie" } },
+  { id: "upscale-video", name: "Upscale video", blurb: "A higher-resolution version of a video.", section: "Video", icon: "video", members: ["kie/video-upscale", "topaz/video-upscale"], engines: { "kie/video-upscale": "Kie", "topaz/video-upscale": "Topaz" } },
   { id: "upscale-grok-video", name: "Upscale a Grok video", blurb: "Upscale a video you made with Grok Imagine.", section: "Video", icon: "video", members: ["grok-imagine/upscale"] },
   {
     id: "veo-hd",

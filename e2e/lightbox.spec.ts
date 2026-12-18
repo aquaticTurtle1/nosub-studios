@@ -205,7 +205,7 @@ test.describe("other dialogs and popovers stay inside the window", () => {
 
   test("Generate examples in a short window: inside the viewport, scrolls to its buttons", async ({ page }) => {
     await page.setViewportSize({ width: 800, height: 420 });
-    await page.goto("/");
+    await page.goto("/explore");
     await page.getByRole("button", { name: "Generate examples" }).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog.getByRole("list", { name: "Runs" })).toBeVisible();

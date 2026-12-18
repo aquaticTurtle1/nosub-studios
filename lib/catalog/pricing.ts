@@ -32,6 +32,7 @@ function valueTokens(input: Record<string, unknown>): Set<string> {
   };
   for (const [k, v] of Object.entries(input)) {
     add(v);
+    if (k === "upscale_factor") out.add(`${v}x`); // rows say "1x/2x", "4x"
     // Audio toggles: price rows say "with audio" / "no audio" / "without audio".
     if (typeof v === "boolean" && /audio|sound/i.test(k)) {
       for (const t of v ? ["with", "audio"] : ["no", "without"]) out.add(t);
@@ -59,8 +60,9 @@ function numberFrom(input: Record<string, unknown>, keys: string[]): number | nu
 /**
  * Estimates credits for a run from the kie.ai/pricing snapshot. Always an
  * approximation: rows are matched by name and settings, not by an official API.
+ * `refSeconds`: length of the attached video, for per-second models with no duration setting.
  */
-export function estimateCost(pricing: PriceRow[], input: Record<string, unknown>, free = false): CostEstimate {
+export function estimateCost(pricing: PriceRow[], input: Record<string, unknown>, free = false, refSeconds: number | null = null): CostEstimate {
   if (free) return { row: null, credits: 0, basis: 'Docs: "This endpoint is free."', ranked: pricing };
   if (!pricing.length) return { row: null, credits: null, basis: "No price in the kie.ai/pricing snapshot", ranked: [] };
   const vt = valueTokens(input);
@@ -71,7 +73,8 @@ export function estimateCost(pricing: PriceRow[], input: Record<string, unknown>
   let mult: number | null = 1;
   let basis = `${row.credits} credits ${row.unit}`;
   if (unit.includes("second")) {
-    const d = numberFrom(input, DURATION_KEYS);
+    // Upscalers have no duration setting: the attached video's length is what's billed.
+    const d = numberFrom(input, DURATION_KEYS) ?? (refSeconds && refSeconds > 0 ? refSeconds : null);
     mult = d;
     basis = d ? `${row.credits} × ${d}s` : `${row.credits} credits per second × unknown duration`;
   } else if (/per (\d+ )?images?/.test(unit)) {
@@ -92,4 +95,18 @@ export function needsConfirmation(category: Category, est: CostEstimate): boolea
   if (est.credits !== null) return est.credits >= CONFIRM_CREDITS;
   // Unknown cost: always confirm video; other categories only when nothing at all is known.
   return category === "video" || est.row === null;
+}
+
+/** Models the fresh pricing list left without rows get their previous rows back (Kie sometimes drops rows). Returns the kept keys. */
+export function keepLastKnownPrices(models: { key: string; pricing: PriceRow[] }[], prev: { key: string; pricing: PriceRow[] }[]): string[] {
+  const old = new Map(prev.map((m) => [m.key, m.pricing]));
+  const kept: string[] = [];
+  for (const m of models) {
+    const rows = old.get(m.key);
+    if (!m.pricing.length && rows?.length) {
+      m.pricing = rows;
+      kept.push(m.key);
+    }
+  }
+  return kept;
 }

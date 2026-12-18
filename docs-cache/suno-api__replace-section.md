@@ -58,6 +58,17 @@ paths:
         music's total duration.
 
 
+        :::tip Max Mode
+
+        Set `max_mode: true` to use more compute and keep vocals and style
+        consistent from the start of the song to the end. Tasks with Max Mode
+        enabled consume 2× the credits of the same request without Max Mode.
+        Supported models: V6, V6_MINI, V6_WILD, V6_1 and V6_1_WILD. See
+        [Pricing](https://kie.ai/pricing).
+
+        :::
+
+
         ### Developer Notes
 
 
@@ -190,6 +201,8 @@ paths:
                               - **`V6_WILD`**: Breaks through stylistic boundaries, delivering bolder and more unique musical expression.
                               - **`V6_MINI`**: Lightweight and fast, balancing audio quality and efficiency for easier inspirational creation.
                               - **`V6`**: Stronger musical expressiveness, more natural vocals, and richer details
+                              - **`V6_1`**: Builds on V6 with clearer sound throughout the track, crisper vocals with better pronunciation, and closer adherence to longer, more detailed prompts.
+                              - **`V6_1_WILD`**: Builds on V6_WILD with a wider sonic palette and more varied melodies in every take.
                               - **`V5_5`** (deprecated): A dedicated model tailored to your unique taste.   
                               - **`V5`** (deprecated): Superior musical expressiveness with faster generation.  
                               - **`V4_5PLUS`** (deprecated): V4.5+ offers richer timbres, new creative methods, and supports durations of up to 8 minutes.  
@@ -206,6 +219,8 @@ paths:
                             - V6
                             - V6_MINI
                             - V6_WILD
+                            - V6_1
+                            - V6_1_WILD
                           examples:
                             - V6
                           x-apidog-enum:
@@ -234,6 +249,12 @@ paths:
                               name: ''
                               description: ''
                             - value: V6_WILD
+                              name: ''
+                              description: ''
+                            - value: V6_1
+                              name: ''
+                              description: ''
+                            - value: V6_1_WILD
                               name: ''
                               description: ''
                       x-apidog-orders:
@@ -303,9 +324,11 @@ paths:
                     lyrics:
                       type: string
                       maxLength: 5000
-                      description: |-
+                      description: >-
                         Lyrics for the replaced segment. Optional.
-                        - V6, V6_MINI, and V6_WILD: Maximum 5000 characters.
+
+                        - V6, V6_MINI, V6_WILD, V6_1, and V6_1_WILD: Maximum
+                        5000 characters.
                       examples:
                         - '[Chorus]\nModified lyrics for this section'
                     vocal_gender:
@@ -421,8 +444,25 @@ paths:
                         Persona model. Optional. Use `style_persona` for
                         Generate Persona IDs, or `voice_persona` for Suno Voice
                         IDs. Default: `style_persona`. Available for V5
-                        (Discontinued), V5_5 (Discontinued), V6, V6_MINI, and
-                        V6_WILD.
+                        (Discontinued), V5_5 (Discontinued), V6, V6_MINI,
+                        V6_WILD, V6_1, and V6_1_WILD.
+                    max_mode:
+                      type: boolean
+                      default: false
+                      examples:
+                        - false
+                      description: >-
+                        Enable Max Mode. Optional. Default: `false`.
+
+                        - When `true`, generation uses more compute to keep
+                        vocals and style consistent from the start of the song
+                        to the end.
+
+                        - Tasks with Max Mode enabled consume 2× the credits of
+                        the same request without Max Mode.
+
+                        - Supported models: V6, V6_MINI, V6_WILD, V6_1 and
+                        V6_1_WILD.
                   x-apidog-orders:
                     - prompt
                     - lyrics
@@ -439,6 +479,7 @@ paths:
                     - variety
                     - persona_id
                     - persona_model
+                    - max_mode
               x-apidog-orders:
                 - model
                 - callBackUrl

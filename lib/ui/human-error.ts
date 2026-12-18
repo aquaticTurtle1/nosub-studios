@@ -6,14 +6,23 @@ export interface HumanError {
   next: string;
 }
 
+type ErrorLike = Pick<SerializedKieError, "kind" | "ambiguous"> & { message?: string; failCode?: string | number | null };
+
+const SERVICE_DOWN = /time[d ]?-?out|connect(ion)?exception|connection (refused|reset)|econn|bad gateway|service unavailable|gateway time/i;
+
+/** The provider failed on its side (5xx, timeout, connection); retrying or switching engine can help. */
+export const isServiceDown = (e: ErrorLike) =>
+  e.kind === "generation_failed" && ([500, 502, 503, 504].includes(Number(e.failCode)) || SERVICE_DOWN.test(e.message ?? ""));
+
 /** Plain-language message with a next step; the raw code/message stays in "Details". */
-export function humanError(e: Pick<SerializedKieError, "kind" | "ambiguous"> & { message?: string }): HumanError {
+export function humanError(e: ErrorLike): HumanError {
   if (e.ambiguous) {
     return {
       title: "The submit could not be confirmed.",
       next: "It may still be running and charged. Check kie.ai/logs before trying again.",
     };
   }
+  if (isServiceDown(e)) return { title: "The service didn't respond.", next: "No credits were charged. Try again later or switch engine." };
   switch (e.kind) {
     case "missing_key":
       return { title: "No API key connected.", next: "Connect your Kie.ai key to generate." };

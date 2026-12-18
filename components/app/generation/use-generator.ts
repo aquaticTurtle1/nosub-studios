@@ -95,7 +95,7 @@ export function useGenerator(
     lockFamily?: string;
   },
 ) {
-  const { refreshCredits } = useStudio();
+  const { refreshCredits, keySource, keyLoaded, setGetStartedOpen } = useStudio();
   const [modelKey, setModelKey] = useState<string | null>(null);
   const [model, setModel] = useState<CatalogModel | null>(null);
   const [variantIdx, setVariantIdx] = useState(0);
@@ -559,17 +559,18 @@ export function useGenerator(
     return serializePrompt(input, variant.schema, model?.promptReferenceSyntax, promptRefs).input;
   }, [values, assigned, layout, variant, model, promptRefs]);
 
+  const videoSeconds = useMemo(() => assigned.find((r) => r.kind === "video" && r.duration)?.duration ?? null, [assigned]);
   const [estimate, setEstimate] = useState<CostEstimate | null>(null);
   useEffect(() => {
     if (!model) return;
     let cancelled = false;
     void preview().then((v) => {
-      if (!cancelled) setEstimate(estimateCost(model.pricing, v, model.free));
+      if (!cancelled) setEstimate(estimateCost(model.pricing, v, model.free, videoSeconds));
     });
     return () => {
       cancelled = true;
     };
-  }, [model, preview]);
+  }, [model, preview, videoSeconds]);
 
   const historyAverage = useMemo(() => {
     if (!model) return null;
@@ -581,6 +582,10 @@ export function useGenerator(
   const submit = useCallback(
     async (confirmed: boolean) => {
       if (!model || !variant || !layout || busy.current) return;
+      if (keyLoaded && !keySource) {
+        setGetStartedOpen(true);
+        return;
+      }
       setSubmitError(null);
       setIssues({});
       if (routeProblem) {
@@ -621,7 +626,7 @@ export function useGenerator(
         }
         return;
       }
-      const est = estimateCost(model.pricing, check.value, model.free);
+      const est = estimateCost(model.pricing, check.value, model.free, videoSeconds);
       if (!confirmed && needsConfirmation(model.category, est)) {
         setConfirm(est);
         return;
@@ -661,7 +666,7 @@ export function useGenerator(
         setPhase("idle");
       }
     },
-    [model, variant, layout, preview, values, assigned, mode.id, opts, refreshCredits, routeProblem, familyId, promptInfo, promptRefs],
+    [model, variant, layout, preview, values, assigned, mode.id, opts, refreshCredits, keyLoaded, keySource, setGetStartedOpen, routeProblem, familyId, promptInfo, promptRefs, videoSeconds],
   );
 
   // Keep the draft (per page) so a reload brings everything back: saved 400 ms after the

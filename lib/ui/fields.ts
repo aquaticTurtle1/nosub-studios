@@ -57,6 +57,7 @@ const CORE: { re: RegExp; ok: (s: JsonSchema) => boolean }[] = [
   { re: /audio|sound/i, ok: isChoice },
   { re: /^(n|num_images|num_outputs|image_count|number_of_images|max_images|batch_size)$/i, ok: (s) => isChoice(s) || isNumber(s) },
   { re: /^(model|mode|tier|speed)$/i, ok: (s) => Boolean(s.enum?.length) },
+  { re: /^upscale_factor$/i, ok: (s) => Boolean(s.enum?.length) },
 ];
 
 const EXT = /\b(jpe?g|png|webp|bmp|gif|tiff?|heic|avif|mp4|mov|webm|mkv|avi|m4v|mp3|wav|m4a|aac|flac|ogg|opus)\b/gi;
@@ -224,6 +225,22 @@ const CHIP_LABEL: [RegExp, string][] = [
   [/^speed$/i, "Speed"],
   [/format/i, "Format"],
 ];
+
+/** Plain-language copy for settings whose raw options are cryptic, keyed by field name + options. */
+const SETTING_COPY: Record<string, { label: string; help: string; options: Record<string, string> }> = {
+  "upscale_factor:1,2,4": {
+    label: "Upscale",
+    help: "Sharper, larger version of the same video — no frames change.",
+    options: { "1": "1× — same size, cleans noise and blur", "2": "2× — twice the size (480p → 960p)", "4": "4× — four times (480p → about 4K)" },
+  },
+  "resolution:1080P,2K,4K": {
+    label: "Output size",
+    help: "The video is fitted into this size, keeping its shape.",
+    options: { "1080P": "1080P — Full HD", "2K": "2K", "4K": "4K" },
+  },
+};
+
+export const settingCopy = (name: string, s: JsonSchema) => SETTING_COPY[`${name}:${s.enum?.join(",")}`];
 
 export function chipLabel(name: string): string {
   return CHIP_LABEL.find(([re]) => re.test(name))?.[1] ?? humanize(name);

@@ -93,7 +93,7 @@ paths:
                               grok-imagine/text-to-image, seedream-4.0,
                               kling-1.0)
                             examples:
-                              - bytedance/seedance-2-5
+                              - kling-4.0
                               - gpt-image-2-text-to-image
                             type: string
                           state:
@@ -129,8 +129,8 @@ paths:
 
                               - For images/media/videos: {resultUrls: []}
 
-                              - If return_last_frame is enabled on Seedance 2.x
-                              models: {resultUrls: [], lastFrameUrl: []}
+                              - If return_last_frame is enabled: {resultUrls:
+                              [], lastFrameUrl: []}
 
                               - For text output: {resultObject: {}}
 
@@ -230,25 +230,6 @@ paths:
                     x-apidog-orders:
                       - data
                     x-apidog-ignore-properties: []
-              example:
-                code: 200
-                msg: success
-                data:
-                  taskId: task_12345678
-                  model: grok-imagine/text-to-image
-                  state: success
-                  param: >-
-                    {"model":"grok-imagine/text-to-image","callBackUrl":"https://your-domain.com/api/callback","input":"{\"prompt\":\"Cinematic
-                    portrait...\",\"aspect_ratio\":\"3:2\"}"}
-                  resultJson: '{"resultUrls":["https://example.com/generated-content.jpg"]}'
-                  failCode: ''
-                  failMsg: ''
-                  costTime: 15
-                  completeTime: 1698765432000
-                  createTime: 1698765400000
-                  updateTime: 1698765432000
-                  progress: 45
-                  creditsConsumed: 50
           headers: {}
           x-apidog-name: ''
         '401':
@@ -256,9 +237,6 @@ paths:
           content:
             application/json:
               schema: *ref_0
-              example:
-                code: 401
-                msg: Unauthorized
           headers: {}
           x-apidog-name: ''
         '422':
@@ -294,9 +272,6 @@ paths:
           content:
             application/json:
               schema: *ref_0
-              example:
-                code: 429
-                msg: Rate limit exceeded
           headers: {}
           x-apidog-name: ''
         '500':

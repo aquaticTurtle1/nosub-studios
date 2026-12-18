@@ -49,7 +49,13 @@ async function main() {
           console.warn(`  ! ${res.status} ${u}`);
           continue;
         }
-        fs.writeFileSync(path.join(OUT, name), await res.text());
+        const body = await res.text();
+        // Kie's docs site sometimes answers 200 with an HTML error page: keep the old cache file.
+        if (/text\/html/.test(res.headers.get("content-type") ?? "") || /^\s*<(!doctype|html)/i.test(body)) {
+          console.warn(`  ! HTML instead of markdown, kept old file: ${u}`);
+          continue;
+        }
+        fs.writeFileSync(path.join(OUT, name), body);
         done++;
       }
     }),
@@ -65,13 +71,18 @@ async function main() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ pageNum: page, pageSize: 100, modelDescription: "", interfaceType: "" }),
     });
-    const body = (await res.json()) as { code: number; data?: { records: unknown[]; pages: number } };
-    if (body.code !== 200 || !body.data) {
+    const body = (await res.json().catch(() => null)) as { code: number; data?: { records: unknown[]; pages: number } } | null;
+    if (!body || body.code !== 200 || !body.data) {
       console.warn("Pricing fetch failed:", body);
+      rows.length = 0; // partial list: keep the old file
       break;
     }
     rows.push(...body.data.records);
     if (page >= body.data.pages) break;
+  }
+  if (!rows.length) {
+    console.warn("No pricing rows fetched, kept old pricing.json");
+    return;
   }
   const media = rows.filter((r) => (r as { interfaceType?: string }).interfaceType !== "chat");
   fs.writeFileSync(

@@ -107,7 +107,7 @@ paths:
                       type: string
                       title: ''
                       description: >-
-                        Required. Use V6, V6_MINI or V6_WILD.
+                        Required. Use V6, V6_MINI, V6_WILD, V6_1 or V6_1_WILD.
 
                         - **`V6_WILD`**: Pushes creative boundaries for bolder,
                         more distinctive musical expression.
@@ -117,12 +117,21 @@ paths:
 
                         - **`V6`**: Greater musical expression with more natural
                         vocals and richer details.
+
+                        - **`V6_1`**: Builds on V6 with clearer sound throughout
+                        the track, crisper vocals with better pronunciation, and
+                        closer adherence to longer, more detailed prompts.
+
+                        - **`V6_1_WILD`**: Builds on V6_WILD with a wider sonic
+                        palette and more varied melodies in every take.
                       enum:
                         - V5
                         - V5_5
                         - V6
                         - V6_WILD
                         - V6_MINI
+                        - V6_1
+                        - V6_1_WILD
                       x-apidog-enum:
                         - value: V5
                           name: ''
@@ -137,6 +146,12 @@ paths:
                           name: ''
                           description: ''
                         - value: V6_MINI
+                          name: ''
+                          description: ''
+                        - value: V6_1
+                          name: ''
+                          description: ''
+                        - value: V6_1_WILD
                           name: ''
                           description: ''
                     sound_loop:

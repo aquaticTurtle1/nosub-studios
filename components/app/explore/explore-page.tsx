@@ -64,7 +64,7 @@ const subscribeMotion = (cb: () => void) => {
   m.addEventListener("change", cb);
   return () => m.removeEventListener("change", cb);
 };
-const useReducedMotion = () =>
+export const useReducedMotion = () =>
   useSyncExternalStore(subscribeMotion, () => window.matchMedia("(prefers-reduced-motion: reduce)").matches, () => true);
 
 /** Newest local output of a kind, for hero previews. */

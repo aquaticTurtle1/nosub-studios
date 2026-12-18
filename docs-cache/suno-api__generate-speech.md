@@ -20,8 +20,9 @@ paths:
 
 
         Speech generates spoken audio with tone, rhythm, emotion, and optional
-        background music. It is not fixed-voice TTS. The model is always
-        `ai-music-api/speech`.
+        background music. It is not fixed-voice TTS. The top-level `model` is
+        always `ai-music-api/speech`; to choose the model version, use the
+        optional `input.model` (default `V6_MINI`).
 
 
         ### Usage
@@ -34,8 +35,9 @@ paths:
         - `prompt` is a scene description (Idea prompt); the model writes the
         script
 
-        - Submit only `customMode=false` + `prompt`. Do not send `script` /
-        `tone` / `variety` / `vocalGender` / `backgroundMusic`
+        - Submit only `customMode=false` + `prompt` (plus optional `model`). Do
+        not send `script` / `tone` / `variety` / `vocalGender` /
+        `backgroundMusic`
 
 
         #### Advanced (`customMode: true`)
@@ -44,8 +46,8 @@ paths:
         - Required: `customMode`, `script` (1–5000 characters, the text to be
         spoken)
 
-        - Optional: `tone` (0–1000), `variety` (integer 0–4), `vocalGender`,
-        `backgroundMusic`
+        - Optional: `model`, `tone` (0–1000), `variety` (integer 0–4),
+        `vocalGender`, `backgroundMusic`
 
         - Drop `prompt`. Do not send `prompt` in Advanced
 
@@ -54,7 +56,7 @@ paths:
 
 
         - Switch to Simple: drop Advanced fields and submit only
-        `customMode=false` + `prompt`
+        `customMode=false` + `prompt` (plus optional `model`)
 
         - Switch to Advanced: drop `prompt` and submit `customMode=true` +
         `script`, plus any optional fields
@@ -118,6 +120,7 @@ paths:
                     Advanced fields are mutually exclusive: Simple sends only
                     `customMode=false` and `prompt`; Advanced sends
                     `customMode=true` and `script`, plus optional fields.
+                    `model` is optional in both modes.
                   properties:
                     customMode:
                       type: boolean
@@ -127,6 +130,40 @@ paths:
                         Advanced.
                       examples:
                         - false
+                    model:
+                      type: string
+                      title: Model version
+                      description: >-
+                        Optional, available in both modes. Model version used
+                        for speech. Default: `V6_MINI`.
+
+                        - Allowed values: `V6_MINI`, `V6`, `V6_WILD`, `V6_1`,
+                        `V6_1_WILD`.
+                      enum:
+                        - V6_MINI
+                        - V6
+                        - V6_WILD
+                        - V6_1
+                        - V6_1_WILD
+                      x-apidog-enum:
+                        - value: V6_MINI
+                          name: ''
+                          description: ''
+                        - value: V6
+                          name: ''
+                          description: ''
+                        - value: V6_WILD
+                          name: ''
+                          description: ''
+                        - value: V6_1
+                          name: ''
+                          description: ''
+                        - value: V6_1_WILD
+                          name: ''
+                          description: ''
+                      default: V6_MINI
+                      examples:
+                        - V6_MINI
                     prompt:
                       type: string
                       title: Scene prompt
@@ -226,6 +263,7 @@ paths:
                     - customMode
                   x-apidog-orders:
                     - customMode
+                    - model
                     - prompt
                     - script
                     - tone

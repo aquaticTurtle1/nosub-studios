@@ -30,6 +30,45 @@ paths:
 
         - Transparent PNG assets with a real alpha channel (`background`)
 
+        - A video as reference, from a public YouTube link or a video file
+        (`video_url`)
+
+        - Mask editing that changes only the white area of a mask (`mask_url`)
+
+        - Output as JPEG, PNG, or WebP (`output_format`)
+
+
+        ## Video Reference
+
+
+        Set `video_url` to a video for the model to draw from: a public YouTube
+        link (`youtube.com` or `youtu.be`), or the URL of an MP4, MOV, or WebM
+        file (up to 100 MB and 10 minutes; the file must include duration
+        information). `video_url` can be used together with `image_input` to
+        combine a video with reference images. Longer videos take a few minutes
+        to process.
+
+
+        ## Mask Editing
+
+
+        To change only part of an image, put the image to edit first in
+        `image_input` and pass a mask in `mask_url`:
+
+
+        - The mask is a PNG with the same width and height as the first image in
+        `image_input`
+
+        - white = editable area, black = keep
+
+        - `aspect_ratio` must be `auto`
+
+        - `mask_url` cannot be used together with `background` set to
+        `transparent` or `opaque`, or with `video_url`
+
+        - With a mask, `image_input` takes up to 13 images; the images after the
+        first are used as references
+
 
         ## Output
 
@@ -38,9 +77,12 @@ paths:
         Details or the callback).
 
 
-        With `background` set to `transparent` the image is a PNG; otherwise it
-        is usually a JPEG. Read the file type from the returned file instead of
-        assuming a fixed extension.
+        `output_format` sets the file format. With the default `auto` the image
+        is usually a JPEG, and a PNG when `background` is `transparent`; `png`
+        and `webp` return that format, and `jpg` and `jpeg` both return a JPEG.
+        With a transparent background, use `png` or `webp` (WebP keeps the
+        transparency). With `auto`, read the file type from the returned file
+        instead of assuming a fixed extension.
 
 
         ## Query Task Status
@@ -181,6 +223,11 @@ paths:
                         - `background`: when `background` is `transparent` or
                         `opaque`, only PNG and JPEG reference images are
                         accepted
+
+                        - `mask_url`: with a mask, the first image is the one to
+                        edit and up to 13 images are accepted
+
+                        - `video_url`: can be used together with `image_input`
                     aspect_ratio:
                       type: string
                       enum:
@@ -214,6 +261,11 @@ paths:
                         `8:1`
 
                         - Default: `auto`
+
+
+                        Related parameters:
+
+                        - `mask_url`: must be `auto` when `mask_url` is set
                     resolution:
                       type: string
                       enum:
@@ -258,15 +310,17 @@ paths:
 
                         - `transparent`: keeps only the subject on a fully
                         transparent background and returns a PNG with an alpha
-                        channel
+                        channel (a WebP when `output_format` is `webp`)
 
                         - `opaque`: a solid, non-transparent background
 
                         - Default: `auto`
 
-                        - With `transparent` the result is a PNG; in other cases
-                        it is usually a JPEG. Read the file type from the
-                        returned file instead of assuming a fixed extension
+                        - The file format follows `output_format`: with the
+                        default `auto`, `transparent` returns a PNG and other
+                        cases usually a JPEG. With `auto`, read the file type
+                        from the returned file instead of assuming a fixed
+                        extension
 
                         - Use `transparent` for product images, icons, stickers,
                         and other assets you place on your own designs; use
@@ -283,12 +337,105 @@ paths:
 
                         - `image_input`: when `background` is `transparent` or
                         `opaque`, reference images must be PNG or JPEG
+
+                        - `output_format`: with a transparent background, use
+                        `png` or `webp`
+
+                        - `mask_url`: `transparent` and `opaque` cannot be used
+                        together with `mask_url`
+                    video_url:
+                      type: string
+                      format: uri
+                      description: >-
+                        URL of a reference video for the model to draw from.
+                        Optional.
+
+
+                        - A public YouTube link (`youtube.com` or `youtu.be`;
+                        the video must be public), or the URL of a video file
+
+                        - Video files: MP4, MOV, or WebM; max 100 MB and 10
+                        minutes; the file must include duration information
+
+                        - Must be an `http` or `https` URL
+
+                        - Longer videos take a few minutes to process
+
+
+                        Related parameters:
+
+                        - `image_input`: can be used together with `video_url`
+                        (video plus reference images)
+
+                        - `mask_url`: cannot be used together with `video_url`
+                    mask_url:
+                      type: string
+                      format: uri
+                      description: >-
+                        URL of a mask image, to change only part of the image.
+                        Optional.
+
+
+                        - PNG only, max 50 MB, with the same width and height as
+                        the first image in `image_input`
+
+                        - white = editable area, black = keep
+
+                        - Requires `image_input`: the first image is the one to
+                        edit; any others are used as references
+
+                        - Sizes are compared as the image is displayed; for
+                        phone photos, use the displayed orientation
+
+                        - Must be an `http` or `https` URL
+
+
+                        Related parameters:
+
+                        - `image_input`: up to 13 images when `mask_url` is set
+
+                        - `aspect_ratio`: must be `auto` when `mask_url` is set
+
+                        - `background`: cannot be `transparent` or `opaque` when
+                        `mask_url` is set
+
+                        - `video_url`: cannot be used together with `mask_url`
+                    output_format:
+                      type: string
+                      enum:
+                        - auto
+                        - png
+                        - jpeg
+                        - jpg
+                        - webp
+                      default: auto
+                      description: >-
+                        File format of the output image. Optional.
+
+
+                        - `auto`: usually a JPEG; a PNG when `background` is
+                        `transparent`
+
+                        - `png`, `webp`: return the image in that format
+
+                        - `jpg` and `jpeg` both return a JPEG
+
+                        - Default: `auto`
+
+
+                        Related parameters:
+
+                        - `background`: with a transparent background, use `png`
+                        or `webp` (WebP keeps the transparency)
                   x-apidog-orders:
                     - prompt
                     - image_input
                     - aspect_ratio
                     - resolution
                     - background
+                    - video_url
+                    - mask_url
+                    - output_format
                   x-apidog-ignore-properties: []
               x-apidog-orders:
                 - model
@@ -516,9 +663,10 @@ paths:
                                 Result in JSON string format. Present only when
                                 state is success. After parsing, resultUrls
                                 contains the generated image; each task returns
-                                one image. With background set to transparent
-                                the image is a PNG; otherwise it is usually a
-                                JPEG.
+                                one image. The file format follows
+                                output_format: with the default auto, the image
+                                is a PNG when background is transparent and
+                                usually a JPEG otherwise.
                               example: >-
                                 {"resultUrls":["https://example.com/results/nb3-harbor-lane-map.jpg"]}
                             completeTime:

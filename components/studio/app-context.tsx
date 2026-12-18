@@ -38,6 +38,9 @@ interface StudioState {
   /** Files handed from one page to another ("Animate", "Use as reference"), consumed once. */
   handoff: Handoff | null;
   setHandoff: (h: Handoff | null) => void;
+  /** The "Get started" dialog (connect a key): header button, Home, and Generate without a key. */
+  getStartedOpen: boolean;
+  setGetStartedOpen: (o: boolean) => void;
   refreshKey: () => Promise<void>;
   refreshCredits: () => Promise<void>;
 }
@@ -48,6 +51,7 @@ export function StudioProvider({ children }: { children: React.ReactNode }) {
   const [keySource, setKeySource] = useState<KeySource>(null);
   const [keyLoaded, setKeyLoaded] = useState(false);
   const [handoff, setHandoff] = useState<Handoff | null>(null);
+  const [getStartedOpen, setGetStartedOpen] = useState(false);
   const [credits, setCredits] = useState<Credits>({ balance: null, error: null, checkedAt: null, loading: false });
 
   const refreshCredits = useCallback(async () => {
@@ -64,7 +68,10 @@ export function StudioProvider({ children }: { children: React.ReactNode }) {
     const r = await backend.key.status();
     setKeySource(r.source as KeySource);
     setKeyLoaded(true);
-    if (r.configured) await refreshCredits();
+    if (r.configured) {
+      setGetStartedOpen(false);
+      await refreshCredits();
+    }
     else setCredits({ balance: null, error: null, checkedAt: null, loading: false });
   }, [refreshCredits]);
 
@@ -75,8 +82,8 @@ export function StudioProvider({ children }: { children: React.ReactNode }) {
   }, [refreshKey]);
 
   const value = useMemo(
-    () => ({ keySource, keyLoaded, credits, handoff, setHandoff, refreshKey, refreshCredits }),
-    [keySource, keyLoaded, credits, handoff, refreshKey, refreshCredits],
+    () => ({ keySource, keyLoaded, credits, handoff, setHandoff, getStartedOpen, setGetStartedOpen, refreshKey, refreshCredits }),
+    [keySource, keyLoaded, credits, handoff, getStartedOpen, refreshKey, refreshCredits],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

@@ -19,7 +19,8 @@ paths:
         Generate video with HappyWan Video Prime. This endpoint uses
         `model=happywan/video-prime`. One endpoint covers text-to-video,
         first-frame and first-and-last-frame video, multi-reference video
-        (images, videos and audio), video editing and video extension.
+        (images, videos and audio), video editing and video extension. It also
+        supports 4K output and, at 4K, HDR (high dynamic range) output.
 
 
         <Card title="Get Task Details" icon="lucide-search"
@@ -70,14 +71,54 @@ paths:
         `aspect_ratio: "adaptive"`; `edit` only supports `duration: -1`.
 
 
+        ## 4K and HDR
+
+
+        - Set `resolution` to `4K` for 4K output. 4K videos use 10-bit color
+        depth with H.265/HEVC encoding.
+
+        - Set `dynamic_range` to `hdr` for HDR output. `hdr` is only available
+        when `resolution` is `4K`; the default is `sdr`.
+
+        - With `resolution: "4K"`, `aspect_ratio` also accepts `UHD` (16:9) and
+        `DCI` (17:9); `16:9` and `UHD` produce the same 16:9 video. First-frame
+        / last-frame video (`first_frame_url` / `last_frame_url`) does not
+        support `UHD` or `DCI`.
+
+        - With `resolution: "4K"`, `output_format` must be `mp4`.
+
+
+        | `aspect_ratio` | 4K size (width × height) |
+
+        |---|---|
+
+        | `UHD` / `16:9` | 3840 × 2160 |
+
+        | `DCI` (17:9) | 4096 × 2160 |
+
+        | `4:3` | 3336 × 2502 |
+
+        | `1:1` | 2880 × 2880 |
+
+        | `3:4` | 2502 × 3336 |
+
+        | `9:16` | 2160 × 3840 |
+
+        | `21:9` | 4410 × 1890 |
+
+
+        With `aspect_ratio: "adaptive"` (and for `edit` / `extend`), the ratio
+        is set from the input media rather than from this table.
+
+
         :::tip
 
         Billing is per second: the output video duration is billed, and when
         `reference_video_urls` is provided, the total duration of the input
-        videos is also billed (at a separate input-video rate). With `duration:
-        -1`, the length chosen by the model is billed. Failed tasks are not
-        charged. For current prices, see
-        [kie.ai/pricing](https://kie.ai/pricing).
+        videos is also billed (at a separate input-video rate). Both rates are
+        set by the output `resolution` and `dynamic_range`. With `duration: -1`,
+        the length chosen by the model is billed. Failed tasks are not charged.
+        For current prices, see [kie.ai/pricing](https://kie.ai/pricing).
 
         :::
 
@@ -250,10 +291,12 @@ paths:
                         - 480P
                         - 720P
                         - 1080P
+                        - 4K
                       default: 1080P
                       description: >-
-                        Output resolution. Default: **1080P**. The price depends
-                        on the resolution.
+                        Output resolution. Default: **1080P**. `4K` outputs
+                        10-bit H.265/HEVC video; with `4K`, `output_format` must
+                        be `mp4`. The price depends on the resolution.
                       x-apidog-enum:
                         - value: 480P
                           name: ''
@@ -262,6 +305,27 @@ paths:
                           name: ''
                           description: ''
                         - value: 1080P
+                          name: ''
+                          description: ''
+                        - value: 4K
+                          name: ''
+                          description: ''
+                    dynamic_range:
+                      type: string
+                      enum:
+                        - sdr
+                        - hdr
+                      default: sdr
+                      description: >-
+                        Dynamic range of the output video: `sdr` (default,
+                        standard dynamic range) or `hdr` (high dynamic range).
+                        `hdr` is only available when `resolution` is `4K`. The
+                        price depends on the dynamic range.
+                      x-apidog-enum:
+                        - value: sdr
+                          name: ''
+                          description: ''
+                        - value: hdr
                           name: ''
                           description: ''
                     aspect_ratio:
@@ -274,11 +338,17 @@ paths:
                         - '1:1'
                         - '3:4'
                         - '9:16'
+                        - UHD
+                        - DCI
                       default: adaptive
                       description: >-
                         Aspect ratio of the output video. `adaptive` (default)
                         picks the ratio from the input media and prompt. `edit`
-                        and `extend` only support `adaptive`.
+                        and `extend` only support `adaptive`. `UHD` (16:9, 3840
+                        × 2160) and `DCI` (17:9, 4096 × 2160) are only available
+                        when `resolution` is `4K`, and not for first-frame /
+                        last-frame video; at 4K, `16:9` and `UHD` produce the
+                        same video.
                       x-apidog-enum:
                         - value: adaptive
                           name: ''
@@ -299,6 +369,12 @@ paths:
                           name: ''
                           description: ''
                         - value: '9:16'
+                          name: ''
+                          description: ''
+                        - value: UHD
+                          name: ''
+                          description: ''
+                        - value: DCI
                           name: ''
                           description: ''
                     duration:
@@ -327,7 +403,9 @@ paths:
                         - mp4
                         - mov
                       default: mp4
-                      description: 'Format of the output video: `mp4` (default) or `mov`.'
+                      description: >-
+                        Format of the output video: `mp4` (default) or `mov`.
+                        When `resolution` is `4K`, only `mp4` is supported.
                       x-apidog-enum:
                         - value: mp4
                           name: ''
@@ -359,6 +437,7 @@ paths:
                     - reference_audio_urls
                     - reference_task_type
                     - resolution
+                    - dynamic_range
                     - aspect_ratio
                     - duration
                     - audio
@@ -397,6 +476,22 @@ paths:
                   callBackUrl: https://your-domain.com/api/callback
                   input:
                     prompt: >-
+                      A slow aerial push-in over snow-capped peaks at sunrise,
+                      golden light spilling across the ridges and glittering on
+                      a frozen lake below. Cinematic, high contrast.
+                    resolution: 4K
+                    dynamic_range: hdr
+                    aspect_ratio: UHD
+                    duration: 5
+                    audio: true
+                    output_format: mp4
+                summary: 4K HDR Text to Video
+              '3':
+                value:
+                  model: happywan/video-prime
+                  callBackUrl: https://your-domain.com/api/callback
+                  input:
+                    prompt: >-
                       The girl slowly turns toward the camera and smiles as the
                       light shifts from cool to warm.
                     first_frame_url: https://example.com/first-frame.png
@@ -406,7 +501,7 @@ paths:
                     duration: 5
                     audio: true
                 summary: First and last frames to Video
-              '3':
+              '4':
                 value:
                   model: happywan/video-prime
                   callBackUrl: https://your-domain.com/api/callback
@@ -425,7 +520,7 @@ paths:
                     duration: 8
                     audio: true
                 summary: Reference images and audio
-              '4':
+              '5':
                 value:
                   model: happywan/video-prime
                   callBackUrl: https://your-domain.com/api/callback
@@ -442,7 +537,7 @@ paths:
                     duration: -1
                     audio: true
                 summary: Edit a video
-              '5':
+              '6':
                 value:
                   model: happywan/video-prime
                   callBackUrl: https://your-domain.com/api/callback

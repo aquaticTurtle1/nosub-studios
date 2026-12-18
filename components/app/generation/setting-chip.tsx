@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Slider } from "@/components/ui/slider";
 import type { FormValue } from "@/components/studio/form-values";
-import { type SettingField, chipLabel, chipValueText } from "@/lib/ui/fields";
+import { type SettingField, chipLabel, chipValueText, settingCopy } from "@/lib/ui/fields";
 import { cn } from "@/lib/utils";
 
 const typeOf = (c: SettingField) => (Array.isArray(c.schema.type) ? c.schema.type[0] : c.schema.type);
@@ -31,9 +31,10 @@ export function SettingChip({
   const [open, setOpen] = useState(false);
   const s = chip.schema;
   const t = typeOf(chip);
-  const label = chipLabel(chip.name);
+  const copy = settingCopy(chip.name, s);
+  const label = copy?.label ?? chipLabel(chip.name);
   const shown = value === undefined && s.default !== undefined ? s.default : value;
-  const text = chipValueText(chip.name, shown);
+  const text = copy && shown !== undefined ? (copy.options[String(shown)] ?? String(shown)).split(" — ")[0] : chipValueText(chip.name, shown);
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -77,7 +78,7 @@ export function SettingChip({
               const v: FormValue = t === "integer" || t === "number" ? Number(o) : t === "boolean" ? o === true || o === "true" : (o as string);
               return (
                 <Option key={String(o)} selected={String(value) === String(o)} onClick={() => (onChange(v), setOpen(false))}>
-                  {chipValueText(chip.name, o)}
+                  {copy?.options[String(o)] ?? chipValueText(chip.name, o)}
                 </Option>
               );
             })}
