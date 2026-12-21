@@ -117,3 +117,32 @@ test("Home: Get started opens the onboarding dialog when no key is connected", a
   await expect(dialog.getByRole("listitem")).toHaveCount(4);
   await expect(dialog.getByRole("button", { name: "Connect API key" })).toBeVisible();
 });
+
+test("Home: carousel arrows stay put when pressed, step one video at a time and wrap around", async ({ page }) => {
+  await page.goto("/");
+  const showcase = page.getByRole("region", { name: "Showcase" });
+  const next = showcase.getByRole("button", { name: "Next video" });
+  const prev = showcase.getByRole("button", { name: "Previous video" });
+  await expect(next).toBeVisible({ timeout: 30_000 });
+  /** Index of the slide closest to the middle of the carousel. */
+  const centered = () =>
+    showcase.locator("ul").evaluate((ul) => {
+      const mid = (el: Element) => { const r = el.getBoundingClientRect(); return r.left + r.width / 2; };
+      const d = Array.from(ul.children, (li) => Math.abs(mid(li) - mid(ul)));
+      return d.indexOf(Math.min(...d));
+    });
+
+  const before = (await prev.boundingBox())!;
+  await prev.hover();
+  await page.mouse.down();
+  await page.waitForTimeout(200);
+  expect(Math.abs((await prev.boundingBox())!.y - before.y)).toBeLessThanOrEqual(1);
+  await page.mouse.up();
+  const steps: [typeof next, number][] = [[next, 0], [next, 1], [next, 2], [next, 0], [prev, 2], [prev, 1]];
+  await expect.poll(centered).toBe(2); // Previous on the first video wraps to the last.
+  for (const [button, index] of steps) {
+    await page.waitForTimeout(700); // let the smooth scroll settle
+    await button.click();
+    await expect.poll(centered).toBe(index);
+  }
+});

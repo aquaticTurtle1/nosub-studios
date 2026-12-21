@@ -45,8 +45,15 @@ function Slide({ item, reduced }: { item: ShowcaseItem; reduced: boolean }) {
 export function Carousel() {
   const reduced = useReducedMotion();
   const track = useRef<HTMLUListElement>(null);
-  const scroll = (dir: -1 | 1) =>
-    track.current?.scrollBy({ left: dir * track.current.clientWidth * 0.6, behavior: reduced ? "auto" : "smooth" });
+  /** Centers the neighbour of the most centered slide; wraps at both ends. */
+  const scroll = (dir: -1 | 1) => {
+    const el = track.current;
+    if (!el) return;
+    const lefts = Array.from(el.children as HTMLCollectionOf<HTMLElement>, (s) => s.offsetLeft + s.offsetWidth / 2 - el.clientWidth / 2);
+    const distances = lefts.map((left) => Math.abs(left - el.scrollLeft));
+    const current = distances.indexOf(Math.min(...distances));
+    el.scrollTo({ left: lefts[(current + dir + lefts.length) % lefts.length], behavior: reduced ? "auto" : "smooth" });
+  };
   return (
     <section aria-label="Showcase" aria-roledescription="carousel" className="relative">
       <ul
@@ -57,7 +64,7 @@ export function Carousel() {
           <Slide key={item.src} item={item} reduced={reduced} />
         ))}
       </ul>
-      {/* Centered on the videos, not the captions below them (caption ≈ 2rem). */}
+      {/* Centered on the videos, not the captions below them (caption ≈ 2rem). No translate: Button's pressed state overrides it and the arrow jumps away. */}
       {([-1, 1] as const).map((dir) => (
         <Button
           key={dir}
@@ -65,7 +72,7 @@ export function Carousel() {
           size="icon-lg"
           onClick={() => scroll(dir)}
           aria-label={dir < 0 ? "Previous video" : "Next video"}
-          className={`absolute top-[calc(50%-1rem)] z-10 -translate-y-1/2 rounded-full shadow-lg ${dir < 0 ? "left-2" : "right-2"}`}
+          className={`absolute top-[calc(50%-2.125rem)] z-10 rounded-full! shadow-lg ${dir < 0 ? "left-2" : "right-2"}`}
         >
           {dir < 0 ? <ChevronLeft /> : <ChevronRight />}
         </Button>

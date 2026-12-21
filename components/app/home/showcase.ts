@@ -13,6 +13,6 @@ export interface ShowcaseItem {
 
 export const SHOWCASE: ShowcaseItem[] = [
   { src: "/home/whale.mp4", title: "Whale breach", model: "Wan 3.0", href: "/video" },
-  { src: "/home/splash.mp4", title: "Slow-motion splash", model: "Wan 3.0", href: "/video" },
+  { src: "/home/anime-fight.mp4", title: "Hero vs villain, anime style", model: "Kling 4.5", href: "/video" },
   { src: "/home/hummingbird.mp4", title: "Hummingbird in flight", model: "Wan 3.0", href: "/video" },
 ];
