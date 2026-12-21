@@ -21,7 +21,7 @@ const MODELS: ModelCard[] = [
   { name: "Nano Banana 3", brand: "google", badge: "New", text: "Fast image generation and editing that follows detailed instructions.", handoff: { mode: "image", family: "nano-banana-3" } },
   { name: "Wan 3.0", brand: "wan", text: "Natural, fluid video with realistic physics, from a prompt or an image.", handoff: { mode: "video", family: "wan-3-0" } },
   { name: "Seedream 5.5", brand: "bytedance", badge: "New", text: "Sharp, detailed images with strong text rendering and style range.", handoff: { mode: "image", family: "seedream-5-5" } },
-  { name: "Kling 3.0", brand: "kuaishou", text: "Video with steady subjects, lifelike movement and good prompt following.", handoff: { mode: "video", family: "kling-3-0" } },
+  { name: "Kling 4.5", brand: "kuaishou", badge: "New", text: "Cinematic video up to 45 seconds long, with sound, from a prompt or an image.", handoff: { mode: "video", family: "kling-4-5-preview" } },
 ];
 
 export function HomePage() {
