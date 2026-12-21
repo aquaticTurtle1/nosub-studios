@@ -85,6 +85,16 @@ describe("serializePrompt — token models", () => {
     ]);
   });
 
+  it("PixVerse V7 reference-to-video: image and video names, each followed by a space", () => {
+    const r = run("pixverse/v7-reference-to-video", { prompt: "@image_1, moving like @video_1.", image_references: [{ image_url: A }], video_references: [{ video_url: V }] }, [
+      { label: "image_1", kind: "image", uri: A },
+      { label: "video_1", kind: "video", uri: V },
+    ]);
+    expect(r.input.prompt).toBe("@image_1 , moving like @video_1 .");
+    expect(r.input.image_references).toEqual([{ image_url: A, ref_name: "image_1" }]);
+    expect(r.input.video_references).toEqual([{ video_url: V, ref_name: "video_1" }]);
+  });
+
   it("Wan 3.0 first frame is outside reference mode → words + hint", () => {
     const r = run("wan/3-0-video", { prompt: "@image_1 smiles", first_frame_url: A }, [{ label: "image_1", kind: "image", uri: A }]);
     expect(r.input.prompt).toBe("the first frame image smiles");

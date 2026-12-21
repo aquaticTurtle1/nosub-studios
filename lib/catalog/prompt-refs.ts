@@ -88,6 +88,7 @@ export function serializePrompt(
   // PixVerse-style names: every placed item carries its label.
   if (token?.nameField) {
     for (const f of layout.refFields.filter((x) => covered(x) && x.itemKey)) {
+      if (!Array.isArray(out[f.name])) continue; // nothing attached to this field
       const items = (out[f.name] as Record<string, unknown>[]).map((x) => ({ ...x }));
       for (const p of placed.filter((x) => x.field === f)) items[p.index] = { ...items[p.index], [token.nameField]: p.ref.label };
       out[f.name] = items;

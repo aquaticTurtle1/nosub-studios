@@ -27,6 +27,8 @@ export const FAMILIES: FamilyDef[] = [
   { id: "pixverse-v6", name: "PixVerse V6", category: "video", featured: true, members: ["pixverse/text-to-video", "pixverse/image-to-video", "pixverse/reference-to-video", "pixverse/transition", "pixverse/extend"] },
   { id: "pixverse-v6-max", name: "PixVerse V6 Max", category: "video", members: ["pixverse/v6-max-text-to-video", "pixverse/v6-max-image-to-video"] },
   { id: "seedance-2-5", name: "Seedance 2.5", category: "video", featured: true, members: ["bytedance/seedance-2-5"] },
+  { id: "seedance-2-6", name: "Seedance 2.6", category: "video", featured: true, badge: "New", members: ["bytedance/seedance-2-6"] },
+  { id: "pixverse-v7", name: "PixVerse V7", category: "video", featured: true, badge: "New", members: ["pixverse/v7-text-to-video", "pixverse/v7-image-to-video", "pixverse/v7-reference-to-video"] },
   { id: "seedance-2-5-draft", name: "Seedance 2.5 Draft", category: "video", members: ["bytedance/seedance-2-5-draft"] },
   { id: "seedance-2", name: "Seedance 2.0", category: "video", featured: true, members: ["bytedance/seedance-2"] },
   { id: "seedance-2-fast", name: "Seedance 2.0 Fast", category: "video", members: ["bytedance/seedance-2-fast"] },

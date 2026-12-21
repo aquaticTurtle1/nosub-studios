@@ -69,6 +69,16 @@ describe("cost estimate", () => {
     expect(on.row?.description).toMatch(/360p\(with audio\)/);
   });
 
+  it("Seedance: the audio switch doesn't pick the cheaper with-video price; an attached video does", () => {
+    for (const key of ["bytedance/seedance-2-5", "bytedance/seedance-2-6"]) {
+      const { pricing } = model(key);
+      const base = { resolution: "1080p", duration: 5, generate_audio: true };
+      expect(estimateCost(pricing, base).row?.description).toBe(`${key}, 1080p no video`);
+      expect(estimateCost(pricing, { ...base, reference_video_urls: [] }).row?.description).toBe(`${key}, 1080p no video`);
+      expect(estimateCost(pricing, { ...base, reference_video_urls: ["https://x/a.mp4"] }).row?.description).toBe(`${key}, 1080p with video`);
+    }
+  });
+
   it("free endpoints cost 0 and need no confirmation", () => {
     const est = estimateCost([], {}, true);
     expect(est.credits).toBe(0);

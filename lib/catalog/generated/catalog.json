@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T16:00:30.010Z",
+ "generatedAt": "2026-12-21T10:02:22.230Z",
  "pricingFetchedAt": "2026-12-18T15:51:32.965Z",
  "models": [
   {
@@ -1463,6 +1463,220 @@
      "credits": 28,
      "unit": "per second",
      "usd": "0.140"
+    }
+   ],
+   "summary": "After submitting a task, use the unified query endpoint to check progress and retrieve results",
+   "free": false,
+   "promptReferenceSyntax": {
+    "kind": "none",
+    "unverified": true
+   }
+  },
+  {
+   "key": "bytedance/seedance-2-6",
+   "modelId": "bytedance/seedance-2-6",
+   "title": "Bytedance Seedance 2.6",
+   "provider": "Bytedance",
+   "family": "market",
+   "category": "video",
+   "operation": "text-or-image-to-video",
+   "createPath": "/api/v1/jobs/createTask",
+   "bodyMode": "nested",
+   "variants": [
+    {
+     "title": "Default",
+     "schema": {
+      "type": "object",
+      "description": "Input parameters for the generation task",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "The text prompt used to generate the video.. ( Max length: 20480 characters)",
+        "maxLength": 20480,
+        "examples": [
+         "A serene beach at sunset with waves gently crashing on the shore, palm trees swaying in the breeze, and seagulls flying across the orange sky"
+        ]
+       },
+       "first_frame_url": {
+        "type": "string",
+        "description": "First frame image url or asset://{assetId} \n(for example: asset://asset-20260404242101-76djj)\nCannot be used simultaneously with reference_image_urls, reference_video_urls, or reference_audio_urls."
+       },
+       "last_frame_url": {
+        "type": "string",
+        "description": "End frame image url or asset://{assetId} \n(for example: asset://asset-20260404242101-76djj)\nlast_frame_url cannot be passed alone; first_frame_url must be provided together with it."
+       },
+       "reference_image_urls": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "format": "uri"
+        },
+        "description": "Enter a list of image URLs or asset://{assetId} (for example: asset://asset-20260404242101-76djj).\nSingle image requirements:\nFormat: jpeg, png, webp.\nAspect ratio (width/height): (0.4, 2.5)\nWidth and height (px): (300, 6000)\nSize: Single image less than 30 MB.\nUp to 30 images.\nMutually exclusive with the first/last-frame scenario;",
+        "maxItems": 30,
+        "examples": [
+         [
+          "https://example.com/your-image.png"
+         ]
+        ]
+       },
+       "reference_video_urls": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "format": "uri"
+        },
+        "description": "Enter a list of video URLs or asset://{assetId} (for example: asset://asset-20260404242101-76djj) .\nSingle video requirements:\nVideo format: mp4, mov, mkv.\nSize: Single video not exceeding 200 MB.\nFrame rate (FPS): [24, 60]\nSingle video duration: [2, 30] seconds; \nMutually exclusive with the first/last-frame scenario; Total duration of reference videos must not exceed 30 seconds.",
+        "maxItems": 10
+       },
+       "reference_audio_urls": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "format": "uri"
+        },
+        "description": "Enter a list of audio URLs or asset://{assetId} (for example: asset://asset-20260404242101-76djj) .\nSingle audio requirements:\nFormat: wav, mp3, aac, ogg\nSize: Single audio file size not exceeding 15 MB.\nSingle audio duration: [2, 30] seconds; mutually exclusive with first/last frames; total duration of reference audio must not exceed 30 seconds.\nYou can use a prompt and reference audio without a reference image or video.",
+        "maxItems": 10
+       },
+       "omni_reference_task_type": {
+        "type": "string",
+        "enum": [
+         "auto",
+         "reference",
+         "edit",
+         "extend"
+        ],
+        "description": "Optional. Explicitly sets the task type for a multimodal reference request, instead of letting the model detect it automatically.\n\nOnly takes effect when reference materials are provided (`reference_image_urls`, `reference_video_urls`, or `reference_audio_urls`). Do not pass it for text-to-video, first-frame, or first-and-last-frame requests — those requests will be rejected.\n\n- `auto`: the model determines the task type automatically\n- `reference`: generate a new video guided by the reference materials\n- `edit`: edit the reference video. Requires `reference_video_urls` with a 4–30 second video, `aspect_ratio` set to `adaptive`, and `duration` set to `-1`\n- `extend`: extend the reference video. Requires `reference_video_urls` and `aspect_ratio` set to `adaptive`\n\nIf omitted, the task type is detected automatically. Specifying it lets an invalid combination be rejected immediately at submission instead of failing later.",
+        "examples": [
+         "reference"
+        ]
+       },
+       "return_last_frame": {
+        "type": "boolean",
+        "description": "Set to true to request the final video frame as a JPEG. Parse the resultJson string to read lastFrameUrl, an array of image URLs. Defaults to false.",
+        "default": false
+       },
+       "generate_audio": {
+        "description": "Whether to generate audio synchronized with the video. Default: true.",
+        "type": "boolean",
+        "default": true,
+        "examples": [
+         false
+        ]
+       },
+       "resolution": {
+        "type": "string",
+        "description": "For 16:9 MP4 output, tested 720p videos used H.264 (1280×720). Tested 1080p (1920×1080) and 4k (3840×2160) videos used 10-bit H.265 (HEVC). Check that your player or processing pipeline supports 10-bit HEVC for these resolutions.",
+        "enum": [
+         "720p",
+         "1080p",
+         "4k"
+        ],
+        "default": "720p",
+        "examples": [
+         "720p"
+        ]
+       },
+       "aspect_ratio": {
+        "type": "string",
+        "description": "Video aspect ratio configuration. ",
+        "enum": [
+         "1:1",
+         "4:3",
+         "3:4",
+         "16:9",
+         "9:16",
+         "21:9",
+         "adaptive"
+        ],
+        "default": "adaptive",
+        "examples": [
+         "adaptive"
+        ]
+       },
+       "duration": {
+        "type": "integer",
+        "description": "Video duration in 4-30 seconds.\nSpecial values -1:\n Pass -1 for automatic duration selection — the model picks a suitable duration itself (for video-editing tasks, it matches the input video's length; for other task types, it selects within the valid range), instead of you specifying an exact value.",
+        "default": 5,
+        "examples": [
+         5
+        ]
+       },
+       "output_format": {
+        "type": "string",
+        "description": "Video output format.",
+        "enum": [
+         "mp4",
+         "mov"
+        ],
+        "default": "mp4",
+        "examples": [
+         "mp4"
+        ]
+       },
+       "web_search": {
+        "type": "boolean",
+        "description": "Enable online search."
+       },
+       "nsfw_checker": {
+        "type": "boolean",
+        "description": "Defaults to false. When false, no additional content filtering is applied and results are returned directly by the model."
+       }
+      }
+     },
+     "referenceFields": [
+      "first_frame_url",
+      "last_frame_url",
+      "reference_image_urls",
+      "reference_video_urls",
+      "reference_audio_urls"
+     ]
+    }
+   ],
+   "referenceFields": [
+    "first_frame_url",
+    "last_frame_url",
+    "reference_image_urls",
+    "reference_video_urls",
+    "reference_audio_urls"
+   ],
+   "docUrl": "https://docs.kie.ai/market/bytedance/seedance-2-6",
+   "issues": [],
+   "pricing": [
+    {
+     "description": "bytedance/seedance-2-6, 4K with video",
+     "credits": 165.5,
+     "unit": "per second",
+     "usd": "0.8275"
+    },
+    {
+     "description": "bytedance/seedance-2-6, 4K no video",
+     "credits": 267,
+     "unit": "per second",
+     "usd": "1.335"
+    },
+    {
+     "description": "bytedance/seedance-2-6, 1080p with video",
+     "credits": 100.5,
+     "unit": "per second",
+     "usd": "0.5025"
+    },
+    {
+     "description": "bytedance/seedance-2-6, 1080p no video",
+     "credits": 167.5,
+     "unit": "per second",
+     "usd": "0.8375"
+    },
+    {
+     "description": "bytedance/seedance-2-6, 720p with video",
+     "credits": 40.5,
+     "unit": "per second",
+     "usd": "0.2025"
+    },
+    {
+     "description": "bytedance/seedance-2-6, 720p no video",
+     "credits": 66.5,
+     "unit": "per second",
+     "usd": "0.3325"
     }
    ],
    "summary": "After submitting a task, use the unified query endpoint to check progress and retrieve results",
@@ -21731,8 +21945,16 @@
    "summary": "Create Task Generate a video from reference images, videos and audio with PixVerse V7. This endpoint uses model=pixverse-v7/reference-to-video . Use images to set how subjects and scenes look, videos to guide the camera movement and motion, and audio to set the rhythm. Try PixVer",
    "free": false,
    "promptReferenceSyntax": {
-    "kind": "none",
-    "unverified": true
+    "kind": "token",
+    "format": "@{name} ",
+    "indexBase": 1,
+    "fields": [
+     "image_references",
+     "video_references",
+     "audio_references"
+    ],
+    "nameField": "ref_name",
+    "source": "https://docs.kie.ai/market/pixverse/v7-reference-to-video"
    }
   },
   {

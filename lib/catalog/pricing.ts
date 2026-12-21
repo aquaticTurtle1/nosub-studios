@@ -66,7 +66,13 @@ export function estimateCost(pricing: PriceRow[], input: Record<string, unknown>
   if (free) return { row: null, credits: 0, basis: 'Docs: "This endpoint is free."', ranked: pricing };
   if (!pricing.length) return { row: null, credits: null, basis: "No price in the kie.ai/pricing snapshot", ranked: [] };
   const vt = valueTokens(input);
-  const score = (r: PriceRow) => tokens(r.description).filter((t) => vt.has(t)).length;
+  // "with video" / "no video" rows depend on an attached video, not on an audio switch adding "with".
+  const hasVideo = Object.entries(input).some(([k, v]) => /video/.test(k) && (Array.isArray(v) ? v.length > 0 : typeof v === "string" && /^\w+:/.test(v)));
+  const videoFit = (r: PriceRow) => {
+    const m = /\b(with|no|without) video\b/i.exec(r.description);
+    return !m ? 0 : (m[1].toLowerCase() === "with") === hasVideo ? 2 : -2;
+  };
+  const score = (r: PriceRow) => tokens(r.description).filter((t) => vt.has(t)).length + videoFit(r);
   const ranked = [...pricing].sort((a, b) => score(b) - score(a) || b.credits - a.credits);
   const row = ranked[0];
   const unit = row.unit.toLowerCase();

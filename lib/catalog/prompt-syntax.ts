@@ -27,6 +27,8 @@ export const DOCUMENTED_SYNTAX: Record<string, Documented> = {
   },
   // `ref_name`: "Can be referenced in the prompt using `@name`." — we send each image's label as its ref_name.
   "pixverse/reference-to-video": { format: "@{name}", indexBase: 1, fields: ["image_references"], nameField: "ref_name" },
+  // "calling references by `@` + `ref_name` followed by a space"
+  "pixverse/v7-reference-to-video": { format: "@{name} ", indexBase: 1, fields: ["image_references", "video_references", "audio_references"], nameField: "ref_name" },
   // "Refer to inputs by order, e.g. "the man in reference image 2 says ... using reference audio 1""
   "vidu-q4/reference-to-video": { format: "reference {kind} {n}", indexBase: 1, fields: ["reference_image_urls", "reference_audio_urls"] },
   // "In reference mode, use Image1/Video1/Audio1 to reference the provided media."
